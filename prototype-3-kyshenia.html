@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сьогодні · Городищенський ліцей — Ліцей у кишені</title>
+<meta name="description" content="Прототип 3 редизайну сайту Городищенського ліцею: персональний розклад, «Зараз / Далі», заміни, новини й календар подій.">
+<meta name="theme-color" content="#1f8a3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ліцей">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;display=swap">
+<script>
+/* Фолбеки для зображень — визначені в <head>, щоб спрацювали ще до основного скрипту */
+window.__glImgFail = function (img) {
+  try {
+    var d = document.createElement('div');
+    d.className = 'img-fb';
+    var alt = img.getAttribute('alt') || '';
+    if (alt) { d.setAttribute('role', 'img'); d.setAttribute('aria-label', alt); } else { d.setAttribute('aria-hidden', 'true'); }
+    d.innerHTML = '<span aria-hidden="true">ГЛ</span>';
+    if (img.parentNode) img.parentNode.replaceChild(d, img);
+  } catch (e) {}
+};
+window.__glLogoFail = function (img) {
+  try {
+    var s = document.createElement('span');
+    s.className = 'logo-fb';
+    var alt = img.getAttribute('alt') || '';
+    if (alt) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', alt); } else { s.setAttribute('aria-hidden', 'true'); }
+    s.textContent = 'ГЛ';
+    if (img.parentNode) img.parentNode.replaceChild(s, img);
+  } catch (e) {}
+};
+</script>
+<style>
+:root{
+  --bg:#eef2f7; --bg2:#e3e9f1; --card:#fff; --ink:#132033; --ink2:#3a485c; --muted:#5b687b;
+  --line:#d9e1eb; --line2:#edf1f6; --field:#8593a5;
+  --g:#1f8a3b; --g-d:#166b2e; --g-dd:#0e4d20; --g-t:#e4f3e8; --g-t2:#cfe9d6;
+  --a:#d97706; --a-d:#7a4a00; --a-t:#fff3dc; --a-b:#e0a93b;
+  --r:#d9363e; --r-d:#b3242c; --r-t:#fdeced;
+  --v:#4453c4; --v-d:#2f3a9a; --v-t:#ebeefc;
+  --focus:#1d4ed8;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(19,32,51,.05),0 8px 24px -12px rgba(19,32,51,.18);
+  --tab-h:64px; --side-w:272px;
+  --font:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.modal-open{overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:var(--g-d);text-underline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:500;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:500;transition:top .15s}
+.skip:focus{top:12px}
+.ph{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:.88em;background:#fff6d6;color:#664a00;border:1px dashed #c9a227;border-radius:6px;padding:0 5px;white-space:nowrap}
+.ex{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;line-height:1;padding:4px 8px;border-radius:999px;color:var(--a-d);background:var(--a-t);border:1px dashed var(--a-b);white-space:nowrap;vertical-align:middle}
+.muted{color:var(--muted)}
+
+/* ---------- прототипна плашка ---------- */
+.proto-pill{position:fixed;z-index:60;top:13px;right:12px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;background:#17212f;color:#fff;font-size:11.5px;font-weight:500;text-decoration:none;box-shadow:0 4px 14px rgba(19,32,51,.22);white-space:nowrap}
+.proto-pill::after{content:"";position:absolute;inset:-5px -3px}
+.proto-pill:hover{background:#0b121c}
+.pp-dot{width:8px;height:8px;border-radius:50%;background:#5fd07a;flex:none}
+@media (max-width:389px){.proto-pill .pp-long{display:none}}
+@media (min-width:1024px){.proto-pill{top:auto;bottom:20px;right:20px;height:40px;font-size:13px;padding:0 16px}}
+
+/* ---------- каркас ---------- */
+.appbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:60px;padding:0 16px;background:rgba(238,242,247,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.appbar.scrolled{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px;border-radius:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+/* Логотип на сайті — банер 620×149 з емблемою ліворуч: показуємо лише круглу емблему */
+.logo img{width:100%;height:100%;object-fit:cover;object-position:1.2% 50%;clip-path:circle(44.5% at 50% 49.7%)}
+.logo-sm{width:36px;height:36px}
+.logo-fb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#d9363e 0 9%,transparent 10%),var(--g);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em}
+.brand-t{display:flex;flex-direction:column;line-height:1.15}
+.brand-t b{font-weight:600;font-size:14.5px}
+.brand-t span{font-size:12.5px;color:var(--muted)}
+.sidebar{display:none}
+main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.main-inner{max-width:1120px;margin:0 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
+.tabbar a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tab-h);text-decoration:none;color:var(--muted);font-size:12px;font-weight:500;border-radius:12px}
+.tabbar .tb-ic{width:56px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .2s}
+.tabbar a[aria-current="page"]{color:var(--g-dd)}
+.tabbar a[aria-current="page"] .tb-ic{background:var(--g-t2)}
+@media (min-width:1024px){
+  .appbar,.tabbar{display:none}
+  .sidebar{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--side-w);background:#fff;border-right:1px solid var(--line);padding:22px 18px 18px;overflow-y:auto;z-index:30}
+  main{margin-left:var(--side-w);max-width:none;padding:28px 40px 72px}
+}
+.side-nav{display:grid;gap:4px;margin:22px 0 18px}
+.side-nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;text-decoration:none;color:var(--ink2);font-weight:500}
+.side-nav a:hover{background:var(--bg)}
+.side-nav a[aria-current="page"]{background:var(--g-t);color:var(--g-dd)}
+.side-box{background:var(--bg);border-radius:16px;padding:14px;display:grid;gap:14px}
+.side-h,.mini-l{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.side-cta{margin-top:auto;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(140deg,#1c7f36,#0e4d20);color:#fff;text-decoration:none}
+.side-cta b{display:block;font-weight:600}
+.side-cta span{font-size:13px}
+.side-cta .ic{margin-left:auto}
+.side-wrap{display:flex;flex-direction:column;min-height:100%}
+
+/* ---------- загальні компоненти ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;border:1px solid rgba(217,225,235,.7)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h2,.sec-head h2{font-size:17px;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:8px}
+.card-head h2 .ic{color:var(--g-d)}
+.card-sub{font-size:13.5px;color:var(--muted);margin:-6px 0 10px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px}
+.link-more{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px;font-weight:500;font-size:14px;text-decoration:none;color:var(--g-d);border-radius:10px}
+.link-more .ic{width:18px;height:18px}
+.link-more:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,box-shadow .15s}
+.btn .ic{width:20px;height:20px}
+.btn-primary{background:var(--g);color:#fff}
+.btn-primary:hover{background:var(--g-d)}
+.btn-ghost{background:var(--bg2);color:var(--ink)}
+.btn-ghost:hover{background:#d8e0ea}
+.btn-outline{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-outline:hover{box-shadow:inset 0 0 0 1.5px #b3c0d0}
+.btn-danger{background:#c42b33;color:#fff}
+.btn-danger:hover{background:#a9222a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:0;background:transparent;color:var(--ink2);flex:none}
+.icon-btn:hover{background:var(--bg)}
+.overline{font-size:13.5px;font-weight:500;color:var(--muted)}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.view-head h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.h-tag{display:inline-flex;align-items:center;vertical-align:middle;font-size:15px;font-weight:600;color:var(--g-dd);background:var(--g-t);border-radius:10px;padding:4px 10px;margin-left:6px;letter-spacing:0}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:54px;padding:0 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500;transition:background .15s,color .15s,box-shadow .15s}
+.chip:hover span{box-shadow:inset 0 0 0 1.5px #aebbcc}
+.chip input:checked+span{background:var(--g);color:#fff;box-shadow:none}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.seg{display:flex;padding:2px;gap:2px;background:var(--bg2);border-radius:13px}
+.seg-opt{position:relative;flex:1;min-width:0;display:flex}
+.seg-opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg-opt span{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:11px;font-weight:500;font-size:14px;color:var(--ink2);transition:background .15s}
+.seg-opt input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(19,32,51,.16)}
+.seg-opt input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-1px}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;border-radius:11px;font-weight:500;font-size:14px;color:var(--ink2);padding:0 12px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(19,32,51,.16)}
+.seg button:focus-visible{outline-offset:-1px}
+.tag{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:999px;background:var(--bg);font-size:13.5px;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- Сьогодні ---------- */
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;margin:6px 0 16px}
+.hero h1{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin-top:2px}
+.hero-sub{color:var(--ink2);margin-top:4px}
+.cls-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 16px;border-radius:999px;background:#fff;border:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);font-weight:500;color:var(--ink)}
+.cls-chip .k{color:var(--muted);font-weight:400}
+.cls-chip b{color:var(--g-dd);font-weight:600}
+.cls-chip .ic{width:18px;height:18px;color:var(--muted)}
+.cls-chip:hover{box-shadow:var(--shadow),inset 0 0 0 1px #aebbcc}
+.demo-banner{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:4px 4px 4px 14px;margin:0 0 12px;border-radius:14px;background:var(--a-t);border:1.5px dashed var(--a-b);color:#5c3700;font-size:14px}
+.demo-banner .ic{width:18px;height:18px}
+.demo-banner p{flex:1;min-width:180px;display:flex;align-items:center;gap:8px}
+.demo-banner .btn{min-height:44px;padding:0 14px;font-size:14px;background:#fff}
+.dash{display:flex;flex-direction:column;gap:16px}
+.dash-col{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}
+@media (min-width:1100px){
+  .dash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+  .dash-col{display:flex;flex-direction:column;gap:20px}
+  .dash-news{grid-column:1/-1}
+}
+/* картка «Зараз / Далі» */
+.live{position:relative;overflow:hidden;padding:18px;border:0;transition:background .3s,color .3s}
+.live::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+.live.t-now{background:linear-gradient(140deg,#1f8a3b 0%,#14662b 100%);color:#fff}
+.live.t-soon{background:linear-gradient(140deg,#ffd47e 0%,#ffb53d 100%);color:#2b1c00}
+.live.t-hol{background:linear-gradient(140deg,#4453c4 0%,#2c3690 100%);color:#fff}
+.live.t-idle{background:#fff;color:var(--ink)}
+.live.t-idle::before{background:var(--g-t);opacity:.6}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+.live-kicker{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:9px}
+.live-cls{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.2);white-space:nowrap}
+.t-soon .live-cls{background:rgba(43,28,0,.1)}
+.t-idle .live-cls{background:var(--g-t);color:var(--g-dd)}
+.live-main{display:flex;align-items:center;gap:16px;margin:14px 0 16px;position:relative}
+.live-txt{min-width:0;flex:1}
+.live-title{font-size:23px;font-weight:700;line-height:1.2}
+.live-meta{font-size:14.5px;margin-top:6px}
+.t-idle .live-meta{color:var(--ink2)}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring-t{fill:none;stroke:currentColor;opacity:.22;stroke-width:8}
+.ring-p{fill:none;stroke:currentColor;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-c b{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring-c span{font-size:12px;margin-top:3px;font-weight:500}
+.live-ico{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;flex:none;background:var(--g-t);color:var(--g-d)}
+.t-hol .live-ico{background:rgba(255,255,255,.16);color:#fff}
+.live-ico .ic{width:34px;height:34px;stroke-width:1.6}
+.live-next{position:relative;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.16)}
+.t-soon .live-next{background:rgba(255,255,255,.5)}
+.t-idle .live-next{background:var(--bg)}
+.ln-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.ln-lbl{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px;background:#fff;color:var(--g-dd)}
+.t-hol .ln-lbl{color:var(--v-d)}
+.t-soon .ln-lbl{background:#2b1c00;color:#ffd47e}
+.t-idle .ln-lbl{background:var(--g);color:#fff}
+.ln-subj{font-size:17px;font-weight:600;margin-top:6px;line-height:1.3}
+.ln-sub{font-size:13.5px;margin-top:2px}
+.t-idle .ln-sub,.t-idle .ln-head{color:var(--ink2)}
+.live-flag{position:relative;display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:500;padding:6px 10px;border-radius:10px;border:1.5px dashed currentColor;width:max-content;max-width:100%}
+.live-flag .ic{width:16px;height:16px}
+.live-note{position:relative;font-size:12px;margin-top:10px}
+.t-idle .live-note{color:var(--muted)}
+.pulse{width:10px;height:10px;border-radius:50%;background:currentColor;position:relative;flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.8);opacity:0}}
+.grps{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.grp{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px 2px 4px;border-radius:9px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:.92em;font-weight:500;line-height:1.25}
+.grp b{font-size:11.5px;font-weight:700;color:var(--g-dd);background:var(--g-t2);border-radius:6px;padding:2px 6px;line-height:1.2}
+.live .grp{background:rgba(0,0,0,.18);box-shadow:none;color:inherit}
+.t-now .grp b{background:#fff;color:var(--g-dd)}
+.t-hol .grp b{background:#fff;color:var(--v-d)}
+.t-soon .grp{background:rgba(255,255,255,.55)}
+.t-soon .grp b{background:#2b1c00;color:#ffd47e}
+.t-idle .grp{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.live-title .grps{gap:8px}
+.live-title .grp{font-size:17px;padding:4px 12px 4px 5px}
+/* Демо-час */
+.demo{background:#f8fafd;border:1.5px dashed #aab7c9;box-shadow:none;padding:6px 8px}
+.demo h2{font-size:inherit;font-weight:inherit;margin:0}
+.demo-toggle{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 6px;background:none;border:0;border-radius:12px;text-align:left}
+.demo-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);flex:none}
+.demo-tt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.demo-title{font-weight:600;font-size:15px}
+.demo-sub{font-size:13px;color:var(--muted)}
+.demo-state{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--bg2);color:var(--ink2);white-space:nowrap}
+.demo-state.on{background:var(--a-t);color:var(--a-d);box-shadow:inset 0 0 0 1px var(--a-b)}
+.demo-toggle .chev{transition:transform .2s;color:var(--muted)}
+.demo-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.demo-body{display:grid;gap:14px;padding:6px 0 10px}
+.demo-body legend,.demo-lbl{font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:6px;display:block}
+.demo-week{font-size:12.5px;color:var(--muted);margin-top:6px}
+.seg-days{gap:0}
+.seg-days .seg-opt span{font-size:13.5px;min-width:0}
+.demo-time{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.demo-time output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.demo input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--g);cursor:pointer}
+.demo-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-6px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.presets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pbtn{min-height:44px;padding:0 10px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:500;color:var(--ink)}
+.pbtn:hover{box-shadow:inset 0 0 0 1.5px #aebbcc}
+.pbtn[aria-pressed="true"]{background:var(--v-t);color:var(--v-d);box-shadow:inset 0 0 0 1.5px var(--v)}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.demo-actions .btn{flex:1 1 auto}
+.demo-note{font-size:12.5px;color:var(--muted)}
+/* відлік */
+.cd-nums{display:flex;gap:10px;margin:2px 0 8px}
+.cd-n{flex:1;background:var(--v-t);border-radius:14px;padding:10px 12px}
+.cd-n b{display:block;font-size:34px;font-weight:700;line-height:1.05;color:var(--v-d);font-variant-numeric:tabular-nums}
+.cd-n span{font-size:13.5px;color:var(--ink2)}
+.cd-sub{font-size:14px;color:var(--ink2)}
+.sem{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.sem-top{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;margin-bottom:8px}
+.bar{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--g),#4fae55)}
+.sem p{font-size:13px;color:var(--muted);margin-top:6px}
+/* уроки */
+.lessons{display:grid;gap:2px}
+.lesson{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;min-height:52px;position:relative}
+.l-num{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--bg);color:var(--ink2);font-variant-numeric:tabular-nums}
+.l-bar{width:4px;height:28px;border-radius:2px;flex:none}
+.l-body{flex:1;min-width:0}
+.l-subj{font-weight:500;line-height:1.3}
+.l-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.l-tr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.l-done{color:var(--g-d);display:grid;place-items:center;flex:none}
+.l-done .ic{width:18px;height:18px}
+.lesson.is-past .l-subj{color:var(--muted)}
+.lesson.is-now{background:var(--g-t)}
+.lesson.is-now .l-num{background:var(--g);color:#fff}
+.lesson.is-next{background:var(--a-t)}
+.lesson.is-next .l-num{background:#fff;color:var(--a-d)}
+.badge{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;flex:none;line-height:1.2}
+.b-now{background:var(--g);color:#fff}
+.b-next{background:#ffe1a6;color:#5e3800}
+.brk{display:flex;align-items:center;gap:8px;padding:0 10px 0 54px;font-size:12.5px;color:var(--muted);min-height:22px}
+.brk::before{content:"";flex:1;max-width:28px;border-top:1.5px dotted #b3bfcd}
+.brk.is-now{color:#5e3800;font-weight:600}
+.brk.is-now::before{border-top-color:var(--a)}
+.lessons.compact .lesson{min-height:46px;padding:6px 10px}
+.lessons.compact .l-bar{height:22px}
+.c-lang{background:#7c4dcc}.c-math{background:#2563eb}.c-sci{background:#0d9488}.c-hum{background:#c2410c}.c-eco{background:#1f8a3b}.c-it{background:#0891b2}.c-art{background:#db2777}.c-pe{background:#dc2626}
+/* заміни */
+.subs-when{font-size:14px;color:var(--ink2);margin:-4px 0 10px}
+.subs-list{display:grid;gap:8px;margin-bottom:12px}
+.sub{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--a-t)}
+.sub-n{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--a-d);flex:none}
+.sub-k{font-size:12.5px;font-weight:600;color:var(--a-d)}
+.sub-x{font-weight:500;line-height:1.35}
+.sub-x s{color:var(--muted);font-weight:400}
+.sub-time{font-size:13px;color:var(--ink2)}
+.sub.k-teacher{background:var(--bg)}
+.sub.k-teacher .sub-n,.sub.k-teacher .sub-k{color:var(--ink2)}
+.subs-empty{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);color:var(--ink2);font-size:14.5px;margin-bottom:12px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.sw-t{font-weight:500}
+.sw-s{font-size:13px;color:var(--muted)}
+.switch{position:relative;width:60px;height:44px;flex:none;border:0;background:transparent;padding:0;border-radius:22px}
+.switch::before{content:"";position:absolute;left:4px;right:4px;top:7px;height:30px;border-radius:15px;background:var(--field);transition:background .2s}
+.switch::after{content:"";position:absolute;left:7px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked="true"]::before{background:var(--g)}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+/* сервіси */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.svc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:118px;padding:14px;border-radius:16px;background:var(--bg);border:0;text-decoration:none;color:var(--ink);text-align:left;transition:background .15s,transform .15s;font:inherit}
+.svc:hover{background:var(--g-t)}
+.svc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--g-d);box-shadow:0 1px 2px rgba(19,32,51,.1);flex:none}
+.svc-t{font-weight:600;font-size:15px;line-height:1.25}
+.svc-s{font-size:13px;color:var(--muted);line-height:1.35;margin-top:-6px}
+.svc-alert{grid-column:1/-1;flex-direction:row;align-items:center;min-height:76px;background:var(--r-t);box-shadow:inset 0 0 0 1px #f4c5c8}
+.svc-alert:hover{background:#fbdfe1}
+.svc-alert .svc-ic{color:var(--r-d)}
+.svc-tx{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.svc-alert .svc-s{margin-top:-4px;color:#7d2a30}
+.svc-go{color:var(--r-d)}
+/* найближчі події */
+.up-list{display:grid;gap:4px}
+.up{width:100%;display:flex;align-items:center;gap:12px;min-height:62px;padding:6px 8px;border:0;border-radius:14px;background:transparent;text-align:left;color:var(--ink)}
+.up:hover{background:var(--bg)}
+.up-d{width:48px;height:52px;flex:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:var(--g-t);color:var(--g-dd)}
+.up-d b{font-size:19px;font-weight:700}
+.up-d span{font-size:12px;font-weight:500}
+.up-d.k-ex{background:var(--a-t);color:var(--a-d)}
+.up-d.k-hol{background:var(--v-t);color:var(--v-d)}
+.up-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.up-t{font-weight:500;line-height:1.3}
+.up-m{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.up-chev{color:var(--muted);width:18px;height:18px}
+/* новини */
+.news-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.news-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1200px){.news-list.news-full{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.news-list.news-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ncard{position:relative;display:flex;gap:12px;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);border:1px solid rgba(217,225,235,.7);transition:transform .15s,box-shadow .15s}
+.ncard:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(19,32,51,.05),0 14px 30px -14px rgba(19,32,51,.28)}
+.thumb{width:96px;height:96px;flex:none;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.nbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;padding:2px 2px 2px 0}
+.nmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.ncat{font-weight:600;color:var(--g-d)}
+.ncard h3{font-size:15.5px;font-weight:600;line-height:1.3}
+.ncard h3 a{color:inherit;text-decoration:none}
+.ncard h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.ncard h3 a:focus-visible{outline:none}
+.ncard h3 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:2px}
+.nsum{font-size:14px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:479px){.news-mini .nsum{display:none}}
+@media (min-width:700px){
+  .ncard{flex-direction:column;padding:0;overflow:hidden;gap:0}
+  .thumb{width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+  .nbody{padding:14px 16px 16px}
+}
+.img-fb{width:100%;height:100%;min-height:96px;display:grid;place-items:center;background:radial-gradient(120% 90% at 85% 10%,rgba(190,225,90,.55) 0%,transparent 55%),linear-gradient(140deg,#1f8a3b 0%,#0e4d20 100%);color:#fff;font-weight:700;font-size:22px;letter-spacing:.06em;position:relative}
+.img-fb::after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;background:#d9363e;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.news-tools{display:grid;gap:12px;margin-bottom:14px}
+.search{position:relative}
+.search>.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:50px;padding:0 50px 0 46px;border-radius:14px;border:1.5px solid var(--field);background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#6b7789}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{border-color:var(--g)}
+.search .icon-btn{position:absolute;right:3px;top:50%;transform:translateY(-50%)}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;-webkit-overflow-scrolling:touch}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;font-weight:500;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.fchip:hover{box-shadow:inset 0 0 0 1.5px #aebbcc}
+.fchip .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fchip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.fchip[aria-pressed="true"] .cnt{color:#cbd5e1}
+@media (min-width:1024px){.fchips{margin:0;padding:2px 0 4px;flex-wrap:wrap;overflow:visible}}
+.news-count{font-size:14px;color:var(--muted)}
+.news-more{display:flex;justify-content:center;margin-top:18px}
+.empty{text-align:center;padding:36px 20px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.empty .big{width:64px;height:64px;color:#9aa7b8;margin:0 auto 10px;stroke-width:1.4}
+.empty h2{font-size:19px;font-weight:600}
+.empty p{color:var(--ink2);margin:6px 0 16px}
+/* розклад */
+.tt-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.tt-bar .seg{flex:1 1 260px;max-width:420px}
+.tt-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.tt-layout>*,.ev-layout>*,.more>*,.ev-side>*,.more-col>*,.dash-col>*,.dash>*{min-width:0}
+@media (min-width:1100px){.tt-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.tt-layout.cmp-on{grid-template-columns:minmax(0,1fr)}}
+.daytabs{display:flex;gap:3px;padding:3px;background:var(--bg);border-radius:14px}
+.daytab{flex:1;min-width:0;min-height:50px;border:0;background:transparent;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;color:var(--ink2);gap:2px;line-height:1.1}
+.daytab:hover{background:rgba(255,255,255,.6)}
+.daytab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(19,32,51,.16)}
+.daytab:focus-visible{outline-offset:-1px}
+.dt-today{font-size:10.5px;font-weight:600;color:var(--g-d)}
+.dt-l{display:none}
+@media (min-width:700px){.dt-s{display:none}.dt-l{display:inline}}
+.tt-tool{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.tt-info{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tt-info .badge{font-size:11.5px}
+.seg-sm button{font-size:13.5px;padding:0 12px}
+#ttPanel:focus-visible{outline-offset:4px;border-radius:12px}
+.cmp-wrap{overflow-x:auto;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);-webkit-overflow-scrolling:touch}
+.cmp-wrap:focus-visible{outline-offset:2px}
+.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;font-size:14px}
+.cmp th,.cmp td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{background:var(--bg);font-weight:600;font-size:13.5px;white-space:nowrap}
+.cmp tbody th{position:sticky;left:0;background:#fff;z-index:1;width:78px;box-shadow:1px 0 0 var(--line2)}
+.cmp thead th:first-child{position:sticky;left:0;z-index:2}
+.cmp .mine{background:var(--g-t)}
+.cmp thead th.mine{background:var(--g-t2);color:var(--g-dd)}
+.mine-tag{display:inline-block;font-size:11px;font-weight:600;background:var(--g);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.cmp tr.now th,.cmp tr.now td{box-shadow:inset 0 2px 0 var(--g),inset 0 -2px 0 var(--g)}
+.cmp-n{display:block;font-weight:600}
+.cmp-t{display:block;font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.cmp-empty{color:var(--muted)}
+.cs{display:block}
+.cs b{font-size:11px;color:var(--g-dd);background:var(--g-t2);border-radius:5px;padding:0 5px;margin-right:4px}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.bell-list{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.bell-list li{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:12px;font-size:14.5px}
+.bell-list .bn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:600;font-size:13px}
+.bell-list .bb{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.bell-list li.cur{background:var(--g-t)}
+.bell-list li.cur .bn{background:var(--g);color:#fff}
+.bell-head{display:flex;gap:12px;padding:0 10px 6px;font-size:12px;color:var(--muted)}
+.bell-head span:last-child{margin-left:auto}
+/* події */
+.ev-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.ev-layout{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.ev-side{display:grid;gap:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head h2{font-size:19px;font-weight:600;text-align:center;flex:1}
+.cal-grid{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal-grid th{font-size:12.5px;font-weight:500;color:var(--muted);padding:6px 0 8px}
+.cal-grid th abbr{text-decoration:none}
+.cal-grid td{padding:2px 0;text-align:center}
+.cal-out{display:flex;align-items:center;justify-content:center;min-height:48px;color:#a3afbf;font-size:14px}
+.cal-day{width:100%;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;border-radius:12px;font-weight:500;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;padding:0}
+.cal-day:hover{background:var(--bg)}
+.cal-day.wknd{color:var(--muted)}
+.cal-day.is-hol{background:var(--v-t)}
+.cal-day[aria-current="date"]{box-shadow:inset 0 0 0 2px var(--g);color:var(--g-dd);font-weight:700}
+.cal-day[aria-pressed="true"]{background:var(--g);color:#fff;box-shadow:none}
+.cal-day:focus-visible{outline-offset:0}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%}
+.k-news.dot,.lg.k-news{background:var(--g)}
+.k-ex.dot,.lg.k-ex{background:var(--a)}
+.k-hol.dot,.lg.k-hol{background:var(--v)}
+.cal-day[aria-pressed="true"] .dots i{box-shadow:0 0 0 1.5px #fff}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2)}
+.legend li{display:flex;align-items:center;gap:6px}
+.lg{width:9px;height:9px;border-radius:50%;display:inline-block}
+.day-title{font-size:17px;font-weight:600}
+.day-note{font-size:13.5px;color:var(--ink2);margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ev-list li.ev{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.ev-list li.ev:last-child{border-bottom:0}
+.ev-bar{width:4px;border-radius:2px;flex:none;background:var(--g)}
+.ev.k-ex .ev-bar{background:var(--a)}
+.ev.k-hol .ev-bar{background:var(--v)}
+.ev-t{font-weight:500;line-height:1.35}
+.ev-m{font-size:13px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ev-empty{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink2);font-size:14.5px;margin-top:6px}
+/* ще */
+.more{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.more-col{display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.more{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.more-col{gap:20px}}
+.prof{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prof-row{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:16px;background:var(--g-t);color:var(--g-d);display:grid;place-items:center;flex:none}
+.prof h2{font-size:16px;font-weight:600}
+.prof p{font-size:14.5px;color:var(--ink2)}
+.cta{background:linear-gradient(140deg,#1c7f36 0%,#13652a 55%,#0e4d20 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:22px 20px}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.cta::before{width:240px;height:240px;right:-80px;top:-110px}
+.cta::after{width:140px;height:140px;right:40px;bottom:-90px}
+.cta .ov{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.cta h2{font-size:24px;font-weight:700;line-height:1.2;margin:6px 0 8px;position:relative}
+.cta p{position:relative;max-width:520px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative}
+.btn-light{background:#fff;color:var(--g-dd)}
+.btn-light:hover{background:#eaf6ee}
+.btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.cta :focus-visible{outline-color:#fff}
+.stars{position:absolute;right:18px;top:18px;display:flex;gap:6px}
+.stars i{width:12px;height:12px;background:#ff6b72;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.profiles{display:grid;gap:10px}
+@media (min-width:560px){.profiles{grid-template-columns:1fr 1fr}}
+.pf{border-radius:16px;padding:14px;background:var(--bg)}
+.pf-ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--g-d);display:grid;place-items:center;margin-bottom:10px}
+.pf h3{font-size:16px;font-weight:600}
+.pf p{font-size:14px;color:var(--ink2);margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--bg);border-radius:16px;padding:14px}
+.fact b{display:block;font-size:30px;font-weight:700;line-height:1.1;color:var(--g-d);font-variant-numeric:tabular-nums}
+.fact span{font-size:13.5px;color:var(--ink2);line-height:1.3;display:block;margin-top:2px}
+.facts-note{font-size:14px;color:var(--ink2);margin-top:12px}
+.mission{margin-top:12px;padding:12px 14px;border-left:3px solid var(--r);background:#fff8f8;border-radius:0 12px 12px 0;font-size:14.5px;color:var(--ink2)}
+.clist li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);min-height:60px}
+.clist li:last-child{border-bottom:0}
+.c-ic{width:40px;height:40px;border-radius:12px;background:var(--g-t);color:var(--g-d);display:grid;place-items:center;flex:none}
+.c-l{font-size:12.5px;color:var(--muted);display:block}
+.c-v{font-weight:500}
+.clist a{font-weight:500}
+.menu li a{display:flex;align-items:center;gap:12px;padding:10px 6px;min-height:60px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line2);border-radius:10px}
+.menu li:last-child a{border-bottom:0}
+.menu li a:hover{background:var(--bg)}
+.m-ic{width:38px;height:38px;border-radius:11px;background:var(--bg);color:var(--ink2);display:grid;place-items:center;flex:none}
+.m-b{flex:1;min-width:0}
+.m-t{font-weight:600;display:block}
+.m-s{font-size:13px;color:var(--muted);display:block;line-height:1.35}
+.menu .chev{color:var(--muted);width:18px;height:18px}
+.a2hs{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,#fff 0%,#f3f7fc 100%)}
+.a2hs-ic{width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.a2hs h2{font-size:16px;font-weight:600}
+.a2hs p{font-size:14px;color:var(--ink2);margin:2px 0 10px}
+.a2hs ol{display:grid;gap:8px;font-size:14px;color:var(--ink2);margin-bottom:12px}
+.a2hs li{display:flex;gap:8px;align-items:flex-start}
+.a2hs li .n{width:22px;height:22px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;margin-top:1px}
+.kbd{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;color:var(--ink);white-space:nowrap}
+.kbd .ic{width:15px;height:15px}
+.proto-card p{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.foot{margin-top:32px;padding:20px 4px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2);display:grid;gap:4px}
+.foot b{font-weight:600;color:var(--ink)}
+.foot-proto{color:var(--muted);font-size:12.5px;margin-top:4px}
+
+/* ---------- модальні вікна ---------- */
+.modal{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center}
+.modal-bd{position:absolute;inset:0;background:rgba(13,21,33,.5);opacity:0;transition:opacity .22s}
+.sheet{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(28px);opacity:0;transition:transform .24s ease,opacity .2s;box-shadow:0 -10px 40px rgba(13,21,33,.2);overscroll-behavior:contain}
+.modal.open .modal-bd{opacity:1}
+.modal.open .sheet{transform:none;opacity:1}
+@media (min-width:700px){.modal{align-items:center;padding:24px}.sheet{border-radius:24px;padding:26px 28px 24px}}
+.sheet-handle{width:40px;height:5px;border-radius:3px;background:#cfd7e2;margin:0 auto 12px}
+@media (min-width:700px){.sheet-handle{display:none}}
+.sheet-x{position:absolute;top:8px;right:8px}
+.sheet h2{font-size:22px;font-weight:700;line-height:1.2;margin:2px 44px 6px 0}
+.sheet-lead{color:var(--ink2);margin-bottom:16px}
+.ob-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ob-top .logo{width:56px;height:56px}
+.ob-feats{display:grid;gap:8px;margin:0 0 18px}
+.ob-feats li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--ink2)}
+.fi{width:32px;height:32px;border-radius:10px;background:var(--g-t);color:var(--g-d);display:grid;place-items:center;flex:none}
+.fi .ic{width:18px;height:18px}
+.fs{margin-bottom:16px}
+.fs legend{font-weight:600;font-size:14.5px;margin-bottom:8px}
+.sheet-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.sheet-actions .btn{flex:1}
+@media (min-width:700px){.sheet-actions .btn{flex:0 0 auto}}
+.err{color:var(--r-d);font-size:14px;font-weight:500;margin-top:8px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14.5px}
+.field select,.field textarea{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--field);background:#fff;padding:10px 12px;font-size:16px}
+.field textarea{resize:vertical;min-height:112px;line-height:1.45}
+.field textarea::placeholder{color:#6b7789}
+.field select:focus,.field textarea:focus{border-color:var(--g)}
+.field [aria-invalid="true"]{border-color:var(--r-d);background:#fffafa}
+.req{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:4px}
+.callout{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--v-t);color:#1f2a6b;font-size:14px;margin:4px 0 16px}
+.callout .ic{width:20px;height:20px;margin-top:1px}
+.sheet-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:12px}
+.sheet-ic.alert{background:var(--r-t);color:var(--r-d)}
+.sheet-ic.ok{background:var(--g-t);color:var(--g-d)}
+.sheet-ic .ic{width:26px;height:26px}
+
+/* ---------- тости ---------- */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));z-index:600;display:flex;flex-direction:column;gap:8px;width:min(calc(100vw - 32px),420px);pointer-events:none}
+.toast{background:#17212f;color:#fff;padding:12px 16px;border-radius:14px;font-size:14.5px;box-shadow:0 10px 30px rgba(13,21,33,.3);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:flex-start}
+.toast .ic{width:20px;height:20px;color:#7fdc95;margin-top:1px}
+.toast.in{opacity:1;transform:none}
+@media (min-width:1024px){.toasts{bottom:28px;left:calc(50% + var(--side-w) / 2)}}
+
+/* ---------- друк ---------- */
+#printSheet{display:none}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff!important;color:#000;font-size:11pt}
+  .app,.proto-pill,.toasts,.modal,.skip,.sprite,noscript{display:none!important}
+  #printSheet{display:block!important}
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f8a3b;padding-bottom:6px;margin-bottom:10px}
+  .ps-school{font-size:10pt;color:#333}
+  .ps-title{font-size:18pt;font-weight:700;margin:0}
+  .ps-meta{font-size:9.5pt;color:#333;text-align:right}
+  .ps-table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  .ps-table th,.ps-table td{border:1px solid #9aa3ad;padding:5px 7px;text-align:left;vertical-align:top}
+  .ps-table thead th{background:#e6f3ea!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-time{white-space:nowrap;color:#333}
+  .ps-g{display:block}
+  .ps-foot{font-size:9pt;color:#444;margin-top:8px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .pulse::after{display:none}
+  .ncard:hover{transform:none}
+}
+</style>
+</head>
+<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту ліцею станом на 7 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7h8M8 11h5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="M12 8v4.5M12 16h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></symbol>
+    <symbol id="i-plus-sq" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-dots-v" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 21h8M10 17h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7 2.5 13a2.6 2.6 0 0 0 5 0zM19 7l-2.5 6a2.6 2.6 0 0 0 5 0z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 9h.01M13 9h.01M8.3 13a3 3 0 0 1 4.4 0"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" id="skipLink">Перейти до основного вмісту</a>
+<a class="proto-pill" href="ohliad.html" title="← усі прототипи" aria-label="Прототип 3 · Ліцей у кишені — повернутися до всіх прототипів"><span class="pp-dot" aria-hidden="true"></span>Прототип 3<span class="pp-long">&nbsp;· Ліцей у кишені</span></a>
+
+<noscript><p style="padding:16px;background:#fff3dc">Для роботи прототипу потрібен увімкнений JavaScript.</p></noscript>
+
+<div class="app" id="app">
+  <!-- Мобільна шапка -->
+  <header class="appbar" id="appbar">
+    <a class="brand" href="#sohodni" data-nav-home>
+      <span class="logo logo-sm"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="32" height="32" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+      <span class="brand-t"><b>Городищенський</b><span>ліцей</span></span>
+    </a>
+  </header>
+
+  <!-- Бічна панель (десктоп) -->
+  <header class="sidebar" aria-label="Бічна панель">
+    <div class="side-wrap">
+      <a class="brand" href="#sohodni" data-nav-home>
+        <span class="logo"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="40" height="40" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+        <span class="brand-t"><b>Городищенський ліцей</b><span>Ліцей у кишені</span></span>
+      </a>
+      <nav class="side-nav" aria-label="Основна навігація">
+        <a href="#sohodni" data-nav="sohodni"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Сьогодні</a>
+        <a href="#rozklad" data-nav="rozklad"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Розклад</a>
+        <a href="#novyny" data-nav="novyny"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>Новини</a>
+        <a href="#podii" data-nav="podii"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Події</a>
+        <a href="#shche" data-nav="shche"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Ще</a>
+      </nav>
+      <div class="side-box">
+        <fieldset>
+          <legend class="side-h" data-cls-label>Мій клас</legend>
+          <div class="chips" id="sbCls"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="side-h">Роль</legend>
+          <div class="seg" id="sbRole"></div>
+        </fieldset>
+      </div>
+      <a class="side-cta" href="#shche" data-scroll="vstup">
+        <span><b>Вступ до ліцею</b><span>Після 7, 8 або 9 класу</span></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="main-inner">
+      <div class="demo-banner" id="demoBanner" hidden>
+        <p><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="demoBannerTxt">Демо-час</span></p>
+        <button type="button" class="btn" data-demo-reset>Скинути до реального часу</button>
+      </div>
+
+      <!-- ===== СЬОГОДНІ ===== -->
+      <section class="view" id="view-sohodni" aria-labelledby="h-sohodni">
+        <div class="hero">
+          <div>
+            <p class="overline" id="heroDate">Сьогодні</p>
+            <h1 id="h-sohodni"><span class="sr-only">Сьогодні. </span><span id="greet">Добрий день!</span></h1>
+            <p class="hero-sub" id="greetSub">Ось твій день у ліцеї.</p>
+          </div>
+          <button type="button" class="cls-chip" data-open="setup" aria-haspopup="dialog">
+            <span class="k" data-cls-label>Мій клас</span><b data-cls-text>9</b><span aria-hidden="true">·</span><span data-role-text>Учень</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+            <span class="sr-only">— змінити клас і роль</span>
+          </button>
+        </div>
+
+        <div class="dash">
+          <div class="dash-col">
+            <section class="card live t-idle o1" id="liveCard" aria-labelledby="h-live">
+              <h2 class="sr-only" id="h-live">Зараз і далі</h2>
+              <div id="liveBody"></div>
+            </section>
+
+            <section class="card demo o2" aria-labelledby="demoTitle">
+              <h2>
+                <button type="button" class="demo-toggle" id="demoToggle" aria-expanded="false" aria-controls="demoBody">
+                  <span class="demo-ico"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+                  <span class="demo-tt"><span class="demo-title" id="demoTitle">Демо-час</span><span class="demo-sub">Інструмент прототипу: усі стани картки</span></span>
+                  <span class="demo-state" id="demoState">реальний час</span>
+                  <svg class="ic chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+                </button>
+              </h2>
+              <div class="demo-body" id="demoBody" hidden>
+                <fieldset>
+                  <legend>День тижня</legend>
+                  <div class="seg seg-days" id="demoDays"></div>
+                  <p class="demo-week" id="demoWeek"></p>
+                </fieldset>
+                <div>
+                  <div class="demo-time"><label class="demo-lbl" for="demoTime">Час</label><output id="demoTimeOut" for="demoTime">08:30</output></div>
+                  <input type="range" id="demoTime" min="420" max="1020" step="5" value="510" aria-valuetext="08:30">
+                  <div class="demo-ticks" aria-hidden="true"><span>07:00</span><span>12:00</span><span>17:00</span></div>
+                </div>
+                <div>
+                  <span class="demo-lbl" id="presetsLbl">Швидкий вибір стану</span>
+                  <div class="presets" role="group" aria-labelledby="presetsLbl">
+                    <button type="button" class="pbtn" data-preset="640">Іде урок</button>
+                    <button type="button" class="pbtn" data-preset="675">Перерва</button>
+                    <button type="button" class="pbtn" data-preset="495">Перед уроками</button>
+                    <button type="button" class="pbtn" data-preset="960">Після уроків</button>
+                  </div>
+                </div>
+                <div class="demo-actions">
+                  <button type="button" class="pbtn" id="demoHol" aria-pressed="false">Канікули (тиждень 28.12)</button>
+                  <button type="button" class="btn btn-ghost" data-demo-reset id="demoReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Скинути до реального часу</button>
+                </div>
+                <p class="demo-note">Демо-час діє лише на цій сторінці й не зберігається. Він впливає на картку «Зараз / Далі», уроки, заміни, відлік і календар.</p>
+              </div>
+            </section>
+
+            <section class="card o4" aria-labelledby="h-tl">
+              <div class="card-head">
+                <h2 id="h-tl">Уроки сьогодні</h2>
+                <a class="link-more" href="#rozklad">Тиждень<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+              </div>
+              <p class="card-sub" id="tlSub"></p>
+              <ol class="lessons" id="tlList"></ol>
+            </section>
+
+            <section class="card o6" aria-labelledby="h-svc">
+              <div class="card-head"><h2 id="h-svc">Сервіси</h2></div>
+              <div class="svc-grid" id="svcGrid"></div>
+            </section>
+          </div>
+
+          <div class="dash-col">
+            <section class="card o3" aria-labelledby="h-count">
+              <div class="card-head">
+                <h2 id="h-count"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg><span id="countTitle">До зимових канікул</span></h2>
+                <span class="ex">приклад дат</span>
+              </div>
+              <div id="countBody"></div>
+            </section>
+
+            <section class="card o5" aria-labelledby="h-subs">
+              <div class="card-head">
+                <h2 id="h-subs"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg>Заміни</h2>
+                <span class="ex">приклад</span>
+              </div>
+              <div id="subsBody"></div>
+              <div class="switch-row">
+                <div>
+                  <p class="sw-t" id="swT">Сповіщати про заміни</p>
+                  <p class="sw-s" id="swS">Повідомимо, щойно для <span data-cls-text>9</span> з’явиться заміна</p>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="swT" aria-describedby="swS" id="notifySw"></button>
+              </div>
+            </section>
+
+            <section class="card o7" aria-labelledby="h-upm">
+              <div class="card-head">
+                <h2 id="h-upm">Найближчі події</h2>
+                <a class="link-more" href="#podii">Календар<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+              </div>
+              <ul class="up-list" id="upMini"></ul>
+            </section>
+          </div>
+
+          <section class="dash-news o8" aria-labelledby="h-nm">
+            <div class="sec-head">
+              <h2 id="h-nm">Новини ліцею</h2>
+              <a class="link-more" href="#novyny">Усі новини<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+            </div>
+            <div class="news-list news-mini" id="newsMini"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===== РОЗКЛАД ===== -->
+      <section class="view" id="view-rozklad" aria-labelledby="h-rozklad" hidden>
+        <div class="view-head">
+          <div>
+            <p class="overline">І семестр 2026/2027 · реальний розклад із сайту</p>
+            <h1 id="h-rozklad">Розклад <span class="h-tag" data-cls-text>9</span></h1>
+          </div>
+          <button type="button" class="btn btn-outline" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Друк</button>
+        </div>
+        <div class="card tt-bar">
+          <fieldset>
+            <legend class="mini-l">Клас</legend>
+            <div class="chips" id="ttCls"></div>
+          </fieldset>
+          <div class="seg" role="group" aria-label="Режим перегляду розкладу" id="cmpSeg">
+            <button type="button" data-cmp="0" aria-pressed="true">Один клас</button>
+            <button type="button" data-cmp="1" aria-pressed="false">Порівняти класи</button>
+          </div>
+        </div>
+        <div class="tt-layout" id="ttLayout">
+          <section class="card" aria-labelledby="h-ttday">
+            <h2 class="sr-only" id="h-ttday">Розклад на обраний день</h2>
+            <div class="daytabs" role="tablist" aria-label="День тижня" id="dayTabs"></div>
+            <div class="tt-tool">
+              <p class="tt-info" id="ttInfo"></p>
+              <div class="seg seg-sm" role="group" aria-label="Вигляд списку" id="modeSeg">
+                <button type="button" data-mode="detailed" aria-pressed="true">Детально</button>
+                <button type="button" data-mode="compact" aria-pressed="false">Компактно</button>
+              </div>
+            </div>
+            <div id="ttPanel" role="tabpanel" aria-labelledby="dtab-0" tabindex="0"></div>
+          </section>
+          <aside class="card" aria-labelledby="h-bells">
+            <div class="card-head"><h2 id="h-bells"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>Дзвінки</h2><span class="ex">приклад</span></div>
+            <div class="bell-head" aria-hidden="true"><span>Урок</span><span>Час</span><span>Перерва після</span></div>
+            <ol class="bell-list" id="bellList"></ol>
+            <p class="hint">Відкритого розкладу дзвінків на сайті ліцею немає — тут приклад. «А / Б» у розкладі — поділ класу на групи.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== НОВИНИ ===== -->
+      <section class="view" id="view-novyny" aria-labelledby="h-novyny" hidden>
+        <div class="view-head">
+          <div>
+            <p class="overline">Останні публікації · в архіві сайту близько 1300 новин</p>
+            <h1 id="h-novyny">Новини</h1>
+          </div>
+        </div>
+        <div class="news-tools">
+          <div class="search" role="search">
+            <label for="newsQ" class="sr-only">Пошук у новинах</label>
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="newsQ" placeholder="Пошук: ярмарок, батарейки, МВС…" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="icon-btn" id="newsQClear" aria-label="Очистити пошук" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="fchips" role="group" aria-label="Категорії новин" id="newsChips"></div>
+          <p class="news-count" id="newsCount" aria-live="polite"></p>
+        </div>
+        <div id="newsWrap"></div>
+      </section>
+
+      <!-- ===== ПОДІЇ ===== -->
+      <section class="view" id="view-podii" aria-labelledby="h-podii" hidden>
+        <div class="view-head">
+          <div>
+            <p class="overline">Минулі події — з новин сайту; майбутні — приклад</p>
+            <h1 id="h-podii">Події</h1>
+          </div>
+        </div>
+        <div class="ev-layout">
+          <section class="card" aria-labelledby="calTitle">
+            <div class="cal-head">
+              <button type="button" class="icon-btn" id="calPrev" aria-label="Попередній місяць"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+              <h2 id="calTitle" aria-live="polite">Грудень 2026</h2>
+              <button type="button" class="icon-btn" id="calNext" aria-label="Наступний місяць"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+            </div>
+            <table class="cal-grid" aria-labelledby="calTitle" aria-describedby="calHelp">
+              <thead><tr>
+                <th scope="col"><abbr title="понеділок">Пн</abbr></th>
+                <th scope="col"><abbr title="вівторок">Вт</abbr></th>
+                <th scope="col"><abbr title="середа">Ср</abbr></th>
+                <th scope="col"><abbr title="четвер">Чт</abbr></th>
+                <th scope="col"><abbr title="п’ятниця">Пт</abbr></th>
+                <th scope="col"><abbr title="субота">Сб</abbr></th>
+                <th scope="col"><abbr title="неділя">Нд</abbr></th>
+              </tr></thead>
+              <tbody id="calBody"></tbody>
+            </table>
+            <p class="sr-only" id="calHelp">Стрілки переміщують між днями, Page Up і Page Down — між місяцями. Події обраного дня з’являються під календарем.</p>
+            <div class="cal-foot">
+              <button type="button" class="btn btn-ghost" id="calToday">Сьогодні</button>
+              <ul class="legend" aria-label="Умовні позначення">
+                <li><i class="lg k-news" aria-hidden="true"></i>З новин</li>
+                <li><i class="lg k-ex" aria-hidden="true"></i>Заплановано (приклад)</li>
+                <li><i class="lg k-hol" aria-hidden="true"></i>Канікули, семестр (приклад)</li>
+              </ul>
+            </div>
+          </section>
+          <div class="ev-side">
+            <section class="card" aria-labelledby="dayTitle">
+              <h2 class="day-title" id="dayTitle" tabindex="-1">День</h2>
+              <div id="dayNote"></div>
+              <ul class="ev-list" id="dayList"></ul>
+            </section>
+            <section class="card" aria-labelledby="h-up">
+              <div class="card-head"><h2 id="h-up">Найближчі</h2></div>
+              <ul class="up-list" id="upList"></ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ЩЕ ===== -->
+      <section class="view" id="view-shche" aria-labelledby="h-shche" hidden>
+        <div class="view-head">
+          <div>
+            <p class="overline">Про ліцей, вступ, контакти й налаштування</p>
+            <h1 id="h-shche">Ще</h1>
+          </div>
+        </div>
+        <div class="more">
+          <div class="more-col">
+            <section class="card prof" aria-labelledby="h-prof">
+              <div class="prof-row">
+                <span class="avatar"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                <div>
+                  <h2 id="h-prof">Ваші налаштування</h2>
+                  <p><span data-cls-label>Мій клас</span>: <b data-cls-text>9</b> · роль: <b data-role-text>Учень</b></p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline" data-open="setup" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Змінити</button>
+            </section>
+
+            <section class="card cta" id="vstup" aria-labelledby="h-vstup">
+              <div class="stars" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="ov">Вступ</p>
+              <h2 id="h-vstup" tabindex="-1">Навчайся в ліцеї</h2>
+              <p>Приймаємо після 7, 8 або 9 класу на вільні місця. Малі класи, сучасні кабінети, проєкти, олімпіади й дієве самоврядування.</p>
+              <div class="cta-btns">
+                <a href="#" class="btn btn-light">Умови вступу<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+                <button type="button" class="btn btn-line" data-scroll="profiles">Профілі 10–11 класів</button>
+              </div>
+            </section>
+
+            <section class="card" id="profiles" aria-labelledby="h-profiles">
+              <div class="card-head"><h2 id="h-profiles" tabindex="-1">Профілі 10–11 класів</h2></div>
+              <div class="profiles">
+                <div class="pf">
+                  <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+                  <h3>Економічний</h3>
+                  <p>Поглиблено — економіка й математика.</p>
+                </div>
+                <div class="pf">
+                  <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span>
+                  <h3>Правовий</h3>
+                  <p>Поглиблено — історія й правознавство.</p>
+                </div>
+              </div>
+              <p class="facts-note">В обох профілях — додаткові години української, англійської та ІТ.</p>
+              <h3 class="mini-l" style="margin-top:16px">Спільноти й проєкти</h3>
+              <ul class="tags">
+                <li class="tag">Ліцейна республіка</li><li class="tag">НТ «ТЕМП»</li><li class="tag">Літня школа «ЕРУДИТ»</li><li class="tag">Євроклуб</li><li class="tag">Клуби фінансової грамотності</li><li class="tag">Шкільна академія підприємництва</li><li class="tag">eTwinning</li><li class="tag">Global Money Week</li><li class="tag">«Батарейки, здавайтеся!»</li>
+              </ul>
+            </section>
+
+            <section class="card" aria-labelledby="h-facts">
+              <div class="card-head"><h2 id="h-facts">Ліцей у цифрах</h2></div>
+              <div class="facts">
+                <div class="fact"><b>2003</b><span>рік заснування</span></div>
+                <div class="fact"><b>112</b><span>учнів у 2025/2026</span></div>
+                <div class="fact"><b>16</b><span>педагогів</span></div>
+                <div class="fact"><b>83</b><span>медалісти за історію ліцею</span></div>
+              </div>
+              <p class="facts-note">Серед педагогів 10 мають вищу категорію, 7 — звання „вчитель-методист“, 1 — „Заслужений вчитель України“. Учні — з Городищенської, Мліївської та Вільшанської громад. Ліцей — учасник програми „Інноваційні школи Черкащини“: STEM-кабінети, лінгафонний кабінет, LEGO-робототехніка з 2017 року.</p>
+              <p class="mission"><b>Місія:</b> компетентний випускник, що генерує ідеї, ухвалює нестандартні рішення й відповідає за них.</p>
+            </section>
+          </div>
+
+          <div class="more-col">
+            <section class="card" aria-labelledby="h-contacts">
+              <div class="card-head"><h2 id="h-contacts">Контакти</h2></div>
+              <ul class="clist">
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="c-l">Адреса</span><span class="c-v">м. Городище, <span class="ph">[вулиця]</span>, Черкаська обл., 19502</span></span></li>
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="c-l">Телефон</span><span class="c-v"><span class="ph">[телефон]</span></span></span></li>
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="c-l">Електронна пошта</span><span class="c-v"><span class="ph">[e-mail]</span></span></span></li>
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><span class="c-l">Соцмережі</span><a href="#">Сторінка ліцею у Facebook</a></span></li>
+              </ul>
+            </section>
+
+            <section class="card" aria-labelledby="h-sections">
+              <div class="card-head"><h2 id="h-sections">Розділи сайту</h2></div>
+              <ul class="menu">
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="m-b"><span class="m-t">Про ліцей</span><span class="m-s">Історія і місія · Педагоги · Інноваційні школи Черкащини · Символіка · Контакти</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="m-b"><span class="m-t">Навчання</span><span class="m-s">Розклад · Заміни · Структура року · Дистанційне навчання · Е-щоденник «Мрія» · ДПА / НМТ · Олімпіади</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="m-b"><span class="m-t">Вступ</span><span class="m-s">Профілі · Умови і документи · День відкритих дверей · Питання й відповіді</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="m-b"><span class="m-t">Життя ліцею</span><span class="m-s">Новини · Досягнення · Проєкти · Ліцейна республіка · ТЕМП · ЕРУДИТ · Євроклуб · Фотогалерея</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="m-b"><span class="m-t">Підтримка</span><span class="m-s">Психолог · Протидія булінгу · Батькам · Правила і алгоритми · Говорімо українською</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><span class="m-b"><span class="m-t">Документи</span><span class="m-s">Публічна інформація: статут, ліцензія, кошториси, звіти</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span><span class="m-b"><span class="m-t">Вчителям</span><span class="m-s">Методична сторінка: семінари, методоб’єднання, педрада, досвід, атестація</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+              </ul>
+            </section>
+
+            <section class="card a2hs" id="a2hs" aria-labelledby="h-a2hs">
+              <span class="a2hs-ic"><svg class="ic" aria-hidden="true"><use href="#i-plus-sq"/></svg></span>
+              <div>
+                <h2 id="h-a2hs">Додайте ліцей на головний екран</h2>
+                <p>Розклад і «Зараз / Далі» відкриватимуться в один дотик — як застосунок.</p>
+                <ol>
+                  <li><span class="n" aria-hidden="true">1</span><span><b>iPhone, Safari:</b> натисніть <span class="kbd"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Поділитися</span>, далі «На початковий екран».</span></li>
+                  <li><span class="n" aria-hidden="true">2</span><span><b>Android, Chrome:</b> відкрийте меню <span class="kbd"><svg class="ic" aria-hidden="true"><use href="#i-dots-v"/></svg><span class="sr-only">три крапки</span></span>, далі «Додати на головний екран».</span></li>
+                </ol>
+                <button type="button" class="btn btn-ghost" id="a2hsHide">Зрозуміло, сховати</button>
+              </div>
+            </section>
+
+            <section class="card proto-card" aria-labelledby="h-proto">
+              <div class="card-head"><h2 id="h-proto">Про прототип</h2></div>
+              <p>Прототип 3 — «Ліцей у кишені». Клас, роль і перемикач сповіщень зберігаються лише у вашому браузері. Позначене «приклад» — умовні дані, яких на сайті ліцею немає.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost" id="resetAll"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Почати знайомство спочатку</button>
+                <a class="btn btn-outline" href="ohliad.html"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>Усі прототипи</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p><b>Городищенський ліцей</b> Городищенської міської ради Черкаської області</p>
+        <p>м. Городище, <span class="ph">[вулиця]</span>, 19502 · <span class="ph">[телефон]</span> · <span class="ph">[e-mail]</span></p>
+        <p class="foot-proto">Прототип редизайну сайту gorliceum.ck.ua, грудень 2026. Новини й розклад — із сайту ліцею; дзвінки, дати року, заміни та майбутні події — приклад.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Нижня панель (мобільна) -->
+  <nav class="tabbar" aria-label="Основна навігація">
+    <a href="#sohodni" data-nav="sohodni"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>Сьогодні</a>
+    <a href="#rozklad" data-nav="rozklad"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span>Розклад</a>
+    <a href="#novyny" data-nav="novyny"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span>Новини</a>
+    <a href="#podii" data-nav="podii"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span>Події</a>
+    <a href="#shche" data-nav="shche"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>Ще</a>
+  </nav>
+</div>
+
+<!-- Друкований розклад (видно лише під час друку) -->
+<div id="printSheet" aria-hidden="true"></div>
+
+<!-- Тости -->
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<p class="sr-only" id="announcer" aria-live="polite"></p>
+
+<!-- Знайомство / налаштування класу й ролі -->
+<div class="modal" id="dlgSetup" hidden>
+  <div class="modal-bd" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle" aria-describedby="setupDesc">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="icon-btn sheet-x" data-close aria-label="Закрити"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="ob-top" id="obTop">
+      <span class="logo"><img src="img/logo.png" alt="" width="48" height="48" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+      <span class="brand-t"><b>Городищенський ліцей</b><span>Ліцей у кишені</span></span>
+    </div>
+    <h2 id="setupTitle" tabindex="-1" data-autofocus>Вітаємо в «Ліцеї в кишені»</h2>
+    <p class="sheet-lead" id="setupDesc">Оберіть клас — і розклад, заміни та дзвінки підлаштуються під вас. Налаштування зберігаються лише на цьому пристрої.</p>
+    <ul class="ob-feats" id="obFeats">
+      <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>«Зараз / Далі»: який урок іде й скільки лишилося</li>
+      <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></span>Заміни й сповіщення саме для вашого класу</li>
+      <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span>Новини та календар подій ліцею</li>
+    </ul>
+    <fieldset class="fs">
+      <legend>Хто ви?</legend>
+      <div class="chips" id="obRole"></div>
+    </fieldset>
+    <fieldset class="fs">
+      <legend id="obClsLegend">Ваш клас</legend>
+      <div class="chips" id="obCls"></div>
+      <p class="err" id="setupErr" hidden>Оберіть, будь ласка, клас.</p>
+    </fieldset>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" id="setupSkip">Пізніше</button>
+      <button type="button" class="btn btn-primary" id="setupDone">Почати</button>
+    </div>
+  </div>
+</div>
+
+<!-- Анонімне повідомлення про булінг -->
+<div class="modal" id="dlgBully" hidden>
+  <div class="modal-bd" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bullyTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="icon-btn sheet-x" data-close aria-label="Закрити"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="bullyFormWrap">
+      <div class="sheet-ic alert"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+      <h2 id="bullyTitle" tabindex="-1" data-autofocus>Повідомити про булінг анонімно</h2>
+      <p class="sheet-lead">Ім’я та контакти не потрібні. У робочій версії повідомлення отримає психологічна служба ліцею.</p>
+      <form id="bullyForm" novalidate>
+        <fieldset class="fs">
+          <legend>З ким це сталося?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="bWho" value="me" checked><span>Зі мною</span></label>
+            <label class="chip"><input type="radio" name="bWho" value="other"><span>З іншою людиною</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="bWhere">Де це відбувається?</label>
+          <select id="bWhere">
+            <option>У класі</option>
+            <option>У коридорі чи на подвір’ї</option>
+            <option>В їдальні</option>
+            <option>Онлайн, у месенджерах</option>
+            <option>Дорогою до ліцею чи додому</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bText">Що сталося? <span class="req">обов’язково</span></label>
+          <textarea id="bText" rows="4" aria-describedby="bTextHint bTextErr" placeholder="Опишіть своїми словами"></textarea>
+          <p class="hint" id="bTextHint" style="margin-top:0">Імена вказувати не обов’язково.</p>
+          <p class="err" id="bTextErr" hidden>Опишіть, будь ласка, що сталося, — хоча б кілька слів.</p>
+        </div>
+        <div class="callout"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Якщо комусь загрожує небезпека просто зараз — зверніться до дорослого поруч або телефонуйте 112.</span></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close>Скасувати</button>
+          <button type="submit" class="btn btn-danger">Надіслати анонімно</button>
+        </div>
+      </form>
+    </div>
+    <div id="bullyDone" hidden>
+      <div class="sheet-ic ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h2 id="bullyDoneTitle" tabindex="-1">У прототипі нічого не надсилається</h2>
+      <p class="sheet-lead">Так виглядатиме підтвердження. У робочій версії повідомлення анонімно отримає психолог ліцею, а ви — номер звернення, щоб стежити за відповіддю.</p>
+      <div class="sheet-actions"><button type="button" class="btn btn-primary" data-close>Зрозуміло</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= утиліти ================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>'; };
+  var reduced = function () { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  var cap = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
+  function plural(n, a, b, c) { var n10 = n % 10, n100 = n % 100; if (n10 === 1 && n100 !== 11) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return b; return c; }
+  function dur(min) { min = Math.max(0, Math.round(min)); if (min < 60) return min + ' хв'; var h = Math.floor(min / 60), m = min % 60; return h + ' год' + (m ? ' ' + m + ' хв' : ''); }
+
+  var store = {
+    get: function (k, d) { try { var v = window.localStorage.getItem('gl3:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { window.localStorage.setItem('gl3:' + k, JSON.stringify(v)); } catch (e) {} },
+    clear: function () {
+      try {
+        var ks = [];
+        for (var i = 0; i < window.localStorage.length; i++) { var k = window.localStorage.key(i); if (k && k.indexOf('gl3:') === 0) ks.push(k); }
+        ks.forEach(function (k) { window.localStorage.removeItem(k); });
+      } catch (e) {}
+    }
+  };
+
+  /* ================= дані ================= */
+  var CLASSES = ['9', '10-А', '10-Б', '11-А', '11-Б'];
+  var ROLES = { student: 'Учень', parent: 'Батьки', teacher: 'Вчитель' };
+  var DAYS = ['Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця'];
+  var WD_FULL = ['понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота', 'неділя'];
+  var WD_ACC = ['понеділок', 'вівторок', 'середу', 'четвер', 'п’ятницю', 'суботу', 'неділю'];
+  var WD_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+  var MON_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  var MON_NOM = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+  var MON_S = ['січ', 'лют', 'бер', 'квіт', 'трав', 'черв', 'лип', 'серп', 'вер', 'жовт', 'лист', 'груд'];
+
+  /* Реальний розклад І семестру 2026/2027 (з сайту). Порядок: 9 | 10-А | 10-Б | 11-А | 11-Б */
+  var TT = {
+    'Понеділок': [
+      ['Географія', 'Хімія', 'Фізика', 'Англ. мова', 'Геометрія'],
+      ['Історія України / Географія', 'Географія / Хімія', 'Фізика', 'Англ. мова', 'Геометрія'],
+      ['Історія України', 'Географія', 'Хімія', 'Економіка', 'Англ. мова'],
+      ['Алгебра', 'Фізика', 'Географія / Хімія', 'Економіка', 'Англ. мова'],
+      ['Англ. мова', 'Англ. мова', 'Географія', 'Міжнар. гуманіт. право', 'Фін. грамотність'],
+      ['Заруб. літ.', 'Англ. мова', 'Англ. мова', 'Фізика', 'Фін. грамотність / Інформатика'],
+      ['Підпр. і фін. грамотність', 'Історія України', 'Англ. мова', 'Фізика', 'Від даних до рішень'],
+      ['Моя Черкащина', '', '', '', '']
+    ],
+    'Вівторок': [
+      ['Фізика', 'Українська мова', 'Історія України', 'Алгебра', 'Біологія'],
+      ['Фізика', 'Українська мова', 'Історія України', 'Алгебра', 'Біологія'],
+      ['Всесвітня історія', 'Алгебра', 'Заруб. літ.', 'Фіз. к-ра', 'Фізика'],
+      ['Українська мова', 'Алгебра', 'Фіз. к-ра', 'Біологія', 'Правознавство'],
+      ['Українська мова', 'Фіз. к-ра', 'Інформатика', 'Біологія', 'Алгебра'],
+      ['Фіз. к-ра', 'Правознавство', 'Українська мова', 'Історія України', 'Алгебра'],
+      ['Українська літ.', 'Заруб. літ.', 'Українська мова', 'Історія України', 'Фіз. к-ра']
+    ],
+    'Середа': [
+      ['Алгебра', 'Українська літ.', 'Правознавство', 'Мистецтво', 'Хімія'],
+      ['Алгебра', 'Українська літ.', 'Правознавство', 'Мистецтво', 'Хімія'],
+      ['Біологія', 'Мистецтво', 'Алгебра', 'Заруб. літ.', 'Історія України'],
+      ['Хімія', 'Мистецтво', 'Алгебра', 'Інформатика', 'Українська літ.'],
+      ['Англ. мова', 'Громад. освіта', 'Мистецтво', 'Алгебра', 'Українська літ.'],
+      ['Англ. мова', 'Громад. освіта', 'Мистецтво', 'Українська літ.', 'Інформатика'],
+      ['Географія', 'Інформація, дані та цифрові технології', 'Всесвітня історія', 'Українська літ.', 'Заруб. літ.']
+    ],
+    'Четвер': [
+      ['Фіз. к-ра', 'Геометрія', 'Громад. освіта', 'Українська мова', 'Фізика'],
+      ['Біологія', 'Геометрія', 'Громад. освіта', 'Українська мова', 'Фізика'],
+      ['Хімія', 'Правознавство', 'Фізика', 'Всесвітня іст.', 'Фіз. к-ра'],
+      ['Українська мова', 'Правознавство', 'Геометрія', 'Фіз. к-ра', 'Українська мова'],
+      ['Інформатика / Технології', 'Фіз. к-ра', 'Геометрія', 'Фізика', 'Українська мова'],
+      ['Інформатика', 'Фізика', 'Фіз. к-ра', 'Хімія', 'Правознавство'],
+      ['Українська літ.', 'Фізика', 'Інформація, дані та цифрові технології', 'Хімія', 'Правознавство']
+    ],
+    'П’ятниця': [
+      ['Геометрія', 'Історія України', 'Українська літ.', 'Англ. мова', 'Всесвітня іст.'],
+      ['Геометрія', 'Історія України', 'Українська літ.', 'Географія', 'Англ. мова'],
+      ['Заруб. літ.', 'Біологія', 'Правознавство', 'Географія', 'Фіз. к-ра'],
+      ['Мистецтво', 'Біологія', 'Фіз. к-ра', 'Геометрія', 'Історія України'],
+      ['Фіз. к-ра', 'Всесвітня історія', 'Біологія', 'Геометрія', 'Історія України'],
+      ['Правознавство', 'Інформатика', 'Біологія', 'Фіз. к-ра', 'Географія'],
+      ['Громадянська освіта', 'Фіз. к-ра', 'Історія України', 'Від даних до рішень', 'Географія']
+    ]
+  };
+  /* Дзвінки — ПРИКЛАД (хвилини від півночі) */
+  var BELLS = [[510, 555], [565, 610], [625, 670], [685, 730], [740, 785], [795, 840], [850, 895], [905, 950]];
+  var FULL = {
+    'Англ. мова': 'Англійська мова', 'Заруб. літ.': 'Зарубіжна література', 'Українська літ.': 'Українська література',
+    'Фіз. к-ра': 'Фізична культура', 'Всесвітня іст.': 'Всесвітня історія', 'Громад. освіта': 'Громадянська освіта',
+    'Міжнар. гуманіт. право': 'Міжнародне гуманітарне право', 'Підпр. і фін. грамотність': 'Підприємництво і фінансова грамотність',
+    'Фін. грамотність': 'Фінансова грамотність'
+  };
+  /* Структура року — ПРИКЛАД дат */
+  var Y = {
+    s1: [new Date(2026, 8, 1), new Date(2026, 11, 26)],
+    winter: [new Date(2026, 11, 27), new Date(2027, 0, 11)],
+    s2: [new Date(2027, 0, 12), new Date(2027, 4, 30)],
+    spring: [new Date(2027, 2, 22), new Date(2027, 2, 28)]
+  };
+
+  var NEWS = [
+    { id: 1, t: 'Магія народних традицій', d: '2026-12-03', c: 'Події', img: 'img/12_2026-01_939405928_18101641781653735_2701202474246457389_n.jpg', s: 'Ліцеїсти з учительками вирушили в пізнавальну подорож маршрутом Кам’янка — Грушеве Село.' },
+    { id: 2, t: 'Свято Андрія Первозваного та кусання калити', d: '2026-12-01', c: 'Виховна робота', img: 'img/11_2026-01_936227767_18101384411653735_1095450611282921769_n.jpg', s: 'Давні звичаї, обрядова пісня «Зайчик» і мрії старшокласників про майбутнє.' },
+    { id: 3, t: 'Єдність, що надихає: підсумки ліцейного ярмарку', d: '2026-12-01', c: 'Самоврядування', img: 'img/11_2026-01__21.jpg', s: 'Два тижні (16–27 листопада) благодійного ярмарку з ініціативи ліцейного самоврядування.' },
+    { id: 4, t: 'Меморіальний захід до Дня пам’яті жертв голодоморів', d: '2026-11-29', c: 'Виховна робота', img: 'img/11_2026-1_IMG-43b5b6c7f86c51b996b70384494f3eff-V.jpg', s: 'Історія Голодомору 1932–1933 рр. та масових голодів 1921–1923 і 1946–1947 рр.' },
+    { id: 5, t: 'Майбутнє у системі МВС та поліції', d: '2026-11-29', c: 'Профорієнтація', img: 'img/11_2026-3c05ff727d34580c9b6c0473e20bfb3e.jpg', s: 'Профорієнтаційна зустріч для учнів 9–11 класів шкіл міста.' },
+    { id: 6, t: 'День гідності і свободи', d: '2026-11-22', c: 'Виховна робота', img: 'img/11_2026-01___.jpg', s: 'Загальноліцейна лінійка про Помаранчеву революцію та Революцію Гідності.' },
+    { id: 7, t: 'Тренінг «Точка опори: гідність як простір безпеки»', d: '2026-11-22', c: 'Проєкти', img: 'img/11_2026-17__6.jpg', s: 'У межах проєкту «Стійкі вчителі — стійкі діти» для 10-х класів і педагогів.' },
+    { id: 8, t: 'Підсумок акції «Батарейки, здавайтеся!»', d: '2026-11-22', c: 'Екологія', img: 'img/11_2026-02_.jpg', s: 'Учні 11-А пакували відпрацьовані батарейки — ліцей у проєкті вже кілька років.' },
+    { id: 9, t: 'Переможниця конкурсу знавців української мови ім. П. Яцика', d: '2026-11-19', c: 'Досягнення', img: 'img/11_2026-03__1.jpg', s: 'Учениця 11-Б — II місце серед одинадцятикласників у II етапі (41 учасник у громаді).' },
+    { id: 10, t: 'Тиждень безпеки дорожнього руху', d: '2026-11-19', c: 'Події', img: 'img/11_2026-01__1.jpg', s: '9–15 листопада: заходи з правил дорожнього руху.' },
+    { id: 11, t: 'Шоу-конкурс «ОСКАР. Червона доріжка ліцею»', d: '2026-11-16', c: 'Самоврядування', img: 'img/11_2026-IMG_20261113_104733.jpg', s: 'Фоє стало зірковим променадом: образи з фільмів, мультфільмів та аніме.' }
+  ];
+
+  /* Події: минулі — з новин; майбутні — приклад */
+  var EVENTS = [];
+  NEWS.forEach(function (n) {
+    if (n.id === 3) EVENTS.push({ from: '2026-11-16', to: '2026-11-27', t: 'Благодійний ліцейний ярмарок', k: 'news', cat: n.c, news: n.id });
+    else if (n.id === 10) EVENTS.push({ from: '2026-11-09', to: '2026-11-15', t: 'Тиждень безпеки дорожнього руху', k: 'news', cat: n.c, news: n.id });
+    else EVENTS.push({ from: n.d, t: n.t, k: 'news', cat: n.c, news: n.id });
+  });
+  EVENTS.push(
+    { from: '2026-12-10', t: 'Засідання ради Ліцейної республіки', k: 'ex', ex: true },
+    { from: '2026-12-17', t: 'Батьківські збори онлайн у Teams', k: 'ex', ex: true },
+    { from: '2026-12-24', t: 'Новорічне свято', k: 'ex', ex: true },
+    { from: '2026-12-26', t: 'Останній день І семестру', k: 'hol', ex: true },
+    { from: '2026-12-27', to: '2027-01-11', t: 'Зимові канікули', k: 'hol', ex: true },
+    { from: '2027-01-12', t: 'Початок ІІ семестру', k: 'hol', ex: true },
+    { from: '2027-03-22', to: '2027-03-28', t: 'Весняні канікули', k: 'hol', ex: true },
+    { from: '2027-05-30', t: 'Останній день ІІ семестру', k: 'hol', ex: true }
+  );
+  EVENTS.sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; });
+
+  var SVC = [
+    { t: 'Е-щоденник «Мрія»', s: 'Е-журнал і застосунок для учнів і батьків', i: 'book', toast: 'Тут відкриється е-щоденник „Мрія“ — у прототипі не підключено' },
+    { t: 'Microsoft Teams', s: 'Онлайн-уроки в Microsoft 365', i: 'video', toast: 'Тут відкриється Teams — у прототипі не підключено' },
+    { t: 'Дистанційне навчання', s: 'Як і де навчаємося онлайн', i: 'laptop' },
+    { t: 'Психолог', s: 'Дітям, батькам, учителям', i: 'heart' },
+    { t: 'Документи', s: 'Статут, ліцензія, кошториси, звіти', i: 'file' }
+  ];
+  var ROLE_SVC = {
+    student: { t: 'Олімпіади', s: 'Інформація та результати', i: 'trophy' },
+    parent: { t: 'Батькам', s: 'Правила, поради, алгоритми', i: 'users' },
+    teacher: { t: 'Вчителям', s: 'Методична сторінка', i: 'brief' }
+  };
+
+  /* ================= стан ================= */
+  var savedCls = store.get('cls', null);
+  var savedRole = store.get('role', 'student');
+  var S = {
+    cls: CLASSES.indexOf(savedCls) > -1 ? savedCls : null,
+    role: ROLES[savedRole] ? savedRole : 'student',
+    ttMode: store.get('ttMode', 'detailed') === 'compact' ? 'compact' : 'detailed',
+    ttCmp: false,
+    ttDay: 0,
+    demo: null,
+    newsCat: 'all',
+    newsQ: '',
+    newsShown: 6,
+    cal: { y: 2026, m: 11 },
+    calSel: '',
+    notify: store.get('notify', false) === true,
+    view: 'sohodni',
+    pendingScroll: null
+  };
+  var CLS = function () { return S.cls || '9'; };
+  var CI = function () { return Math.max(0, CLASSES.indexOf(CLS())); };
+
+  /* ================= час ================= */
+  var DAY = 864e5;
+  var dOnly = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  var addDays = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  var wdi = function (d) { return (d.getDay() + 6) % 7; };
+  var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var parse = function (s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var hm = function (m) { m = Math.floor(m + 1e-6); return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+  var minsOf = function (d) { return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+  var diffDays = function (a, b) { return Math.round((dOnly(a) - dOnly(b)) / DAY); };
+  var fmt = function (d) { return d.getDate() + ' ' + MON_GEN[d.getMonth()]; };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+
+  function appNow() {
+    if (!S.demo) return new Date();
+    var real = new Date();
+    var base = S.demo.hol ? new Date(2026, 11, 28) : addDays(dOnly(real), -wdi(real));
+    var d = addDays(base, S.demo.day);
+    d.setHours(Math.floor(S.demo.min / 60), S.demo.min % 60, 0, 0);
+    return d;
+  }
+  function holidayAt(d) {
+    var t = dOnly(d);
+    if (t >= Y.winter[0] && t <= Y.winter[1]) return { key: 'winter', name: 'Зимові канікули', from: Y.winter[0], to: Y.winter[1] };
+    if (t >= Y.spring[0] && t <= Y.spring[1]) return { key: 'spring', name: 'Весняні канікули', from: Y.spring[0], to: Y.spring[1] };
+    if (t < Y.s1[0]) return { key: 'summer', name: 'Літні канікули', from: null, to: addDays(Y.s1[0], -1) };
+    if (t > Y.s2[1]) return { key: 'summer', name: 'Літні канікули', from: addDays(Y.s2[1], 1), to: null };
+    return null;
+  }
+  function isSchoolDay(d) { return wdi(d) < 5 && !holidayAt(d); }
+  function nextSchoolDay(d, includeToday) {
+    for (var i = includeToday ? 0 : 1; i < 400; i++) {
+      var x = addDays(d, i);
+      if (x > Y.s2[1]) return null;
+      if (isSchoolDay(x)) return x;
+    }
+    return null;
+  }
+  function dayLessons(di, ci) {
+    var rows = TT[DAYS[di]], out = [];
+    if (!rows) return out;
+    rows.forEach(function (r, i) { var s = r[ci]; if (s) out.push({ n: i + 1, subj: s, start: BELLS[i][0], end: BELLS[i][1] }); });
+    return out;
+  }
+  function relDay(d, now) {
+    var n = diffDays(d, now);
+    if (n === 0) return 'сьогодні';
+    if (n === 1) return 'завтра';
+    return 'у ' + WD_ACC[wdi(d)] + ', ' + fmt(d);
+  }
+
+  function liveState(now, ci) {
+    var mk = function (d) { if (!d) return null; var ls = dayLessons(wdi(d), ci); return ls.length ? { date: d, first: ls[0] } : null; };
+    var hol = holidayAt(now);
+    if (hol) return { kind: 'holiday', hol: hol, nextDay: mk(nextSchoolDay(now, false)) };
+    var di = wdi(now);
+    if (di > 4) return { kind: 'weekend', nextDay: mk(nextSchoolDay(now, false)) };
+    var ls = dayLessons(di, ci), m = minsOf(now);
+    if (!ls.length) return { kind: 'done', nextDay: mk(nextSchoolDay(now, false)) };
+    if (m < ls[0].start) return { kind: 'before', first: ls[0], left: Math.ceil(ls[0].start - m), count: ls.length, last: ls[ls.length - 1] };
+    for (var i = 0; i < ls.length; i++) {
+      var l = ls[i], nx = ls[i + 1];
+      if (m >= l.start && m < l.end) return { kind: 'lesson', cur: l, next: nx || null, left: Math.ceil(l.end - m), p: (m - l.start) / (l.end - l.start) };
+      if (nx && m >= l.end && m < nx.start) return { kind: 'break', prev: l, next: nx, left: Math.ceil(nx.start - m), p: (m - l.end) / (nx.start - l.end), len: nx.start - l.end };
+    }
+    return { kind: 'done', last: ls[ls.length - 1], nextDay: mk(nextSchoolDay(now, false)) };
+  }
+
+  /* ================= предмети ================= */
+  var isSplit = function (s) { return s.indexOf(' / ') > -1; };
+  var parts = function (s) { return s.split(' / '); };
+  var fullName = function (s) { return FULL[s] || s; };
+  function cat(s) {
+    s = parts(s)[0];
+    if (/^Фіз\. к-ра/.test(s)) return 'pe';
+    if (/мова|літ/.test(s)) return 'lang';
+    if (/Алгебра|Геометрія/.test(s)) return 'math';
+    if (/Фізика|Хімія|Біологія|Географія/.test(s)) return 'sci';
+    if (/Економіка|фін|Фін|Від даних/.test(s)) return 'eco';
+    if (/Інформ|Технолог/.test(s)) return 'it';
+    if (/Мистецтво/.test(s)) return 'art';
+    return 'hum';
+  }
+  function subjHTML(s, short) {
+    if (isSplit(s)) {
+      var p = parts(s);
+      return '<span class="grps">' +
+        '<span class="grp"><b><span class="sr-only">група </span>А</b>' + esc(short ? p[0] : fullName(p[0])) + '</span>' +
+        '<span class="grp"><b><span class="sr-only">група </span>Б</b>' + esc(short ? p[1] : fullName(p[1])) + '</span></span>';
+    }
+    return esc(short ? s : fullName(s));
+  }
+  function subjText(s) { return parts(s).map(fullName).join(' / '); }
+
+  /* ================= тости, оголошення ================= */
+  function toast(msg) {
+    var w = $('#toasts');
+    while (w.children.length > 1) w.removeChild(w.firstChild);
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = ic('info') + '<span></span>';
+    t.lastChild.textContent = msg;
+    w.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('in'); }); });
+    setTimeout(function () { t.classList.remove('in'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 300); }, 3400);
+  }
+  function announce(msg) {
+    var a = $('#announcer');
+    a.textContent = '';
+    setTimeout(function () { a.textContent = msg; }, 60);
+  }
+
+  /* ================= «Зараз / Далі» ================= */
+  function ringHTML(p, big, small) {
+    var r = 34, C = 2 * Math.PI * r;
+    p = clamp(p, 0, 1);
+    return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle class="ring-t" cx="40" cy="40" r="' + r + '"/>' +
+      '<circle class="ring-p" cx="40" cy="40" r="' + r + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - p)).toFixed(1) + '"/></svg>' +
+      '<div class="ring-c"><b>' + big + '</b><span>' + small + '</span></div></div>';
+  }
+  function icoTile(n) { return '<div class="live-ico" aria-hidden="true">' + ic(n) + '</div>'; }
+  function nextBlock(lbl, when, subj, sub) {
+    return '<div class="live-next"><div class="ln-head"><span class="ln-lbl">' + lbl + '</span>' + (when ? '<span>' + when + '</span>' : '') + '</div>' +
+      (subj ? '<p class="ln-subj">' + subj + '</p>' : '') + (sub ? '<p class="ln-sub">' + sub + '</p>' : '') + '</div>';
+  }
+  var lastLiveKey = '';
+  function renderLive() {
+    var now = appNow(), ci = CI(), st = liveState(now, ci);
+    var tone = 'idle', kicker = '', visual = '', title = '', meta = '', next = '', sr = '', announceTxt = '';
+    var nd = st.nextDay;
+    if (st.kind === 'lesson') {
+      tone = 'now';
+      kicker = '<span class="pulse" aria-hidden="true"></span>Зараз · ' + st.cur.n + '-й урок';
+      visual = ringHTML(st.p, st.left, 'хв');
+      title = subjHTML(st.cur.subj);
+      meta = hm(st.cur.start) + '–' + hm(st.cur.end) + ' · ще ' + st.left + ' хв';
+      sr = 'Минуло ' + Math.round(st.p * 100) + '% уроку.';
+      next = st.next
+        ? nextBlock('Далі', hm(st.next.start) + '–' + hm(st.next.end) + ' · ' + st.next.n + '-й урок', subjHTML(st.next.subj), 'після перерви ' + (st.next.start - st.cur.end) + ' хв')
+        : nextBlock('Далі', '', 'Це останній урок на сьогодні', 'після дзвінка о ' + hm(st.cur.end) + ' — вільний час');
+      announceTxt = 'Зараз ' + st.cur.n + '-й урок: ' + subjText(st.cur.subj) + '.';
+    } else if (st.kind === 'break') {
+      tone = 'soon';
+      kicker = '<span class="pulse" aria-hidden="true"></span>Перерва';
+      visual = ringHTML(st.p, st.left, 'хв');
+      title = 'Перерва, ще ' + st.left + ' хв';
+      meta = 'Дзвінок на ' + st.next.n + '-й урок о ' + hm(st.next.start);
+      next = nextBlock('Далі', hm(st.next.start) + '–' + hm(st.next.end) + ' · ' + st.next.n + '-й урок', subjHTML(st.next.subj), '');
+      announceTxt = 'Перерва. Далі: ' + subjText(st.next.subj) + ' о ' + hm(st.next.start) + '.';
+    } else if (st.kind === 'before') {
+      if (st.left <= 30) {
+        tone = 'soon';
+        kicker = '<span class="pulse" aria-hidden="true"></span>Скоро перший урок';
+        visual = ringHTML(1 - st.left / 30, st.left, 'хв');
+      } else {
+        kicker = 'Уроки ще не почались';
+        visual = icoTile('sun');
+      }
+      title = 'Перший урок о ' + hm(st.first.start);
+      meta = 'через ' + dur(st.left) + ' · сьогодні ' + st.count + ' ' + plural(st.count, 'урок', 'уроки', 'уроків') + ', до ' + hm(st.last.end);
+      next = nextBlock('Перший', hm(st.first.start) + '–' + hm(st.first.end), subjHTML(st.first.subj), '');
+      announceTxt = 'Перший урок о ' + hm(st.first.start) + ': ' + subjText(st.first.subj) + '.';
+    } else if (st.kind === 'done') {
+      kicker = 'Сьогодні';
+      visual = icoTile('moon');
+      title = 'Уроки на сьогодні закінчились';
+      meta = st.last ? 'Останній дзвінок пролунав о ' + hm(st.last.end) + '. Гарного відпочинку!' : 'Гарного відпочинку!';
+      if (nd) next = nextBlock(cap(relDay(nd.date, now)), 'перший урок о ' + hm(nd.first.start), subjHTML(nd.first.subj), '');
+      announceTxt = 'Уроки на сьогодні закінчились.';
+    } else if (st.kind === 'weekend') {
+      kicker = 'Вихідний';
+      visual = icoTile('coffee');
+      title = 'Сьогодні уроків немає';
+      meta = 'Гарних вихідних! Розклад на тиждень — у розділі «Розклад».';
+      if (nd) next = nextBlock(cap(relDay(nd.date, now)), 'перший урок о ' + hm(nd.first.start), subjHTML(nd.first.subj), '');
+      announceTxt = 'Вихідний, уроків немає.';
+    } else {
+      tone = 'hol';
+      kicker = esc(st.hol.name) + ' · приклад дат';
+      visual = icoTile(st.hol.key === 'winter' ? 'snow' : 'sun');
+      title = st.hol.to ? 'Канікули до ' + fmt(st.hol.to) + ' включно' : 'Гарного літа!';
+      meta = 'Відпочивайте й набирайтеся сил.';
+      if (nd) next = nextBlock('Повертаємось', cap(WD_FULL[wdi(nd.date)]) + ', ' + fmt(nd.date) + ' · ' + hm(nd.first.start), subjHTML(nd.first.subj), 'перший урок після канікул');
+      announceTxt = st.hol.name + '.';
+    }
+    var card = $('#liveCard');
+    card.className = 'card live o1 t-' + tone;
+    var flag = '';
+    if (S.demo) flag = '<p class="live-flag">' + ic('clock') + 'Демо-час: ' + WD_FULL[wdi(now)] + ', ' + fmt(now) + ', ' + hm(minsOf(now)) + '</p>';
+    $('#liveBody').innerHTML =
+      '<div class="live-top"><p class="live-kicker">' + kicker + '</p><span class="live-cls">' + esc(CLS()) + '</span></div>' +
+      '<div class="live-main">' + visual + '<div class="live-txt"><p class="live-title">' + title + '</p><p class="live-meta">' + meta + '</p>' +
+      (sr ? '<p class="sr-only">' + sr + '</p>' : '') + '</div></div>' + next + flag +
+      '<p class="live-note">Розклад — реальний, час дзвінків і дати канікул — приклад</p>';
+    var key = st.kind + (st.cur ? st.cur.n : '') + (st.next ? st.next.n : '') + CLS();
+    if (lastLiveKey && key !== lastLiveKey) announce(announceTxt);
+    lastLiveKey = key;
+  }
+
+  /* ================= уроки (картка й тиждень) ================= */
+  function statusMap(di, ci, now) {
+    var map = {};
+    if (!isSchoolDay(now) || wdi(now) !== di) return map;
+    var m = minsOf(now), st = liveState(now, ci);
+    dayLessons(di, ci).forEach(function (l) { if (m >= l.end) map[l.n] = 'past'; });
+    if (st.kind === 'lesson') { map[st.cur.n] = 'now'; if (st.next) map[st.next.n] = 'next'; }
+    else if (st.kind === 'break') map[st.next.n] = 'next';
+    else if (st.kind === 'before') map[st.first.n] = 'next';
+    return map;
+  }
+  function lessonLI(l, status, o) {
+    var badge = '';
+    if (status === 'now') badge = '<span class="badge b-now">Зараз</span>';
+    else if (status === 'next') badge = '<span class="badge b-next">Далі</span>';
+    else if (status === 'past') badge = '<span class="l-done">' + ic('check') + '<span class="sr-only">урок минув</span></span>';
+    return '<li class="lesson' + (status ? ' is-' + status : '') + '">' +
+      '<span class="l-num" aria-hidden="true">' + l.n + '</span>' +
+      '<span class="l-bar c-' + cat(l.subj) + '" aria-hidden="true"></span>' +
+      '<div class="l-body"><p class="l-subj"><span class="sr-only">' + l.n + '-й урок, ' + hm(l.start) + ': </span>' + subjHTML(l.subj, o.short) + '</p>' +
+      (o.time ? '<p class="l-time" aria-hidden="true">' + hm(l.start) + '–' + hm(l.end) + '</p>' : '') + '</div>' +
+      (o.tright ? '<span class="l-tr" aria-hidden="true">' + hm(l.start) + '</span>' : '') + badge + '</li>';
+  }
+  function renderTodayLessons() {
+    var now = appNow(), ci = CI(), d = null, head = 'Уроки сьогодні';
+    if (isSchoolDay(now)) {
+      var ls = dayLessons(wdi(now), ci);
+      if (ls.length && minsOf(now) < ls[ls.length - 1].end) d = dOnly(now);
+    }
+    if (!d) {
+      d = nextSchoolDay(now, false);
+      if (d) { var n = diffDays(d, now); head = n === 1 ? 'Уроки на завтра' : 'Уроки на ' + WD_ACC[wdi(d)]; }
+    }
+    $('#h-tl').textContent = d ? head : 'Уроків немає';
+    if (!d) { $('#tlSub').textContent = 'Навчальний рік завершено.'; $('#tlList').innerHTML = ''; return; }
+    $('#tlSub').innerHTML = cap(WD_FULL[wdi(d)]) + ', ' + fmt(d) + ' · ' + esc(CLS()) + ' · <span class="ex">дзвінки — приклад</span>';
+    var isToday = diffDays(d, now) === 0;
+    var map = isToday ? statusMap(wdi(d), ci, now) : {};
+    $('#tlList').innerHTML = dayLessons(wdi(d), ci).map(function (l) { return lessonLI(l, map[l.n] || '', { time: true }); }).join('');
+  }
+
+  var ttSig = '';
+  function renderTT(force) {
+    var now = appNow(), ci = CI(), di = S.ttDay;
+    var todayIdx = isSchoolDay(now) ? wdi(now) : -1;
+    var st = todayIdx === di ? liveState(now, ci) : null;
+    var stKey = st ? st.kind + (st.cur ? st.cur.n : '') + (st.next ? st.next.n : '') + (st.first ? st.first.n : '') + (S.ttCmp ? '' : (st.kind === 'break' ? st.left : '')) + Math.floor(minsOf(now) / 5) * (S.ttCmp ? 0 : 1) : '-';
+    var sig = [ci, di, S.ttMode, S.ttCmp, todayIdx, stKey].join('|');
+    // вкладки (лише атрибути, щоб не губити фокус)
+    $$('#dayTabs [role="tab"]').forEach(function (t, i) {
+      var sel = i === di;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.tabIndex = sel ? 0 : -1;
+      var td = t.querySelector('.dt-today');
+      if (td) td.hidden = i !== todayIdx;
+    });
+    $('#ttPanel').setAttribute('aria-labelledby', 'dtab-' + di);
+    $$('#modeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === S.ttMode ? 'true' : 'false'); });
+    $$('#cmpSeg button').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.cmp === '1') === S.ttCmp ? 'true' : 'false'); });
+    $('#modeSeg').hidden = S.ttCmp;
+    $('#ttLayout').classList.toggle('cmp-on', S.ttCmp);
+    var ls = dayLessons(di, ci);
+    var info = (todayIdx === di ? '<span class="badge b-now">Сьогодні</span>' : '') + esc(DAYS[di]) + ' · ';
+    if (S.ttCmp) info += 'усі 5 класів';
+    else info += esc(CLS()) + ' · ' + ls.length + ' ' + plural(ls.length, 'урок', 'уроки', 'уроків') + ' · ' + hm(ls[0].start) + '–' + hm(ls[ls.length - 1].end);
+    $('#ttInfo').innerHTML = info;
+    if (sig === ttSig && !force) return;
+    ttSig = sig;
+    var panel = $('#ttPanel');
+    if (S.ttCmp) {
+      panel.tabIndex = -1;
+      panel.innerHTML = cmpHTML(di, now);
+    } else {
+      panel.tabIndex = 0;
+      var map = statusMap(di, ci, now), det = S.ttMode === 'detailed';
+      var h = '<ol class="lessons ' + (det ? 'detailed' : 'compact') + '">';
+      ls.forEach(function (l, i) {
+        h += lessonLI(l, map[l.n] || '', { time: det, short: !det, tright: !det });
+        var nx = ls[i + 1];
+        if (det && nx) {
+          var nowBrk = st && st.kind === 'break' && st.prev.n === l.n;
+          h += '<li class="brk' + (nowBrk ? ' is-now' : '') + '" aria-hidden="true"><span>' + (nowBrk ? 'Перерва зараз · ще ' + st.left + ' хв' : 'перерва ' + (nx.start - l.end) + ' хв') + '</span></li>';
+        }
+      });
+      panel.innerHTML = h + '</ol>';
+    }
+  }
+  function cmpHTML(di, now) {
+    var rows = TT[DAYS[di]], ci = CI(), today = isSchoolDay(now) && wdi(now) === di, m = minsOf(now), cur = -1;
+    if (today) BELLS.forEach(function (b, i) { if (m >= b[0] && m < b[1]) cur = i; });
+    var h = '<div class="cmp-wrap" tabindex="0" role="region" aria-label="Порівняння класів, ' + DAYS[di].toLowerCase() + ' — таблицю можна гортати вбік"><table class="cmp">' +
+      '<caption class="sr-only">Розклад усіх класів на ' + WD_ACC[di] + '. Обраний клас — ' + esc(CLS()) + '.</caption><thead><tr><th scope="col">Урок</th>';
+    CLASSES.forEach(function (c, i) { h += '<th scope="col"' + (i === ci ? ' class="mine"' : '') + '>' + esc(c) + (i === ci ? '<span class="mine-tag">обраний</span>' : '') + '</th>'; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      h += '<tr' + (i === cur ? ' class="now"' : '') + '><th scope="row"><span class="cmp-n">' + (i + 1) + (i === cur ? ' <span class="sr-only">(іде зараз)</span>' : '') + '</span><span class="cmp-t">' + hm(BELLS[i][0]) + '</span></th>';
+      r.forEach(function (s, j) {
+        var cell;
+        if (!s) cell = '<span class="cmp-empty" aria-hidden="true">—</span><span class="sr-only">немає уроку</span>';
+        else if (isSplit(s)) cell = parts(s).map(function (p, k) { return '<span class="cs"><b>' + (k ? 'Б' : 'А') + '</b>' + esc(p) + '</span>'; }).join('');
+        else cell = '<span class="cdot c-' + cat(s) + '" aria-hidden="true"></span>' + esc(s);
+        h += '<td' + (j === ci ? ' class="mine"' : '') + '>' + cell + '</td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function renderBells() {
+    var now = appNow(), m = minsOf(now), cur = -1;
+    if (isSchoolDay(now)) BELLS.forEach(function (b, i) { if (m >= b[0] && m < b[1]) cur = i; });
+    $('#bellList').innerHTML = BELLS.map(function (b, i) {
+      return '<li' + (i === cur ? ' class="cur"' : '') + '><span class="bn">' + (i + 1) + '</span><span>' + hm(b[0]) + '–' + hm(b[1]) +
+        (i === cur ? '<span class="sr-only"> (іде зараз)</span>' : '') + '</span><span class="bb">' + (i < BELLS.length - 1 ? (BELLS[i + 1][0] - b[1]) + ' хв' : '') + '</span></li>';
+    }).join('');
+  }
+  function setTTDay(i) { S.ttDay = i; renderTT(true); }
+
+  /* ================= друк ================= */
+  function renderPrint() {
+    var ci = CI(), max = 0;
+    DAYS.forEach(function (d) { TT[d].forEach(function (r, i) { if (r[ci]) max = Math.max(max, i + 1); }); });
+    var h = '<div class="ps-head"><div><p class="ps-school">Городищенський ліцей · І семестр 2026/2027</p><h1 class="ps-title">Розклад уроків · ' + esc(CLS()) + '</h1></div>' +
+      '<p class="ps-meta">Час дзвінків — приклад<br>«А / Б» — поділ на групи</p></div><table class="ps-table"><thead><tr><th>№</th><th>Час</th>' +
+      DAYS.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var i = 0; i < max; i++) {
+      h += '<tr><th>' + (i + 1) + '</th><td class="ps-time">' + hm(BELLS[i][0]) + '–' + hm(BELLS[i][1]) + '</td>';
+      DAYS.forEach(function (d) {
+        var s = TT[d][i] ? TT[d][i][ci] : '';
+        h += '<td>' + (s ? (isSplit(s) ? parts(s).map(function (p, k) { return '<span class="ps-g">' + (k ? 'Б' : 'А') + ': ' + esc(fullName(p)) + '</span>'; }).join('') : esc(fullName(s))) : '') + '</td>';
+      });
+      h += '</tr>';
+    }
+    h += '</tbody></table><p class="ps-foot">Надруковано з «Ліцею в кишені» (прототип редизайну сайту gorliceum.ck.ua).</p>';
+    $('#printSheet').innerHTML = h;
+  }
+
+  /* ================= відлік і семестр ================= */
+  function renderCount() {
+    var now = appNow(), hol = holidayAt(now), title, target = null, sub = '', lbl = '';
+    if (hol) {
+      title = hol.name + (hol.key === 'summer' ? '' : ' тривають');
+      var back = nextSchoolDay(now, false);
+      if (back) { target = back; lbl = 'до навчання'; sub = 'Навчання знову з ' + fmt(back) + ' (' + WD_FULL[wdi(back)] + ').'; }
+      else sub = 'Гарного літа! Дати нового навчального року з’являться згодом.';
+    } else {
+      var periods = [
+        { n: 'зимових канікул', from: Y.winter[0], to: Y.winter[1] },
+        { n: 'весняних канікул', from: Y.spring[0], to: Y.spring[1] },
+        { n: 'літніх канікул', from: addDays(Y.s2[1], 1), to: null }
+      ];
+      var p = null;
+      for (var i = 0; i < periods.length; i++) { if (periods[i].from > now) { p = periods[i]; break; } }
+      if (p) {
+        title = 'До ' + p.n; target = p.from; lbl = '';
+        sub = p.to ? 'Канікули: ' + fmt(p.from) + ' – ' + fmt(p.to) + (p.to.getFullYear() !== p.from.getFullYear() ? ' ' + p.to.getFullYear() + ' р.' : '') : 'З ' + fmt(p.from) + '.';
+      } else title = 'Канікули';
+    }
+    $('#countTitle').textContent = title;
+    var h = '';
+    if (target) {
+      var ms = Math.max(0, target - now), days = Math.floor(ms / DAY), hours = Math.floor((ms % DAY) / 36e5);
+      h += '<div class="cd-nums" role="group" aria-label="Лишилося ' + days + ' ' + plural(days, 'день', 'дні', 'днів') + ' ' + hours + ' ' + plural(hours, 'година', 'години', 'годин') + (lbl ? ' ' + lbl : '') + '">' +
+        '<div class="cd-n" aria-hidden="true"><b>' + days + '</b><span>' + plural(days, 'день', 'дні', 'днів') + '</span></div>' +
+        '<div class="cd-n" aria-hidden="true"><b>' + hours + '</b><span>' + plural(hours, 'година', 'години', 'годин') + (lbl ? ' ' + lbl : '') + '</span></div></div>';
+    }
+    h += '<p class="cd-sub">' + esc(sub) + '</p>';
+    // семестр
+    var t = dOnly(now), name, a, b;
+    if (t < Y.s2[0]) { name = 'І семестр'; a = Y.s1[0]; b = Y.s1[1]; } else { name = 'ІІ семестр'; a = Y.s2[0]; b = Y.s2[1]; }
+    var total = Math.round((b - a) / DAY) + 1, weeks = Math.ceil(total / 7);
+    var pr = clamp((now - a) / (total * DAY), 0, 1), pct = Math.round(pr * 100);
+    var wk = clamp(Math.floor(Math.round((t - a) / DAY) / 7) + 1, 1, weeks);
+    var note = t > b ? name + ' завершено ' + fmt(b) : t < a ? name + ' почнеться ' + fmt(a) : 'Тиждень ' + wk + ' з ' + weeks + ' · завершення ' + fmt(b);
+    h += '<div class="sem"><div class="sem-top"><span id="semLbl">' + name + '</span><span>' + pct + '%</span></div>' +
+      '<div class="bar" role="progressbar" aria-labelledby="semLbl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-valuetext="Пройдено ' + pct + '%"><i style="width:' + pct + '%"></i></div>' +
+      '<p>' + note + '</p></div>';
+    $('#countBody').innerHTML = h;
+  }
+
+  /* ================= заміни (приклад) ================= */
+  function subsDate(now, ci) {
+    var t = dOnly(now);
+    if (holidayAt(t)) return null;
+    if (isSchoolDay(t)) { var ls = dayLessons(wdi(t), ci); if (ls.length && minsOf(now) < ls[ls.length - 1].end) return t; }
+    var nd = nextSchoolDay(t, false);
+    if (!nd || diffDays(nd, now) > 3) return null;
+    return nd;
+  }
+  function subsFor(d, ci) {
+    var di = wdi(d), ls = dayLessons(di, ci);
+    if (ls.length < 3) return [];
+    var a = ls[(ci * 2 + 1 + di) % ls.length];
+    var b = ls[(ci * 2 + 4 + di) % ls.length];
+    if (b === a) b = ls[(ls.indexOf(a) + 2) % ls.length];
+    var pool = [];
+    DAYS.forEach(function (_, k) { dayLessons(k, ci).forEach(function (l) { if (!isSplit(l.subj) && l.subj !== a.subj && parts(a.subj).indexOf(l.subj) < 0 && pool.indexOf(l.subj) < 0) pool.push(l.subj); }); });
+    var rep = pool[(di * 3 + ci * 5) % pool.length];
+    return [
+      { n: a.n, k: 'swap', from: a.subj, to: rep, l: a },
+      { n: b.n, k: 'teacher', subj: b.subj, l: b }
+    ].sort(function (x, y) { return x.n - y.n; });
+  }
+  function renderSubs() {
+    var now = appNow(), ci = CI(), d = subsDate(now, ci), el = $('#subsBody');
+    if (!d) {
+      var hol = holidayAt(now);
+      el.innerHTML = '<p class="subs-empty">' + ic('check') + (hol ? 'Канікули — замін немає.' : 'Найближчими днями замін немає.') + '</p>';
+      return;
+    }
+    var n = diffDays(d, now);
+    var when = n === 0 ? 'На сьогодні' : n === 1 ? 'На завтра' : 'На ' + WD_ACC[wdi(d)];
+    var items = subsFor(d, ci);
+    el.innerHTML = '<p class="subs-when">' + when + ', ' + fmt(d) + ' · ' + esc(CLS()) + '</p><ul class="subs-list">' + items.map(function (s) {
+      var body = s.k === 'swap'
+        ? '<p class="sub-k">Заміна предмета</p><p class="sub-x"><span class="sr-only">Замість </span><s>' + esc(subjText(s.from)) + '</s> <span aria-hidden="true">→</span><span class="sr-only"> буде</span> ' + esc(fullName(s.to)) + '</p>'
+        : '<p class="sub-k">Інший учитель</p><p class="sub-x">' + esc(subjText(s.subj)) + ' — урок проведе інший учитель</p>';
+      return '<li class="sub k-' + s.k + '"><span class="sub-n" aria-hidden="true">' + s.n + '</span><div><span class="sr-only">' + s.n + '-й урок. </span>' + body +
+        '<p class="sub-time">' + s.n + '-й урок · ' + hm(s.l.start) + '–' + hm(s.l.end) + '</p></div></li>';
+    }).join('') + '</ul>';
+  }
+  function renderNotify() { $('#notifySw').setAttribute('aria-checked', S.notify ? 'true' : 'false'); }
+
+  /* ================= сервіси ================= */
+  function renderServices() {
+    var list = SVC.concat([ROLE_SVC[S.role]]);
+    $('#svcGrid').innerHTML = list.map(function (s) {
+      return '<a href="#" class="svc"' + (s.toast ? ' data-toast="' + esc(s.toast) + '"' : '') + '><span class="svc-ic">' + ic(s.i) + '</span><span class="svc-t">' + esc(s.t) + '</span><span class="svc-s">' + esc(s.s) + '</span></a>';
+    }).join('') +
+      '<button type="button" class="svc svc-alert" data-open="bully" aria-haspopup="dialog"><span class="svc-ic">' + ic('shield') + '</span><span class="svc-tx"><span class="svc-t">Протидія булінгу</span><span class="svc-s">Повідомити анонімно — без імені й контактів</span></span>' + ic('chev-r', 'svc-go') + '</button>';
+  }
+
+  /* ================= події ================= */
+  function eventsOn(key) { return EVENTS.filter(function (e) { return key >= e.from && key <= (e.to || e.from); }); }
+  function upcoming(now, n) {
+    var t = ymd(dOnly(now));
+    return EVENTS.filter(function (e) { return (e.to || e.from) >= t; }).slice(0, n);
+  }
+  function upLI(e, now) {
+    var d = parse(e.from), today = ymd(dOnly(now)), ongoing = e.from < today;
+    var n = diffDays(d, now), rel = '';
+    if (ongoing) rel = 'триває до ' + fmt(parse(e.to));
+    else rel = cap(WD_FULL[wdi(d)]) + ' · ' + (n === 0 ? 'сьогодні' : n === 1 ? 'завтра' : 'через ' + n + ' ' + plural(n, 'день', 'дні', 'днів'));
+    if (!ongoing && e.to) rel += ' · до ' + fmt(parse(e.to));
+    return '<li><button type="button" class="up" data-goto-date="' + (ongoing ? today : e.from) + '">' +
+      '<span class="up-d k-' + e.k + '" aria-hidden="true"><b>' + d.getDate() + '</b><span>' + MON_S[d.getMonth()] + '</span></span>' +
+      '<span class="up-b"><span class="up-t">' + esc(e.t) + '<span class="sr-only">, ' + fmt(d) + '</span></span><span class="up-m"><span>' + rel + '</span>' + (e.ex ? '<span class="ex">приклад</span>' : '') + '</span></span>' +
+      ic('chev-r', 'up-chev') + '</button></li>';
+  }
+  function renderUpcoming() {
+    var now = appNow();
+    var mini = upcoming(now, 3), full = upcoming(now, 6);
+    var empty = '<li class="ev-empty">' + ic('cal') + 'Найближчих подій поки немає.</li>';
+    $('#upMini').innerHTML = mini.length ? mini.map(function (e) { return upLI(e, now); }).join('') : empty;
+    $('#upList').innerHTML = full.length ? full.map(function (e) { return upLI(e, now); }).join('') : empty;
+  }
+  function renderCal() {
+    var y = S.cal.y, m = S.cal.m, now = appNow(), todayKey = ymd(dOnly(now));
+    var first = new Date(y, m, 1), lead = wdi(first), dim = new Date(y, m + 1, 0).getDate();
+    var rows = Math.ceil((lead + dim) / 7), day = 1 - lead, h = '';
+    var selIn = S.calSel.slice(0, 7) === y + '-' + pad(m + 1);
+    var focusKey = selIn ? S.calSel : (todayKey.slice(0, 7) === y + '-' + pad(m + 1) ? todayKey : ymd(first));
+    var ttl = MON_NOM[m] + ' ' + y;
+    if ($('#calTitle').textContent !== ttl) $('#calTitle').textContent = ttl;
+    var pm = new Date(y, m - 1, 1), nm = new Date(y, m + 1, 1);
+    $('#calPrev').setAttribute('aria-label', 'Попередній місяць: ' + MON_NOM[pm.getMonth()].toLowerCase() + ' ' + pm.getFullYear());
+    $('#calNext').setAttribute('aria-label', 'Наступний місяць: ' + MON_NOM[nm.getMonth()].toLowerCase() + ' ' + nm.getFullYear());
+    for (var r = 0; r < rows; r++) {
+      h += '<tr>';
+      for (var c = 0; c < 7; c++, day++) {
+        var d = new Date(y, m, day);
+        if (day < 1 || day > dim) { h += '<td><span class="cal-out" aria-hidden="true">' + d.getDate() + '</span></td>'; continue; }
+        var key = ymd(d), evs = eventsOn(key), hol = holidayAt(d) && holidayAt(d).key !== 'summer';
+        var lbl = d.getDate() + ' ' + MON_GEN[m] + ', ' + WD_FULL[c] + (key === todayKey ? ', сьогодні' : '') + (evs.length ? ', ' + evs.length + ' ' + plural(evs.length, 'подія', 'події', 'подій') : '') + (hol ? ', канікули' : '');
+        var dots = evs.slice(0, 3).map(function (e) { return '<i class="dot k-' + e.k + '"></i>'; }).join('');
+        h += '<td><button type="button" class="cal-day' + (c > 4 ? ' wknd' : '') + (hol ? ' is-hol' : '') + '" data-date="' + key + '" tabindex="' + (key === focusKey ? 0 : -1) + '"' +
+          ' aria-pressed="' + (key === S.calSel ? 'true' : 'false') + '"' + (key === todayKey ? ' aria-current="date"' : '') + ' aria-label="' + lbl + '">' +
+          '<span aria-hidden="true">' + d.getDate() + '</span><span class="dots" aria-hidden="true">' + dots + '</span></button></td>';
+      }
+      h += '</tr>';
+    }
+    $('#calBody').innerHTML = h;
+  }
+  function renderDayList() {
+    var d = parse(S.calSel), now = appNow(), evs = eventsOn(S.calSel), hol = holidayAt(d);
+    $('#dayTitle').textContent = cap(WD_FULL[wdi(d)]) + ', ' + fmt(d) + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
+    var note = '';
+    if (hol && hol.key !== 'summer') note = '<p class="day-note">' + esc(hol.name) + ' <span class="ex">приклад дат</span></p>';
+    else if (hol) note = '<p class="day-note">Літні канікули</p>';
+    else if (wdi(d) > 4) note = '<p class="day-note">Вихідний</p>';
+    else {
+      var ls = dayLessons(wdi(d), CI());
+      note = '<p class="day-note">Навчальний день · ' + ls.length + ' ' + plural(ls.length, 'урок', 'уроки', 'уроків') + ' у ' + esc(CLS()) + ' · <a href="#rozklad" data-tt-day="' + wdi(d) + '">розклад дня</a></p>';
+    }
+    $('#dayNote').innerHTML = note;
+    $('#dayList').innerHTML = evs.length ? evs.map(function (e) {
+      var f = parse(e.from), when = e.to ? fmt(f) + ' – ' + fmt(parse(e.to)) : fmt(f);
+      var meta = e.k === 'news'
+        ? '<span>' + when + '</span><span>' + esc(e.cat) + '</span><a href="#">Читати новину</a>'
+        : '<span>' + when + '</span><span class="ex">приклад</span>';
+      return '<li class="ev k-' + e.k + '"><span class="ev-bar" aria-hidden="true"></span><div><p class="ev-t">' + esc(e.t) + '</p><p class="ev-m">' + meta + '</p></div></li>';
+    }).join('') : '<li class="ev-empty">' + ic('cal') + 'Подій на цей день немає.</li>';
+  }
+  function selectDate(d, focus) {
+    S.calSel = ymd(d);
+    S.cal = { y: d.getFullYear(), m: d.getMonth() };
+    renderCal();
+    renderDayList();
+    if (focus) { var b = $('#calBody .cal-day[data-date="' + S.calSel + '"]'); if (b) b.focus(); }
+  }
+  function shiftMonth(delta) {
+    var t = new Date(S.cal.y, S.cal.m + delta, 1), now = appNow();
+    S.cal = { y: t.getFullYear(), m: t.getMonth() };
+    S.calSel = (now.getFullYear() === t.getFullYear() && now.getMonth() === t.getMonth()) ? ymd(dOnly(now)) : ymd(t);
+    renderCal();
+    renderDayList();
+  }
+
+  /* ================= новини ================= */
+  var norm = function (s) { return String(s).toLowerCase().replace(/['ʼ`‘]/g, '’'); };
+  function hl(text, q) {
+    if (!q) return esc(text);
+    var nt = norm(text), out = '', i = 0, idx;
+    while ((idx = nt.indexOf(q, i)) > -1) { out += esc(text.slice(i, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>'; i = idx + q.length; }
+    return out + esc(text.slice(i));
+  }
+  function newsCard(n, q) {
+    var d = parse(n.d);
+    return '<article class="ncard"><div class="thumb"><img src="' + esc(n.img) + '" alt="' + esc('Фото до новини: ' + n.t) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__glImgFail&&window.__glImgFail(this)"></div>' +
+      '<div class="nbody"><p class="nmeta"><span class="ncat">' + esc(n.c) + '</span><span aria-hidden="true">·</span><time datetime="' + n.d + '">' + fmt(d) + '</time></p>' +
+      '<h3><a href="#">' + hl(n.t, q) + '</a></h3><p class="nsum">' + hl(n.s, q) + '</p></div></article>';
+  }
+  function renderNewsMini() { $('#newsMini').innerHTML = NEWS.slice(0, 3).map(function (n) { return newsCard(n, ''); }).join(''); }
+  function renderNewsChips() {
+    var cats = ['all'];
+    NEWS.forEach(function (n) { if (cats.indexOf(n.c) < 0) cats.push(n.c); });
+    $('#newsChips').innerHTML = cats.map(function (c) {
+      var cnt = c === 'all' ? NEWS.length : NEWS.filter(function (n) { return n.c === c; }).length;
+      return '<button type="button" class="fchip" data-cat="' + esc(c) + '" aria-pressed="' + (S.newsCat === c ? 'true' : 'false') + '">' + (c === 'all' ? 'Усі' : esc(c)) + '<span class="cnt">' + cnt + '</span></button>';
+    }).join('');
+  }
+  function renderNews() {
+    var q = norm(S.newsQ.trim());
+    var list = NEWS.filter(function (n) { return (S.newsCat === 'all' || n.c === S.newsCat) && (!q || norm(n.t + ' ' + n.s + ' ' + n.c).indexOf(q) > -1); });
+    $$('#newsChips .fchip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === S.newsCat ? 'true' : 'false'); });
+    $('#newsQClear').hidden = !S.newsQ;
+    var filtered = S.newsCat !== 'all' || q;
+    $('#newsCount').textContent = filtered
+      ? (list.length ? 'Знайдено ' + list.length + ' ' + plural(list.length, 'новину', 'новини', 'новин') + ' серед ' + NEWS.length + ' останніх' : 'Нічого не знайдено')
+      : NEWS.length + ' останніх новин · в архіві сайту близько 1300';
+    if (!list.length) {
+      $('#newsWrap').innerHTML = '<div class="empty">' + ic('empty', 'big') + '<h2>Нічого не знайшли</h2><p>Спробуйте інше слово або скиньте фільтри.' +
+        (q ? ' Шукали: «' + esc(S.newsQ.trim()) + '».' : '') + '</p><button type="button" class="btn btn-primary" id="newsReset">Скинути фільтри</button></div>';
+      return;
+    }
+    var shown = filtered ? list : list.slice(0, S.newsShown);
+    var more = !filtered && list.length > shown.length;
+    $('#newsWrap').innerHTML = '<div class="news-list news-full">' + shown.map(function (n) { return newsCard(n, q); }).join('') + '</div>' +
+      '<div class="news-more">' + (more
+        ? '<button type="button" class="btn btn-outline" id="newsMore">Показати ще ' + (list.length - shown.length) + '</button>'
+        : '<a href="#" class="btn btn-outline" data-toast="У прототипі показано 11 останніх новин; в архіві сайту — близько 1300">Архів новин</a>') + '</div>';
+  }
+
+  /* ================= клас, роль, привітання ================= */
+  function clsLabel() { return S.role === 'parent' ? 'Клас дитини' : S.role === 'teacher' ? 'Клас' : 'Мій клас'; }
+  function renderClassUI() {
+    $$('[data-cls-text]').forEach(function (e) { e.textContent = CLS(); });
+    $$('[data-role-text]').forEach(function (e) { e.textContent = ROLES[S.role]; });
+    $$('[data-cls-label]').forEach(function (e) { e.textContent = clsLabel(); });
+    $$('input[name="sbCls"],input[name="ttCls"]').forEach(function (i) { i.checked = i.value === CLS(); });
+    $$('input[name="sbRole"]').forEach(function (i) { i.checked = i.value === S.role; });
+  }
+  function renderHero() {
+    var now = appNow(), h = now.getHours();
+    var g = h >= 5 && h < 12 ? 'Доброго ранку!' : h >= 12 && h < 18 ? 'Добрий день!' : h >= 18 && h < 23 ? 'Добрий вечір!' : 'Доброї ночі!';
+    $('#greet').textContent = g;
+    $('#heroDate').textContent = cap(WD_FULL[wdi(now)]) + ', ' + fmt(now) + (S.demo ? ' · демо-час' : '');
+    $('#greetSub').textContent = S.role === 'parent' ? 'Розклад, заміни й новини класу вашої дитини.' : S.role === 'teacher' ? 'Розклад, заміни й події обраного класу.' : 'Ось твій день у ліцеї — коротко й без зайвого.';
+  }
+  function setClass(c) {
+    if (CLASSES.indexOf(c) < 0) return;
+    S.cls = c; store.set('cls', c);
+    renderAll();
+    announce('Показано клас ' + c);
+  }
+  function setRole(r) {
+    if (!ROLES[r]) return;
+    S.role = r; store.set('role', r);
+    renderClassUI(); renderHero(); renderServices();
+  }
+
+  /* ================= демо-час ================= */
+  function demoBaseDay() { var c = $('input[name="demoDay"]:checked'); return c ? +c.value : wdi(new Date()); }
+  function syncDemoControls() {
+    var day, min, hol;
+    if (S.demo) { day = S.demo.day; min = S.demo.min; hol = S.demo.hol; }
+    else { var r = new Date(); day = wdi(r); min = clamp(Math.round(minsOf(r) / 5) * 5, 420, 1020); hol = false; }
+    $$('input[name="demoDay"]').forEach(function (i) { i.checked = +i.value === day; });
+    var sl = $('#demoTime');
+    if (document.activeElement !== sl || !S.demo) sl.value = min;
+    sl.setAttribute('aria-valuetext', hm(min));
+    $('#demoTimeOut').textContent = hm(min);
+    $('#demoHol').setAttribute('aria-pressed', hol ? 'true' : 'false');
+    var mon = hol ? new Date(2026, 11, 28) : addDays(dOnly(new Date()), -wdi(new Date()));
+    $('#demoWeek').textContent = (hol ? 'Тиждень зимових канікул (приклад): ' : 'Поточний тиждень: ') + fmt(mon) + ' – ' + fmt(addDays(mon, 6));
+  }
+  function renderDemoUI() {
+    var on = !!S.demo, now = appNow();
+    var st = $('#demoState');
+    st.textContent = on ? 'демо: ' + WD_SHORT[wdi(now)].toLowerCase() + ' ' + hm(minsOf(now)) : 'реальний час';
+    st.classList.toggle('on', on);
+    $('#demoReset').disabled = !on;
+    $('#demoBanner').hidden = !on;
+    if (on) $('#demoBannerTxt').textContent = 'Увімкнено демо-час: ' + WD_FULL[wdi(now)] + ', ' + fmt(now) + ', ' + hm(minsOf(now)) + (S.demo.hol ? ' (зимові канікули, приклад)' : '');
+    syncDemoControls();
+  }
+  function setDemo(patch) {
+    var base = S.demo || { day: demoBaseDay(), min: +$('#demoTime').value, hol: false };
+    S.demo = { day: base.day, min: base.min, hol: base.hol };
+    Object.keys(patch).forEach(function (k) { S.demo[k] = patch[k]; });
+    if (patch.day !== undefined && S.demo.day < 5) S.ttDay = S.demo.day;
+    renderTimeBound(true);
+  }
+  function resetDemo() {
+    if (!S.demo) return;
+    var ae = document.activeElement, hadFocus = !!(ae && ae.hasAttribute && ae.hasAttribute('data-demo-reset'));
+    S.demo = null;
+    var now = new Date();
+    if (wdi(now) < 5) S.ttDay = wdi(now);
+    renderTimeBound(true);
+    if (hadFocus) {
+      if (S.view === 'sohodni' && !$('#demoBody').hidden) $('#demoToggle').focus();
+      else { var h1 = $('#view-' + S.view + ' h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); } }
+    }
+    toast('Повернулися до реального часу');
+  }
+
+  /* ================= рендер ================= */
+  var lastTodayKey = '';
+  function renderTimeBound(force) {
+    renderHero();
+    renderLive();
+    renderTodayLessons();
+    renderSubs();
+    renderCount();
+    renderTT(!!force);
+    renderBells();
+    renderDemoUI();
+    var k = ymd(dOnly(appNow()));
+    if (k !== lastTodayKey) { lastTodayKey = k; renderCal(); renderDayList(); }
+    renderUpcoming();
+  }
+  function renderAll() {
+    renderClassUI();
+    renderServices();
+    renderNewsMini();
+    renderNewsChips();
+    renderNews();
+    renderNotify();
+    renderPrint();
+    renderCal();
+    renderDayList();
+    renderTimeBound(true);
+  }
+
+  /* ================= маршрутизація ================= */
+  var VIEWS = { sohodni: 'Сьогодні', rozklad: 'Розклад', novyny: 'Новини', podii: 'Події', shche: 'Ще' };
+  function route(initial) {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    if (!h) h = 'sohodni';
+    if (!VIEWS[h]) { if (!initial) return; h = 'sohodni'; }
+    if (h === S.view && !initial) return;
+    S.view = h;
+    $$('.view').forEach(function (v) { v.hidden = v.id !== 'view-' + h; });
+    $$('[data-nav]').forEach(function (a) { if (a.dataset.nav === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = VIEWS[h] + ' · Городищенський ліцей — Ліцей у кишені';
+    if (initial) return;
+    if (S.pendingScroll) {
+      var target = document.getElementById(S.pendingScroll);
+      S.pendingScroll = null;
+      if (target) { scrollToEl(target); return; }
+    }
+    window.scrollTo(0, 0);
+    var h1 = $('#view-' + h + ' h1');
+    if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  }
+  function scrollToEl(el) {
+    el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    var f = el.matches('h2[tabindex]') ? el : el.querySelector('h2[tabindex]');
+    if (f) f.focus({ preventScroll: true });
+  }
+
+  /* ================= модальні вікна ================= */
+  var M = { cur: null, ret: null, timer: 0 };
+  function focusables(root) {
+    return $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root)
+      .filter(function (e) { return e.getClientRects().length > 0 && !(e.type === 'radio' && !e.checked && $$('input[name="' + e.name + '"]:checked', root).length); });
+  }
+  function openModal(id, opener) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    if (M.cur) closeModal(true, true);
+    clearTimeout(M.timer);
+    M.ret = opener || document.activeElement;
+    M.cur = m;
+    m.hidden = false;
+    $('#app').inert = true;
+    $('.proto-pill').inert = true;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('open'); }); });
+    var af = $$('[data-autofocus]', m).filter(function (e) { return e.getClientRects().length > 0; })[0];
+    var f = af || focusables(m.querySelector('.sheet'))[0];
+    if (f) f.focus({ preventScroll: true });
+  }
+  function closeModal(instant, noRestore) {
+    var m = M.cur;
+    if (!m) return;
+    M.cur = null;
+    m.classList.remove('open');
+    $('#app').inert = false;
+    $('.proto-pill').inert = false;
+    document.body.classList.remove('modal-open');
+    if (instant || reduced()) m.hidden = true;
+    else M.timer = setTimeout(function () { m.hidden = true; }, 230);
+    if (!noRestore && M.ret && document.body.contains(M.ret) && M.ret.focus) M.ret.focus({ preventScroll: true });
+  }
+  function dismissModal() {
+    if (!M.cur) return;
+    if (M.cur.id === 'dlgSetup' && M.cur.dataset.mode === 'onboard') { skipSetup(); return; }
+    closeModal();
+  }
+
+  /* Знайомство / налаштування */
+  function updateObLegend() {
+    var r = ($('input[name="obRole"]:checked') || {}).value || 'student';
+    $('#obClsLegend').textContent = r === 'parent' ? 'Клас вашої дитини' : r === 'teacher' ? 'Клас, який вас цікавить' : 'Ваш клас';
+  }
+  function openSetup(mode, opener) {
+    var m = $('#dlgSetup');
+    m.dataset.mode = mode;
+    var ob = mode === 'onboard';
+    $('#setupTitle').textContent = ob ? 'Вітаємо в «Ліцеї в кишені»' : 'Клас і роль';
+    $('#setupDesc').textContent = ob
+      ? 'Оберіть клас — і розклад, заміни та дзвінки підлаштуються під вас. Налаштування зберігаються лише на цьому пристрої.'
+      : 'Усе на сторінці — розклад, заміни, «Зараз / Далі» — підлаштується під обраний клас.';
+    $('#obTop').hidden = !ob;
+    $('#obFeats').hidden = !ob;
+    $('#setupDone').textContent = ob ? 'Почати' : 'Зберегти';
+    $('#setupSkip').textContent = ob ? 'Пізніше' : 'Скасувати';
+    $$('input[name="obRole"]').forEach(function (i) { i.checked = i.value === S.role; });
+    $$('input[name="obCls"]').forEach(function (i) { i.checked = !!S.cls && i.value === S.cls; });
+    $('#setupErr').hidden = true;
+    updateObLegend();
+    openModal('dlgSetup', opener);
+  }
+  function doneSetup() {
+    var c = $('input[name="obCls"]:checked'), r = $('input[name="obRole"]:checked');
+    if (!c) { $('#setupErr').hidden = false; var f = $('input[name="obCls"]'); if (f) f.focus(); return; }
+    var wasOnboard = $('#dlgSetup').dataset.mode === 'onboard';
+    S.cls = c.value; S.role = r ? r.value : 'student';
+    store.set('cls', S.cls); store.set('role', S.role); store.set('onboarded', true);
+    closeModal();
+    renderAll();
+    toast(wasOnboard ? 'Готово! Показуємо розклад ' + S.cls : 'Збережено: ' + S.cls + ' · ' + ROLES[S.role]);
+  }
+  function skipSetup() {
+    var ob = $('#dlgSetup').dataset.mode === 'onboard';
+    closeModal();
+    if (ob) {
+      if (!S.cls) { S.cls = '9'; store.set('cls', '9'); }
+      store.set('onboarded', true);
+      renderAll();
+      toast('Показуємо ' + S.cls + ' клас. Змінити можна кнопкою «' + clsLabel() + '»');
+    }
+  }
+
+  /* Булінг */
+  function openBully(opener) {
+    var f = $('#bullyForm');
+    f.reset();
+    $('#bText').removeAttribute('aria-invalid');
+    $('#bTextErr').hidden = true;
+    $('#bullyFormWrap').hidden = false;
+    $('#bullyDone').hidden = true;
+    openModal('dlgBully', opener);
+  }
+
+  /* ================= побудова статичних груп ================= */
+  function radios(name, items, cls) {
+    return items.map(function (it) { return '<label class="' + cls + '"><input type="radio" name="' + name + '" value="' + esc(it[0]) + '"><span>' + esc(it[1]) + '</span></label>'; }).join('');
+  }
+  function buildStatic() {
+    var clsItems = CLASSES.map(function (c) { return [c, c]; });
+    var roleItems = Object.keys(ROLES).map(function (r) { return [r, ROLES[r]]; });
+    $('#sbCls').innerHTML = radios('sbCls', clsItems, 'chip');
+    $('#ttCls').innerHTML = radios('ttCls', clsItems, 'chip');
+    $('#obCls').innerHTML = radios('obCls', clsItems, 'chip');
+    $('#sbRole').innerHTML = radios('sbRole', roleItems, 'seg-opt');
+    $('#obRole').innerHTML = radios('obRole', roleItems, 'chip');
+    $('#demoDays').innerHTML = WD_SHORT.map(function (d, i) {
+      return '<label class="seg-opt"><input type="radio" name="demoDay" value="' + i + '" aria-label="' + cap(WD_FULL[i]) + '"><span aria-hidden="true">' + d + '</span></label>';
+    }).join('');
+    $('#dayTabs').innerHTML = DAYS.map(function (d, i) {
+      return '<button type="button" role="tab" class="daytab" id="dtab-' + i + '" data-day="' + i + '" aria-controls="ttPanel" aria-selected="false" tabindex="-1">' +
+        '<span class="dt-s" aria-hidden="true">' + WD_SHORT[i] + '</span><span class="dt-l" aria-hidden="true">' + d + '</span><span class="sr-only">' + d + '</span>' +
+        '<span class="dt-today" hidden>сьогодні</span></button>';
+    }).join('');
+  }
+
+  /* ================= події інтерфейсу ================= */
+  function bind() {
+    // делегування кліків
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var nav = t.closest('[data-nav]');
+      if (nav && nav.dataset.nav === S.view) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); return; }
+      var sc = t.closest('[data-scroll]');
+      if (sc) {
+        var id = sc.dataset.scroll, el = document.getElementById(id);
+        if (sc.tagName === 'BUTTON' || S.view === 'shche') { e.preventDefault(); if (S.view !== 'shche') { S.pendingScroll = id; location.hash = '#shche'; } else if (el) scrollToEl(el); return; }
+        S.pendingScroll = id;
+        return;
+      }
+      var ttd = t.closest('[data-tt-day]');
+      if (ttd) { S.ttCmp = false; setTTDay(+ttd.dataset.ttDay); return; }
+      var proto = t.closest('a[href="#"]');
+      if (proto) { e.preventDefault(); toast(proto.getAttribute('data-toast') || 'У прототипі ця сторінка не зібрана'); return; }
+      var op = t.closest('[data-open]');
+      if (op) { e.preventDefault(); if (op.dataset.open === 'setup') openSetup('settings', op); else if (op.dataset.open === 'bully') openBully(op); return; }
+      var cl = t.closest('[data-close]');
+      if (cl && M.cur && M.cur.contains(cl)) { e.preventDefault(); dismissModal(); return; }
+      var gd = t.closest('[data-goto-date]');
+      if (gd) {
+        selectDate(parse(gd.dataset.gotoDate), false);
+        if (S.view !== 'podii') location.hash = '#podii';
+        else { var dt = $('#dayTitle'); dt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); dt.focus({ preventScroll: true }); }
+        return;
+      }
+      if (t.closest('[data-demo-reset]')) { resetDemo(); return; }
+    });
+
+    // клавіатура для модальних вікон
+    document.addEventListener('keydown', function (e) {
+      if (!M.cur) return;
+      if (e.key === 'Escape') { e.preventDefault(); dismissModal(); return; }
+      if (e.key === 'Tab') {
+        var f = focusables(M.cur.querySelector('.sheet'));
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !M.cur.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !M.cur.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // маршрути
+    window.addEventListener('hashchange', function () { route(false); });
+    $('#skipLink').addEventListener('click', function (e) { e.preventDefault(); var m = $('#main'); m.focus({ preventScroll: true }); m.scrollIntoView(); });
+
+    // шапка при прокрутці
+    var ab = $('#appbar');
+    window.addEventListener('scroll', function () { ab.classList.toggle('scrolled', window.scrollY > 4); }, { passive: true });
+
+    // клас і роль (сайдбар, розклад)
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'sbCls' || t.name === 'ttCls') setClass(t.value);
+      else if (t.name === 'sbRole') setRole(t.value);
+      else if (t.name === 'obRole') updateObLegend();
+      else if (t.name === 'obCls') $('#setupErr').hidden = true;
+      else if (t.name === 'demoDay') setDemo({ day: +t.value });
+    });
+
+    // налаштування
+    $('#setupDone').addEventListener('click', doneSetup);
+    $('#setupSkip').addEventListener('click', skipSetup);
+
+    // демо-час
+    $('#demoToggle').addEventListener('click', function () {
+      var b = this, open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('#demoBody').hidden = !open;
+    });
+    $('#demoTime').addEventListener('input', function () { setDemo({ min: +this.value }); });
+    $$('[data-preset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = { min: +b.dataset.preset, hol: false }, d = S.demo ? S.demo.day : demoBaseDay();
+        if (d > 4) p.day = 0;
+        setDemo(p);
+      });
+    });
+    $('#demoHol').addEventListener('click', function () {
+      var on = !(S.demo && S.demo.hol);
+      setDemo({ hol: on });
+      toast(on ? 'Демо: тиждень зимових канікул (28 грудня – 3 січня, приклад дат)' : 'Демо: поточний тиждень');
+    });
+
+    // сповіщення
+    $('#notifySw').addEventListener('click', function () {
+      S.notify = !S.notify; store.set('notify', S.notify); renderNotify();
+      toast(S.notify ? 'Сповіщення про заміни для ' + CLS() + ' увімкнено. У прототипі нічого не надсилається' : 'Сповіщення про заміни вимкнено');
+    });
+
+    // розклад
+    $('#dayTabs').addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) setTTDay(+t.dataset.day); });
+    $('#dayTabs').addEventListener('keydown', function (e) {
+      var t = e.target.closest('[role="tab"]'); if (!t) return;
+      var i = +t.dataset.day;
+      if (e.key === 'ArrowRight') i = (i + 1) % 5;
+      else if (e.key === 'ArrowLeft') i = (i + 4) % 5;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = 4;
+      else return;
+      e.preventDefault(); setTTDay(i); $('#dtab-' + i).focus();
+    });
+    $('#modeSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]'); if (!b) return;
+      S.ttMode = b.dataset.mode; store.set('ttMode', S.ttMode); renderTT(true);
+    });
+    $('#cmpSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cmp]'); if (!b) return;
+      S.ttCmp = b.dataset.cmp === '1'; renderTT(true);
+    });
+    $('#btnPrint').addEventListener('click', function () { renderPrint(); window.print(); });
+    window.addEventListener('beforeprint', renderPrint);
+
+    // новини
+    $('#newsQ').addEventListener('input', function () { S.newsQ = this.value; renderNews(); });
+    $('#newsQClear').addEventListener('click', function () { S.newsQ = ''; $('#newsQ').value = ''; renderNews(); $('#newsQ').focus(); });
+    $('#newsChips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (!b) return; S.newsCat = b.dataset.cat; renderNews(); });
+    $('#newsWrap').addEventListener('click', function (e) {
+      if (e.target.closest('#newsReset')) { S.newsCat = 'all'; S.newsQ = ''; $('#newsQ').value = ''; renderNews(); $('#newsQ').focus(); }
+      else if (e.target.closest('#newsMore')) {
+        var before = S.newsShown; S.newsShown = NEWS.length; renderNews();
+        var cards = $$('#newsWrap .ncard h3 a'); if (cards[before]) cards[before].focus();
+      }
+    });
+
+    // календар
+    $('#calPrev').addEventListener('click', function () { shiftMonth(-1); });
+    $('#calNext').addEventListener('click', function () { shiftMonth(1); });
+    $('#calToday').addEventListener('click', function () { selectDate(dOnly(appNow()), true); });
+    $('#calBody').addEventListener('click', function (e) { var b = e.target.closest('.cal-day'); if (b) selectDate(parse(b.dataset.date), true); });
+    $('#calBody').addEventListener('keydown', function (e) {
+      var b = e.target.closest('.cal-day'); if (!b) return;
+      var d = parse(b.dataset.date), n = null, dim;
+      switch (e.key) {
+        case 'ArrowLeft': n = addDays(d, -1); break;
+        case 'ArrowRight': n = addDays(d, 1); break;
+        case 'ArrowUp': n = addDays(d, -7); break;
+        case 'ArrowDown': n = addDays(d, 7); break;
+        case 'Home': n = addDays(d, -wdi(d)); break;
+        case 'End': n = addDays(d, 6 - wdi(d)); break;
+        case 'PageUp': dim = new Date(d.getFullYear(), d.getMonth(), 0).getDate(); n = new Date(d.getFullYear(), d.getMonth() - 1, Math.min(d.getDate(), dim)); break;
+        case 'PageDown': dim = new Date(d.getFullYear(), d.getMonth() + 2, 0).getDate(); n = new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), dim)); break;
+        default: return;
+      }
+      e.preventDefault(); selectDate(n, true);
+    });
+
+    // булінг
+    $('#bullyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = $('#bText');
+      if (t.value.trim().length < 3) { t.setAttribute('aria-invalid', 'true'); $('#bTextErr').hidden = false; t.focus(); return; }
+      t.removeAttribute('aria-invalid'); $('#bTextErr').hidden = true;
+      $('#bullyFormWrap').hidden = true; $('#bullyDone').hidden = false;
+      $('#bullyDoneTitle').focus();
+      toast('У прототипі нічого не надсилається');
+    });
+    $('#bText').addEventListener('input', function () { if (this.value.trim().length >= 3) { this.removeAttribute('aria-invalid'); $('#bTextErr').hidden = true; } });
+
+    // «Ще»
+    $('#a2hsHide').addEventListener('click', function () {
+      store.set('a2hsHidden', true); $('#a2hs').hidden = true;
+      var h = $('#h-proto'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+      toast('Підказку сховано. Повернути — «Почати знайомство спочатку»');
+    });
+    $('#resetAll').addEventListener('click', function () {
+      store.clear();
+      S.cls = null; S.role = 'student'; S.notify = false; S.ttMode = 'detailed'; S.ttCmp = false;
+      $('#a2hs').hidden = false;
+      renderAll();
+      openSetup('onboard', this);
+    });
+
+    // оновлення часу
+    setInterval(function () { if (!S.demo && !document.hidden) renderTimeBound(false); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !S.demo) renderTimeBound(false); });
+  }
+
+  /* ================= старт ================= */
+  function init() {
+    buildStatic();
+    var now = appNow();
+    S.ttDay = wdi(now) < 5 ? wdi(now) : 0;
+    S.cal = { y: now.getFullYear(), m: now.getMonth() };
+    S.calSel = ymd(dOnly(now));
+    lastTodayKey = S.calSel;
+    var standalone = false;
+    try { standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
+    if (store.get('a2hsHidden', false) || standalone) $('#a2hs').hidden = true;
+    bind();
+    renderAll();
+    route(true);
+    if (!store.get('onboarded', false)) openSetup('onboard', null);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

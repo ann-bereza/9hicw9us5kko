@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Городищенський ліцей — Прототип 2 · Ліцейна республіка</title>
+<meta name="description" content="Концепт головної сторінки Городищенського ліцею: економічний і правовий профілі, новини, спільноти, досягнення.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0e0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap">
+<script>
+/* Тема й режим руху — до першого малювання, щоб не блимало */
+(function () {
+  var d = document.documentElement, t = 'dark';
+  try { var s = localStorage.getItem('gorliceum-proto2-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+  d.setAttribute('data-theme', t);
+  try {
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('motion');
+  } catch (e) {}
+})();
+/* Фото не завантажилось — показуємо фірмовий градієнт */
+function imgFail(img) {
+  var box = img && img.parentNode;
+  if (!box) return;
+  box.classList.add('is-fallback');
+  if (img.alt) {
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', img.alt + ' (фото тимчасово недоступне)');
+  }
+  box.removeChild(img);
+}
+/* Логотип не завантажився — монограма */
+function logoFail(img) {
+  var box = img && img.parentNode;
+  if (!box) return;
+  var m = document.createElement('span');
+  m.className = 'mono';
+  m.setAttribute('role', 'img');
+  m.setAttribute('aria-label', img.alt || 'Логотип ліцею');
+  m.textContent = 'ГЛ';
+  box.replaceChild(m, img);
+}
+</script>
+<style>
+/* ================= Токени ================= */
+:root{
+  --font-d:"Unbounded","Arial Black",system-ui,sans-serif;
+  --font-t:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --gut:16px;
+  --max:1320px;
+  --hdr:64px;
+  --ease:cubic-bezier(.2,.75,.15,1);
+  --green:#1f8a3b;
+  --red-fill:#d9363e;
+  --star:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+@media (min-width:760px){:root{--gut:32px}}
+@media (min-width:1200px){:root{--gut:48px}}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c0e0a; --bg-2:#14170f; --bg-3:#1e2218;
+  --text:#f1f3e8; --muted:#a9b09c;
+  --rule:rgba(241,243,232,.14); --rule-2:rgba(241,243,232,.38);
+  --accent:#c8f53c; --accent-text:#c8f53c; --on-accent:#0c0e0a;
+  --red:#ff5a5f; --focus:#c8f53c;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f3ea; --bg-2:#e9e8dc; --bg-3:#ffffff;
+  --text:#0f120c; --muted:#4d5346;
+  --rule:rgba(15,18,12,.14); --rule-2:rgba(15,18,12,.42);
+  --accent:#c8f53c; --accent-text:#3b6500; --on-accent:#0f120c;
+  --red:#c4262e; --focus:#2f5200;
+}
+
+/* ================= База ================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-t);font-size:1rem;line-height:1.6;
+  overflow-x:hidden;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .35s ease,color .35s ease;
+}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{overflow-wrap:break-word}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-lg{width:36px;height:36px;stroke-width:1.6}
+.skip{position:absolute;left:var(--gut);top:-120px;z-index:200;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--accent);color:var(--on-accent);font-weight:800;border-radius:999px;text-decoration:none}
+.skip:focus{top:10px}
+main:focus{outline:none}
+section[id],footer[id],[id="dokumenty"]{scroll-margin-top:calc(var(--hdr) + 12px)}
+
+/* Заглушки */
+.ph{display:inline-block;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;font-weight:600;line-height:1.4;padding:1px 8px;border:1.5px dashed var(--red);color:var(--red);border-radius:4px;background:transparent;background:color-mix(in srgb,var(--red) 9%,transparent)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:800;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;background:none;transition:transform .25s var(--ease),background-color .25s,border-color .25s,color .25s}
+.btn .ic{transition:transform .25s var(--ease)}
+.btn:hover .ic{transform:translateX(3px)}
+.btn--accent{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+html[data-theme="light"] .btn--accent{border-color:var(--on-accent)}
+.btn--accent:hover{transform:translateY(-2px)}
+.btn--ghost{color:var(--text);border-color:var(--rule-2)}
+.btn--ghost:hover{border-color:var(--text)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:.92rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--rule-2);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.icon-btn:hover{background:var(--bg-3);border-color:var(--text)}
+.icon-btn[aria-disabled="true"]{opacity:.35;cursor:not-allowed}
+.icon-btn[aria-disabled="true"]:hover{background:transparent;border-color:var(--rule-2)}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--accent)}
+.more:hover .ic{transform:translateX(3px)}
+.more .ic{transition:transform .25s var(--ease)}
+
+/* Медіа + фірмовий запасний градієнт */
+.media{position:relative;display:block;overflow:hidden;background:
+  radial-gradient(120% 90% at 12% 8%,rgba(200,245,60,.55),transparent 55%),
+  radial-gradient(90% 80% at 92% 96%,rgba(217,54,62,.62),transparent 60%),
+  linear-gradient(135deg,#1f8a3b 0%,#0c0e0a 78%)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.media.is-fallback::after{content:"ГЛ";position:absolute;left:16px;bottom:12px;font-family:var(--font-d);font-weight:900;font-size:clamp(1.4rem,3vw,2.4rem);letter-spacing:-.03em;color:rgba(241,243,232,.9)}
+.media.is-fallback::before{content:"";position:absolute;right:16px;top:16px;width:22px;height:22px;background:#d9363e;clip-path:var(--star)}
+
+/* ================= Шапка ================= */
+.hdr{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--rule);transition:box-shadow .3s}
+.hdr.is-scrolled{box-shadow:0 14px 30px -24px rgba(0,0,0,.7)}
+.hdr-in{display:flex;align-items:center;gap:12px;height:var(--hdr)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;text-decoration:none;flex:none}
+.brand-mark{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.brand-mark img{width:44px;height:44px;object-fit:cover;object-position:1.2% 50%;clip-path:circle(44.5% at 50% 49.7%)}
+.brand-name{font-family:var(--font-d);font-weight:700;font-size:.7rem;line-height:1.2;letter-spacing:.02em;text-transform:uppercase}
+.mono{position:relative;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:.85rem;letter-spacing:-.02em}
+.mono::after{content:"";position:absolute;top:0;right:0;width:13px;height:13px;background:var(--red-fill);clip-path:var(--star)}
+.nav{display:none}
+.nav-list{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:.95rem;cursor:pointer;transition:background-color .2s}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{background:var(--bg-3)}
+.nav-btn .ic{width:16px;height:16px;transition:transform .25s var(--ease)}
+.nav-btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.hdr-tools{display:flex;align-items:center;gap:8px}
+.hdr-cta{display:none}
+.burger{display:grid}
+.theme-toggle .i-moon{display:none}
+html[data-theme="light"] .theme-toggle .i-sun{display:none}
+html[data-theme="light"] .theme-toggle .i-moon{display:block}
+@media (min-width:600px){.hdr-cta{display:inline-flex}}
+@media (min-width:1120px){.nav{display:block}.burger{display:none}.hdr-in{gap:20px}}
+
+/* Мега-панель (десктоп) */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg-2);border-bottom:1px solid var(--rule-2);box-shadow:0 40px 60px -40px rgba(0,0,0,.65)}
+.mega-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding-block:36px 44px}
+.mega-k{font-family:var(--font-d);font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.03em;margin:0 0 14px}
+.mega-d{color:var(--muted);margin:0;max-width:36ch}
+.mega-links{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.mega-links li{break-inside:avoid}
+.mega-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:700;font-size:1.05rem}
+.mega-links a .ic{opacity:.45;transition:transform .25s var(--ease),opacity .25s}
+.mega-links a:hover{color:var(--accent-text)}
+.mega-links a:hover .ic{opacity:1;transform:translateX(4px)}
+.motion .mega:not([hidden]){animation:dropIn .35s var(--ease)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Повноекранне меню */
+.menu{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-12px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.menu.is-open{opacity:1;transform:none}
+.menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--hdr);border-bottom:1px solid var(--rule)}
+.menu-list{list-style:none;margin:0;padding:8px 0 0}
+.menu-sec{border-bottom:1px solid var(--rule)}
+.menu-sec-btn{width:100%;display:flex;align-items:center;gap:14px;padding:18px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--font-d);font-weight:800;font-size:clamp(1.55rem,7.4vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.menu-sec-btn .n{font-family:var(--font-t);font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--accent-text);align-self:flex-start;padding-top:.5em}
+.menu-sec-btn .t{flex:1;min-width:0}
+.menu-sec-btn .ic{width:28px;height:28px;transition:transform .3s var(--ease)}
+.menu-sec-btn[aria-expanded="true"] .ic{transform:rotate(45deg)}
+.menu-sec-btn[aria-expanded="true"] .t{color:var(--accent-text)}
+.menu-sub{list-style:none;margin:0;padding:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.menu-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--rule-2);border-radius:999px;text-decoration:none;font-weight:700}
+.menu-sub a:hover{border-color:var(--text)}
+.menu-foot{display:grid;gap:18px;padding:28px 0 40px}
+.menu-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.menu-extra a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+
+/* ================= Hero ================= */
+.hero{position:relative;overflow:hidden}
+.orb{position:absolute;z-index:0;top:-90px;right:-46%;width:min(130vw,820px);height:auto;color:var(--rule-2);pointer-events:none}
+.orb-stars{color:var(--red)}
+@media (min-width:1000px){.orb{top:-150px;right:-7%}}
+.motion .orb{animation:spin 140s linear infinite}
+.is-paused .orb{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:1;padding-block:40px 44px}
+@media (min-width:1000px){.hero-in{padding-block:80px 72px}}
+.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0;font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";width:12px;height:12px;background:var(--red-fill);clip-path:var(--star)}
+.h1{margin:18px 0 0;font-family:var(--font-d);font-weight:800;font-size:clamp(2.4rem,11.2vw,9rem);line-height:.96;letter-spacing:-.045em}
+.h1 .w{display:block;overflow:hidden;padding:.08em 0 .14em;margin:-.08em 0 -.14em}
+.h1 .w-in{display:inline-block}
+.h1 .w:nth-child(2){padding-left:14%;color:var(--accent-text)}
+.h1 .w:nth-child(3){padding-left:6%}
+.h1 .pt{color:var(--red)}
+@media (min-width:1000px){.h1 .w:nth-child(2){padding-left:27%}.h1 .w:nth-child(3){padding-left:11%}}
+.motion .h1 .w-in{animation:wordUp 1.05s var(--ease) both;animation-delay:calc(.12s + var(--i) * .15s)}
+@keyframes wordUp{from{transform:translateY(108%)}to{transform:none}}
+.hero-row{display:grid;gap:36px;margin-top:34px}
+@media (min-width:1000px){.hero-row{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;margin-top:60px;align-items:end}}
+.rot{margin:0;font-family:var(--font-d);font-weight:600;font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.4;letter-spacing:-.01em}
+.rot-box{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;padding:.04em .42em;border-radius:4px;background:var(--accent);color:var(--on-accent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html:not(.motion) .rot-box{display:inline}
+.rot-word{display:inline-block}
+.rot-word.swap{animation:rotIn .6s var(--ease) both}
+@keyframes rotIn{from{transform:translateY(85%);opacity:0}to{transform:none;opacity:1}}
+.hero-sub{margin:18px 0 0;max-width:54ch;font-size:clamp(1.02rem,1.3vw,1.18rem);color:var(--muted)}
+.hero-sub b{color:var(--text)}
+.hero .btn-row{margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule-2)}
+.stat{padding:18px 14px 18px 0;border-bottom:1px solid var(--rule)}
+.stat:nth-child(odd){border-right:1px solid var(--rule)}
+.stat:nth-child(even){padding-left:16px;padding-right:0}
+.stat dt{font-family:var(--font-d);font-weight:800;font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1;letter-spacing:-.05em}
+.stat dd{margin:8px 0 0;color:var(--muted);font-size:.86rem;line-height:1.4}
+
+/* Бігучий рядок */
+.ticker{position:relative;z-index:1;display:flex;align-items:stretch;background:var(--accent);color:var(--on-accent);--focus:var(--on-accent)}
+.ticker-pause{flex:none;width:56px;border:0;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;cursor:pointer;--focus:var(--accent)}
+.ticker-pause:focus-visible{outline-offset:-6px}
+.ticker-pause .i-play{display:none}
+.ticker-pause[aria-pressed="true"] .i-play{display:block}
+.ticker-pause[aria-pressed="true"] .i-pause{display:none}
+html:not(.motion) .ticker-pause{display:none}
+.ticker-label{flex:none;display:none;align-items:center;padding:0 18px;border-right:1.5px solid var(--on-accent);font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+@media (min-width:700px){.ticker-label{display:flex}}
+.ticker-view{flex:1;min-width:0;overflow:hidden}
+html:not(.motion) .ticker-view{overflow-x:auto}
+.ticker-track{display:flex;width:max-content}
+.motion .ticker-track{animation:marquee var(--dur,80s) linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.ticker.is-paused .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ticker-list{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.ticker-list li{display:flex;align-items:center;flex:none}
+.ticker-list li::after{content:"";width:13px;height:13px;margin:0 24px;background:var(--red-fill);clip-path:var(--star)}
+.ticker-list a{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 2px;white-space:nowrap;text-decoration:none;font-family:var(--font-d);font-weight:600;font-size:.92rem;letter-spacing:-.01em}
+.ticker-list a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.ticker-list a:focus-visible{outline-offset:-4px}
+.ticker-list time{font-family:var(--font-t);font-weight:800;font-size:.72rem;letter-spacing:.06em;opacity:.78}
+
+/* ================= Секції ================= */
+.sec{position:relative;padding-block:72px;border-top:1px solid var(--rule)}
+@media (min-width:1000px){.sec{padding-block:120px}}
+.sec-head{display:grid;gap:14px;margin-bottom:40px}
+@media (min-width:1000px){.sec-head{grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px;margin-bottom:64px;align-items:start}}
+.sec-num{display:flex;align-items:center;gap:10px;margin:0;padding-top:.4em;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sec-num b{font-family:var(--font-d);font-size:.95rem;letter-spacing:0;color:var(--accent-text)}
+.sec-num::after{content:"";flex:1;max-width:140px;height:1px;background:var(--rule-2)}
+.sec-title{margin:0;font-family:var(--font-d);font-weight:800;font-size:clamp(2.05rem,7vw,5.5rem);line-height:.98;letter-spacing:-.04em}
+.sec-sub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-top:18px}
+.sec-intro{margin:0;max-width:48ch;color:var(--muted);font-size:1.05rem}
+
+/* Скрол-поява */
+.motion [data-reveal]{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.motion [data-reveal]:not(.is-in){opacity:0;transform:translateY(32px)}
+
+/* ================= 01 Новини ================= */
+.news-grid{display:grid;gap:48px 32px}
+@media (min-width:700px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story--lead{grid-column:1/-1}}
+@media (min-width:1000px){
+  .news-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 40px}
+  .story--lead{grid-column:1/span 7;grid-row:1/span 2}
+  .s1{grid-column:8/span 5;grid-row:1}
+  .s2{grid-column:8/span 5;grid-row:2}
+  .s3{grid-column:1/span 5;grid-row:3}
+  .s4{grid-column:6/span 7;grid-row:3}
+}
+.story{position:relative;display:grid;grid-template-areas:"m" "meta" "t" "s";align-content:start}
+.story .media{grid-area:m;aspect-ratio:16/10;border-radius:4px}
+.s3 .media{aspect-ratio:4/3}
+.s4 .media{aspect-ratio:16/9}
+.story-meta{grid-area:meta;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:18px 0 8px;font-size:.85rem;color:var(--muted)}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.story-title{grid-area:t;margin:0;font-family:var(--font-d);font-weight:700;font-size:clamp(1.12rem,1.6vw,1.4rem);line-height:1.22;letter-spacing:-.015em}
+.story-title a{text-decoration:none;background-image:linear-gradient(var(--accent),var(--accent));background-size:0% 3px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .45s var(--ease)}
+.story:hover .story-title a,.story:focus-within .story-title a{background-size:100% 3px}
+.story-title a::after{content:"";position:absolute;inset:0;z-index:3}
+.story-title a:focus-visible{outline:none}
+.story-title a:focus-visible::after{outline:3px solid var(--focus);outline-offset:6px;border-radius:4px}
+.story-sum{grid-area:s;margin:10px 0 0;color:var(--muted)}
+.badge{grid-area:m;justify-self:end;align-self:start;z-index:2;margin:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);opacity:0;transform:scale(.6);transition:opacity .3s,transform .45s var(--ease)}
+.story:hover .badge,.story:focus-within .badge{opacity:1;transform:none}
+.story:hover .media img{transform:scale(1.045)}
+@media (hover:hover) and (min-width:700px){
+  .story--s .story-sum{grid-area:m;align-self:end;z-index:2;margin:14px;padding:14px 16px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-weight:600;line-height:1.45;opacity:0;transform:translateY(16px);transition:opacity .35s var(--ease),transform .5s var(--ease);pointer-events:none}
+  .story--s:hover .story-sum,.story--s:focus-within .story-sum{opacity:1;transform:none}
+}
+.story--lead{display:block}
+.story--lead .media{aspect-ratio:4/3}
+@media (min-width:1000px){.story--lead .media{aspect-ratio:6/5}}
+.flag{position:absolute;left:14px;top:14px;z-index:1;padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--text);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.lead-body{position:relative;z-index:1;margin:-44px 12% 0 0;padding:20px 20px 0 0;background:var(--bg)}
+@media (min-width:1000px){.lead-body{margin:-110px 0 0 14%;padding:30px 0 0 34px}}
+.lead-body .story-meta{margin-top:0}
+.story--lead .story-title{font-size:clamp(1.65rem,3.4vw,3rem);line-height:1.06;letter-spacing:-.03em}
+.story--lead .story-sum{margin-top:16px;max-width:44ch;font-size:1.1rem;color:var(--text)}
+.read{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:800;color:var(--accent-text)}
+.archive{margin-top:72px;display:grid;gap:22px}
+.archive-link{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:24px 0;border-block:1px solid var(--rule-2);text-decoration:none;overflow:hidden;isolation:isolate}
+.archive-link::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.archive-link:hover::before{transform:none}
+.archive-link:hover{color:var(--on-accent)}
+.archive-k{font-family:var(--font-d);font-weight:800;font-size:clamp(1.5rem,4vw,3rem);line-height:1;letter-spacing:-.03em}
+.archive-n{grid-column:1;font-weight:600;color:inherit;opacity:.8}
+.archive-go{grid-column:2;grid-row:1/span 2;width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.archive-link:focus-visible{outline-offset:4px}
+.rubrics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rubrics a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--rule-2);border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
+.rubrics a:hover{border-color:var(--text)}
+.rubrics-l{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+
+/* ================= 02 Профіль / тест ================= */
+.quiz-layout{display:grid;gap:44px}
+@media (min-width:1000px){.quiz-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.prof-card{min-width:0;padding:16px 14px;border:1px solid var(--rule-2);border-radius:6px}
+.prof-card .letter{display:block;font-family:var(--font-d);font-weight:900;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
+.prof-card:first-child .letter{color:var(--accent-text)}
+.prof-card:last-child .letter{color:var(--red)}
+.prof-card b{display:block;margin-top:12px;font-family:var(--font-d);font-weight:700;font-size:.92rem;line-height:1.2;letter-spacing:-.01em}
+.prof-card span.d{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.4}
+.aside-note{margin:18px 0 0;color:var(--muted)}
+.aside-note b{color:var(--text)}
+.why{margin-top:32px}
+.why h3{margin:0 0 12px;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pills li{padding:8px 14px;border-radius:999px;background:var(--bg-2);border:1px solid var(--rule);font-weight:700;font-size:.9rem}
+.quiz{position:relative;padding:24px 18px;border:1px solid var(--rule-2);border-radius:8px;background:var(--bg-2)}
+@media (min-width:700px){.quiz{padding:40px}}
+.quiz::before{content:"";position:absolute;right:-1px;top:-1px;width:72px;height:72px;background:var(--accent);clip-path:polygon(100% 0,0 0,100% 100%);border-top-right-radius:8px}
+.quiz-top{display:flex;align-items:center;gap:16px;margin:0 56px 26px 0}
+.quiz-step{margin:0;white-space:nowrap;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar-fill{display:block;width:0;height:100%;background:var(--accent);transition:width .45s var(--ease)}
+.q-text{margin:0 0 22px;font-family:var(--font-d);font-weight:700;font-size:clamp(1.3rem,2.5vw,1.95rem);line-height:1.2;letter-spacing:-.02em}
+.q-text:focus{outline:none}
+.q-text:focus-visible{outline:3px solid var(--focus);outline-offset:6px}
+.motion .q-form.q-in .q-text,.motion .q-form.q-in .opts{animation:qIn .5s var(--ease) both}
+.motion .q-form.q-in .opts{animation-delay:.06s}
+@keyframes qIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt-input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.opt-box{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border:1.5px solid var(--rule-2);border-radius:6px;background:var(--bg);font-weight:600;line-height:1.35;transition:background-color .2s,border-color .2s,color .2s}
+.opt:hover .opt-box{border-color:var(--text)}
+.opt-key{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-family:var(--font-d);font-weight:700;font-size:.82rem}
+.opt-input:checked + .opt-box{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+html[data-theme="light"] .opt-input:checked + .opt-box{border-color:var(--on-accent)}
+.opt-input:checked + .opt-box .opt-key{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.opt-input:focus-visible + .opt-box{outline:3px solid var(--focus);outline-offset:3px}
+.q-hint{min-height:1.6em;margin:14px 0 0;font-weight:700;color:var(--red)}
+.quiz-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.quiz-nav #q-next{margin-left:auto}
+.res-k{margin:0;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.res-title{margin:10px 0 12px;font-family:var(--font-d);font-weight:800;font-size:clamp(1.8rem,4vw,3.1rem);line-height:1.04;letter-spacing:-.035em}
+.res-title:focus{outline:none}
+.res-title:focus-visible{outline:3px solid var(--focus);outline-offset:6px}
+.res-lead{margin:0 0 22px;font-size:1.08rem}
+.motion .q-result:not([hidden]){animation:qIn .55s var(--ease) both}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--rule)}
+.split-e{background:var(--accent);transition:width .8s var(--ease)}
+.split-l{background:var(--red-fill);transition:width .8s var(--ease)}
+.split-legend{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-weight:800;font-size:.9rem}
+.res-list{list-style:none;margin:22px 0 0;padding:0}
+.res-list li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+@media (min-width:560px){.res-list li{grid-template-columns:170px minmax(0,1fr);gap:16px}}
+.res-list b{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);padding-top:.25em}
+.res-note{margin:8px 0 24px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:.94rem}
+
+/* ================= 03 Хронологія ================= */
+.tl-vp{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gut),calc((100% - var(--max)) / 2 + var(--gut)));overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-block:10px 18px}
+.tl-vp::-webkit-scrollbar{display:none}
+.tl-vp:focus-visible{outline-offset:-3px}
+.tl-vp.is-drag{scroll-snap-type:none;cursor:grabbing;scroll-behavior:auto;user-select:none;-webkit-user-select:none}
+.tl-track{display:flex;width:max-content;list-style:none;margin:0;padding:0 max(var(--gut),calc((100% - var(--max)) / 2 + var(--gut)))}
+.tl-item{position:relative;flex:none;width:min(78vw,340px);padding:52px 28px 6px 0;scroll-snap-align:start}
+.tl-item::before{content:"";position:absolute;left:0;right:0;top:19px;height:1px;background:var(--rule-2)}
+.tl-item::after{content:"";position:absolute;left:0;top:12px;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.tl-item--soft::after{background:var(--bg);border:2px dashed var(--accent-text)}
+.tl-item--hot::after{background:var(--red-fill)}
+.tl-h{margin:0}
+.tl-year{display:block;font-family:var(--font-d);font-weight:800;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1;letter-spacing:-.045em}
+.tl-item--soft .tl-year{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.15;letter-spacing:-.02em;color:var(--accent-text);padding-block:.2em}
+.tl-item--hot .tl-year{color:var(--red)}
+.tl-title{display:block;margin-top:14px;font-family:var(--font-d);font-weight:700;font-size:1.08rem;line-height:1.25;letter-spacing:-.01em}
+.tl-item p{margin:10px 0 0;color:var(--muted);font-size:.96rem}
+.tl-item--end{padding-right:0}
+.tl-item--end::after{background:var(--text)}
+.tl-item--end .tl-year{color:var(--accent-text)}
+.tl-item--end .more{margin-top:12px}
+.tl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px}
+.tl-progress{position:relative;flex:1 1 160px;height:2px;background:var(--rule)}
+.tl-thumb{position:absolute;left:0;top:-1px;width:20%;height:4px;border-radius:4px;background:var(--accent);transition:left .15s linear}
+.tl-hint{margin:0;color:var(--muted);font-size:.86rem;flex:1 0 100%}
+.tl-btns{display:flex;gap:10px}
+.tl-btns .icon-btn{width:52px;height:52px}
+@media (min-width:700px){.tl-hint{flex:0 1 auto}}
+
+/* ================= 04 Спільноти ================= */
+.clubs{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-items:start}
+@media (min-width:700px){.clubs{grid-template-columns:repeat(2,minmax(0,1fr))}.c6{grid-column:1/-1}}
+@media (min-width:1000px){
+  .clubs{grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  .c1{grid-column:span 7}.c2{grid-column:span 5}
+  .c3,.c4,.c5{grid-column:span 4}
+  .c6{grid-column:1/-1}
+}
+.club{position:relative;display:flex;flex-direction:column;min-height:220px;padding:24px;border:1px solid var(--rule-2);border-radius:8px;background:var(--bg);isolation:isolate;overflow:hidden;transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s}
+.c1{background:var(--bg-2);min-height:260px}
+.club-h{margin:0}
+.club-btn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.club-btn::after{content:"";position:absolute;inset:0;z-index:1;border-radius:8px}
+.club-btn:focus-visible{outline:none}
+.club-btn:focus-visible::after{outline:3px solid var(--focus);outline-offset:-5px}
+.club-n{grid-column:1;font-weight:800;font-size:.78rem;letter-spacing:.14em;color:var(--accent-text)}
+.club-name{grid-column:1;font-family:var(--font-d);font-weight:800;font-size:clamp(1.3rem,2.3vw,1.9rem);line-height:1.1;letter-spacing:-.025em}
+.c1 .club-name{font-size:clamp(1.6rem,3.2vw,2.7rem)}
+.club-ico{grid-column:2;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.club-btn[aria-expanded="true"] .club-ico{transform:rotate(45deg)}
+.club-lead{margin:auto 0 0;padding-top:28px;font-weight:700;color:var(--muted)}
+.club-more{position:relative;padding-top:14px;line-height:1.55}
+.club-more p{margin:0}
+.club-tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.club-tags li{padding:4px 10px;border:1.5px solid currentColor;border-radius:999px;font-weight:700;font-size:.82rem}
+.motion .club[data-reveal]{transition:opacity .9s var(--ease),transform .9s var(--ease),background-color .4s var(--ease),color .4s var(--ease),border-color .4s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s}
+.club.is-open{background:var(--accent);color:var(--on-accent);border-color:var(--accent);--focus:var(--on-accent)}
+.club.is-open .club-n,.club.is-open .club-lead{color:var(--on-accent)}
+.motion .club.is-open{animation:flip .6s var(--ease)}
+@keyframes flip{0%{transform:perspective(1000px) rotateX(0)}40%{transform:perspective(1000px) rotateX(7deg)}100%{transform:none}}
+.motion .club-more:not([hidden]){animation:qIn .5s var(--ease) both}
+.club-deco{position:absolute;right:-30px;bottom:-40px;z-index:-1;width:200px;height:200px;color:var(--rule-2)}
+.club-deco .st{color:var(--red-fill)}
+.club.is-open .club-deco{opacity:.35}
+
+/* ================= 05 Досягнення ================= */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 18px;border:1.5px solid var(--rule-2);border-radius:999px;background:transparent;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip-n{min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;background:var(--rule);font-size:.75rem;font-weight:800}
+.chip[aria-pressed="true"] .chip-n{background:var(--accent);color:var(--on-accent)}
+.wall{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+@media (min-width:800px){
+  .wall{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .a1{grid-column:span 7;grid-row:span 2}
+  .a2,.a3{grid-column:span 5}
+  .wall.is-filtered .ach{grid-column:span 6;grid-row:auto}
+}
+.ach{display:flex;flex-direction:column;gap:12px;min-height:220px;padding:26px;border-radius:8px}
+.a1{background:var(--red-fill);color:#fff;min-height:300px}
+.a2{background:var(--accent);color:var(--on-accent)}
+.a3{border:1.5px solid var(--rule-2)}
+.ach-cat{margin:0;font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.ach-h{margin:auto 0 0;font-family:var(--font-d);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.4rem);line-height:1.22;letter-spacing:-.015em}
+.ach-num{display:block;margin-bottom:12px;font-weight:900;font-size:clamp(4.4rem,11vw,9.5rem);line-height:.82;letter-spacing:-.06em}
+.a2 .ach-num,.a3 .ach-num{font-size:clamp(4rem,8vw,6.5rem)}
+.ach p.ach-d{margin:0;font-size:.96rem}
+.a3 .ach-num{color:var(--accent-text)}
+.motion .ach:not([hidden]){animation:qIn .45s var(--ease) both}
+.empty{display:grid;justify-items:center;gap:10px;padding:48px 24px;border:1.5px dashed var(--rule-2);border-radius:8px;text-align:center}
+.empty .ic{color:var(--accent-text)}
+.empty-t{margin:0;font-family:var(--font-d);font-weight:700;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.3}
+.empty-d{margin:0;color:var(--muted);max-width:46ch}
+.motion .empty:not([hidden]) .ic{animation:spin 1.4s var(--ease) 2}
+.ach-more{margin-top:24px}
+
+/* ================= 06 Галерея ================= */
+.gal{list-style:none;margin:0;padding:0;columns:2;column-gap:10px}
+.g{break-inside:avoid;margin:0 0 10px}
+@media (min-width:700px){.gal{columns:3;column-gap:14px}.g{margin-bottom:14px}}
+@media (min-width:1100px){.gal{columns:4;column-gap:16px}.g{margin-bottom:16px}}
+.g-btn{position:relative;display:block;width:100%;padding:0;border:0;border-radius:4px;background:none;text-align:left;cursor:zoom-in;overflow:hidden}
+.g .media{aspect-ratio:var(--ar,4 / 3)}
+.g-btn:hover .media img{transform:scale(1.05)}
+.g-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:block;padding:10px 12px;background:rgba(10,12,8,.9);color:#f1f3e8;font-weight:700;font-size:.8rem;line-height:1.3;transform:translateY(101%);transition:transform .4s var(--ease)}
+.g-cap time{display:block;font-weight:800;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#c8f53c}
+.g-btn:hover .g-cap,.g-btn:focus-visible .g-cap{transform:none}
+@media (hover:none){.g-cap{position:static;transform:none;background:none;color:var(--text);padding:8px 2px 2px}.g-cap time{color:var(--accent-text)}}
+
+/* Лайтбокс */
+.lb{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:auto minmax(0,1fr);background:rgba(7,8,6,.96);color:#f1f3e8;--focus:#c8f53c;opacity:0;transition:opacity .25s ease}
+.lb.is-open{opacity:1}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gut)}
+.lb-count{margin:0;font-family:var(--font-d);font-weight:700;font-size:.95rem}
+.lb .icon-btn{border-color:rgba(241,243,232,.4);color:#f1f3e8}
+.lb .icon-btn:hover{background:rgba(241,243,232,.12);border-color:#f1f3e8}
+.lb-stage{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;padding:0 calc(var(--gut) + 64px) 26px}
+.lb-media{display:grid;place-items:center;min-height:0;transition:opacity .25s}
+.lb-media.is-loading{opacity:.35}
+.lb-media img{max-width:100%;max-height:calc(100vh - 190px);width:auto;height:auto;object-fit:contain;border-radius:4px}
+.lb-media.is-fallback{position:relative;align-self:center;justify-self:center;width:min(100%,900px);aspect-ratio:16/10;border-radius:4px;background:radial-gradient(120% 90% at 12% 8%,rgba(200,245,60,.55),transparent 55%),radial-gradient(90% 80% at 92% 96%,rgba(217,54,62,.62),transparent 60%),linear-gradient(135deg,#1f8a3b 0%,#0c0e0a 78%)}
+.lb-media.is-fallback::after{content:"Фото тимчасово недоступне";position:absolute;left:20px;bottom:16px;font-weight:800;color:#f1f3e8}
+.lb-cap{margin:0 auto;max-width:62ch;text-align:center;font-weight:700}
+.lb-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px}
+.lb-prev{left:var(--gut)}
+.lb-next{right:var(--gut)}
+@media (max-width:699px){
+  .lb-stage{padding:0 var(--gut) 92px}
+  .lb-nav{top:auto;bottom:20px;margin-top:0}
+  .lb-media img{max-height:calc(100vh - 230px)}
+}
+
+/* ================= Футер ================= */
+.ftr{padding-block:64px 32px;border-top:1px solid var(--rule);background:var(--bg-2)}
+@media (min-width:1000px){.ftr{padding-block:96px 36px}}
+.ftr-big{margin:22px 0 48px;font-family:var(--font-d);font-weight:900;font-size:clamp(1.5rem,7.4vw,6.25rem);line-height:.95;letter-spacing:-.045em}
+.ftr-big span{color:var(--accent-text)}
+.ftr-grid{display:grid;gap:40px}
+@media (min-width:700px){.ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.ftr-grid{grid-template-columns:1.35fr 1fr 1fr 1fr}}
+.ftr h2{margin:0 0 12px;font-family:var(--font-t);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:700}
+.ftr li a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.25em}
+.ftr li a .ic{width:18px;height:18px;color:var(--accent-text)}
+.ftr-note{margin:-4px 0 6px;color:var(--muted);font-size:.9rem}
+address{font-style:normal}
+.contact{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--rule)}
+.contact .ic{margin-top:3px;color:var(--accent-text)}
+.contact-k{display:block;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.ftr-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
+.ftr-bottom p{margin:0}
+.ftr-bottom a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:800;color:var(--text)}
+
+/* Тост */
+.toast{position:fixed;left:50%;bottom:24px;z-index:300;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:700;font-size:.92rem;text-align:center;box-shadow:0 16px 40px -16px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* Пігулка прототипу */
+.pill-wrap{display:flex;justify-content:center;padding:14px var(--gut) 22px;background:var(--bg-2)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:800;font-size:.76rem;letter-spacing:.02em}
+.pill::before{content:"";width:9px;height:9px;flex:none;background:var(--red-fill);clip-path:var(--star)}
+@media (min-width:900px){
+  .pill-wrap{display:block;padding:0;background:none}
+  .pill{position:fixed;left:14px;bottom:14px;z-index:45;opacity:.82;box-shadow:0 10px 30px -12px rgba(0,0,0,.6);transition:opacity .2s}
+  .pill:hover,.pill:focus-visible{opacity:1}
+}
+
+/* Зменшений рух */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .motion [data-reveal]{opacity:1!important;transform:none!important}
+  .ticker-track{animation:none!important}
+  .ticker-view{overflow-x:auto}
+  .is-clone,.ticker-pause{display:none!important}
+}
+</style>
+</head>
+<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту ліцею станом на 7 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<!-- ================= ШАПКА ================= -->
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Городищенський ліцей — на початок сторінки">
+      <span class="brand-mark"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
+      <span class="brand-name">Городищенський<br>ліцей</span>
+    </a>
+
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-1">Про ліцей <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mega-1" hidden>
+            <div class="wrap mega-in">
+              <div><p class="mega-k">Про ліцей</p><p class="mega-d">Історія і місія, педагоги, участь в «Інноваційних школах Черкащини», символіка й контакти.</p></div>
+              <ul class="mega-links">
+                <li><a href="#istoriia">Історія і місія <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Педагоги <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Інноваційні школи Черкащини <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Символіка <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#kontakty">Контакти <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-2">Навчання <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mega-2" hidden>
+            <div class="wrap mega-in">
+              <div><p class="mega-k">Навчання</p><p class="mega-d">Розклад і заміни, структура року, е-щоденник «Мрія», дистанційне навчання, ДПА / НМТ та олімпіади.</p></div>
+              <ul class="mega-links">
+                <li><a href="#">Розклад <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Заміни <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Структура року <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Дистанційне навчання <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Е-щоденник «Мрія» <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">ДПА / НМТ <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Олімпіади <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-3">Вступ <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mega-3" hidden>
+            <div class="wrap mega-in">
+              <div><p class="mega-k">Вступ</p><p class="mega-d">Два профілі, умови прийому, День відкритих дверей і відповіді на часті питання.</p></div>
+              <ul class="mega-links">
+                <li><a href="#profil">Профілі <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Умови і документи <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">День відкритих дверей <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Питання й відповіді <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-4">Життя ліцею <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mega-4" hidden>
+            <div class="wrap mega-in">
+              <div><p class="mega-k">Життя ліцею</p><p class="mega-d">Новини, досягнення, проєкти, спільноти й фотогалерея.</p></div>
+              <ul class="mega-links">
+                <li><a href="#novyny">Новини <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#dosiahnennia">Досягнення <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Проєкти <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#spilnoty">Ліцейна республіка <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#spilnoty">ТЕМП <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#spilnoty">ЕРУДИТ <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#spilnoty">Євроклуб <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#halereia">Фотогалерея <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-5">Підтримка <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mega-5" hidden>
+            <div class="wrap mega-in">
+              <div><p class="mega-k">Підтримка</p><p class="mega-d">Психолог, протидія булінгу, порадник для батьків, правила і алгоритми.</p></div>
+              <ul class="mega-links">
+                <li><a href="#">Психолог <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Протидія булінгу <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Батькам <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Правила і алгоритми <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#">Говорімо українською <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="hdr-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Світла тема" title="Світла / темна тема">
+        <svg class="ic i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        <svg class="ic i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--accent btn--sm hdr-cta" href="#profil">Вступ <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ПОВНОЕКРАННЕ МЕНЮ ================= -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню сайту" hidden>
+  <div class="wrap">
+    <div class="menu-top">
+      <a class="brand" href="#top" aria-label="Городищенський ліцей — на початок сторінки">
+        <span class="brand-mark"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
+        <span class="brand-name">Городищенський<br>ліцей</span>
+      </a>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Закрити меню">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <ul class="menu-list">
+      <li class="menu-sec">
+        <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-1"><span class="n">01</span> <span class="t">Про ліцей</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        <ul class="menu-sub" id="ms-1" hidden>
+          <li><a href="#istoriia">Історія і місія</a></li>
+          <li><a href="#">Педагоги</a></li>
+          <li><a href="#">Інноваційні школи Черкащини</a></li>
+          <li><a href="#">Символіка</a></li>
+          <li><a href="#kontakty">Контакти</a></li>
+        </ul>
+      </li>
+      <li class="menu-sec">
+        <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-2"><span class="n">02</span> <span class="t">Навчання</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        <ul class="menu-sub" id="ms-2" hidden>
+          <li><a href="#">Розклад</a></li>
+          <li><a href="#">Заміни</a></li>
+          <li><a href="#">Структура року</a></li>
+          <li><a href="#">Дистанційне навчання</a></li>
+          <li><a href="#">Е-щоденник «Мрія»</a></li>
+          <li><a href="#">ДПА / НМТ</a></li>
+          <li><a href="#">Олімпіади</a></li>
+        </ul>
+      </li>
+      <li class="menu-sec">
+        <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-3"><span class="n">03</span> <span class="t">Вступ</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        <ul class="menu-sub" id="ms-3" hidden>
+          <li><a href="#profil">Профілі</a></li>
+          <li><a href="#">Умови і документи</a></li>
+          <li><a href="#">День відкритих дверей</a></li>
+          <li><a href="#">Питання й відповіді</a></li>
+        </ul>
+      </li>
+      <li class="menu-sec">
+        <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-4"><span class="n">04</span> <span class="t">Життя ліцею</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        <ul class="menu-sub" id="ms-4" hidden>
+          <li><a href="#novyny">Новини</a></li>
+          <li><a href="#dosiahnennia">Досягнення</a></li>
+          <li><a href="#">Проєкти</a></li>
+          <li><a href="#spilnoty">Ліцейна республіка</a></li>
+          <li><a href="#spilnoty">ТЕМП</a></li>
+          <li><a href="#spilnoty">ЕРУДИТ</a></li>
+          <li><a href="#spilnoty">Євроклуб</a></li>
+          <li><a href="#halereia">Фотогалерея</a></li>
+        </ul>
+      </li>
+      <li class="menu-sec">
+        <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-5"><span class="n">05</span> <span class="t">Підтримка</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        <ul class="menu-sub" id="ms-5" hidden>
+          <li><a href="#">Психолог</a></li>
+          <li><a href="#">Протидія булінгу</a></li>
+          <li><a href="#">Батькам</a></li>
+          <li><a href="#">Правила і алгоритми</a></li>
+          <li><a href="#">Говорімо українською</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="menu-foot">
+      <a class="btn btn--accent" href="#profil">Вступ: який профіль твій? <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <div class="menu-extra">
+        <a href="#dokumenty"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Документи</a>
+        <a href="#">Вчителям</a>
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Світла тема" title="Світла / темна тема">
+          <svg class="ic i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+          <svg class="ic i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="orb" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <circle cx="300" cy="300" r="290" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="300" cy="300" r="214" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9"/>
+      <g class="orb-stars">
+        <use href="#i-star" x="35" y="141" width="28" height="28"/>
+        <use href="#i-star" x="141" y="35" width="28" height="28"/>
+        <use href="#i-star" x="284" y="-6" width="32" height="32"/>
+        <use href="#i-star" x="431" y="35" width="28" height="28"/>
+        <use href="#i-star" x="537" y="141" width="28" height="28"/>
+      </g>
+    </svg>
+    <div class="wrap hero-in">
+      <p class="kicker">Городищенський ліцей · Черкащина · з 2003 року</p>
+      <h1 class="h1" id="hero-title">
+        <span class="w"><span class="w-in" style="--i:0">Економіка<span class="pt">.</span></span></span>
+        <span class="w"><span class="w-in" style="--i:1">Право<span class="pt">.</span></span></span>
+        <span class="w"><span class="w-in" style="--i:2">Рішення<span class="pt">.</span></span></span>
+      </h1>
+      <div class="hero-row">
+        <div>
+          <p class="rot">Ліцей для тих, хто <span class="rot-box" aria-hidden="true"><span class="rot-word" id="rot-word">генерує ідеї</span></span><span class="sr-only">генерує ідеї, ухвалює нестандартні рішення й відповідає за них</span></p>
+          <p class="hero-sub">Два профілі для 10–11 класів: <b>економічний</b> — поглиблено економіка й математика; <b>правовий</b> — історія й правознавство. В обох — додаткові години української, англійської та ІТ.</p>
+          <div class="btn-row">
+            <a class="btn btn--accent" href="#profil">Який профіль твій? <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#novyny">Свіжі новини</a>
+          </div>
+        </div>
+        <dl class="stats">
+          <div class="stat"><dt>112</dt><dd>учнів у 2025/2026 — з Городищенської, Мліївської та Вільшанської громад</dd></div>
+          <div class="stat"><dt>16</dt><dd>педагогів, із них 7 — «вчитель-методист»</dd></div>
+          <div class="stat"><dt>83</dt><dd>медалісти за історію ліцею</dd></div>
+          <div class="stat"><dt>5</dt><dd>класів у 2026/2027: 9, 10-А, 10-Б, 11-А, 11-Б</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="ticker" role="region" aria-label="Останні новини, бігучий рядок">
+      <button class="ticker-pause" id="motion-pause" type="button" aria-pressed="false" aria-label="Зупинити анімацію" title="Зупинити рух">
+        <svg class="ic i-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+        <svg class="ic i-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+      </button>
+      <span class="ticker-label" aria-hidden="true">Щойно</span>
+      <div class="ticker-view">
+        <div class="ticker-track">
+          <ul class="ticker-list">
+            <li><a href="#"><time datetime="2026-12-03">03.12</time> Магія народних традицій</a></li>
+            <li><a href="#"><time datetime="2026-12-01">01.12</time> Свято Андрія Первозваного та кусання калити</a></li>
+            <li><a href="#"><time datetime="2026-12-01">01.12</time> Єдність, що надихає: підсумки ліцейного ярмарку</a></li>
+            <li><a href="#"><time datetime="2026-11-29">29.11</time> Меморіальний захід до Дня пам’яті жертв голодоморів</a></li>
+            <li><a href="#"><time datetime="2026-11-29">29.11</time> Майбутнє у системі МВС та поліції</a></li>
+            <li><a href="#"><time datetime="2026-11-22">22.11</time> День гідності і свободи</a></li>
+            <li><a href="#"><time datetime="2026-11-22">22.11</time> Тренінг «Точка опори: гідність як простір безпеки»</a></li>
+            <li><a href="#"><time datetime="2026-11-22">22.11</time> Підсумок акції «Батарейки, здавайтеся!»</a></li>
+            <li><a href="#"><time datetime="2026-11-19">19.11</time> Переможниця конкурсу знавців української мови ім. П. Яцика</a></li>
+            <li><a href="#"><time datetime="2026-11-19">19.11</time> Тиждень безпеки дорожнього руху</a></li>
+            <li><a href="#"><time datetime="2026-11-16">16.11</time> Шоу-конкурс «ОСКАР. Червона доріжка ліцею»</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 НОВИНИ ================= -->
+  <section class="sec" id="novyny" aria-labelledby="novyny-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>01</b> — Новини</p>
+        <div>
+          <h2 class="sec-title" id="novyny-title">Що нового</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Події, проєкти й перемоги ліцеїстів — коротко і з фото.</p>
+            <a class="more" href="#">Архів новин <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-grid">
+        <article class="story story--lead" data-reveal>
+          <div class="media">
+            <img src="img/12_2026-01_939405928_18101641781653735_2701202474246457389_n.jpg" alt="Ліцеїсти з учительками в пізнавальній подорожі маршрутом Кам’янка — Грушеве Село" loading="lazy" decoding="async" onerror="imgFail(this)">
+            <span class="flag">Головне</span>
+          </div>
+          <div class="lead-body">
+            <p class="story-meta"><span class="tag">Події</span><time datetime="2026-12-03">3 грудня 2026</time></p>
+            <h3 class="story-title"><a href="#">Магія народних традицій</a></h3>
+            <p class="story-sum">Ліцеїсти з учительками вирушили в пізнавальну подорож маршрутом Кам’янка — Грушеве Село.</p>
+            <span class="read" aria-hidden="true">Читати історію <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </div>
+        </article>
+
+        <article class="story story--s s1" data-reveal style="--d:.08s">
+          <div class="media"><img src="img/11_2026-01_936227767_18101384411653735_1095450611282921769_n.jpg" alt="Свято Андрія Первозваного в ліцеї: кусання калити" loading="lazy" decoding="async" onerror="imgFail(this)"></div>
+          <span class="badge" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+          <p class="story-meta"><span class="tag">Виховна робота</span><time datetime="2026-12-01">1 грудня 2026</time></p>
+          <h3 class="story-title"><a href="#">Свято Андрія Первозваного та кусання калити</a></h3>
+          <p class="story-sum">Давні звичаї, обрядова пісня «Зайчик» і мрії старшокласників про майбутнє.</p>
+        </article>
+
+        <article class="story story--s s2" data-reveal style="--d:.16s">
+          <div class="media"><img src="img/11_2026-01__21.jpg" alt="Благодійний ліцейний ярмарок" loading="lazy" decoding="async" onerror="imgFail(this)"></div>
+          <span class="badge" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+          <p class="story-meta"><span class="tag">Самоврядування</span><time datetime="2026-12-01">1 грудня 2026</time></p>
+          <h3 class="story-title"><a href="#">Єдність, що надихає: підсумки ліцейного ярмарку</a></h3>
+          <p class="story-sum">Два тижні (16–27 листопада) благодійного ярмарку з ініціативи ліцейного самоврядування.</p>
+        </article>
+
+        <article class="story story--s s3" data-reveal>
+          <div class="media"><img src="img/11_2026-1_IMG-43b5b6c7f86c51b996b70384494f3eff-V.jpg" alt="Меморіальний захід до Дня пам’яті жертв голодоморів" loading="lazy" decoding="async" onerror="imgFail(this)"></div>
+          <span class="badge" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+          <p class="story-meta"><span class="tag">Виховна робота</span><time datetime="2026-11-29">29 листопада 2026</time></p>
+          <h3 class="story-title"><a href="#">Меморіальний захід до Дня пам’яті жертв голодоморів</a></h3>
+          <p class="story-sum">Історія Голодомору 1932–1933 рр. та масових голодів 1921–1923 і 1946–1947 рр.</p>
+        </article>
+
+        <article class="story story--s s4" data-reveal style="--d:.08s">
+          <div class="media"><img src="img/11_2026-3c05ff727d34580c9b6c0473e20bfb3e.jpg" alt="Профорієнтаційна зустріч «Майбутнє у системі МВС та поліції»" loading="lazy" decoding="async" onerror="imgFail(this)"></div>
+          <span class="badge" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+          <p class="story-meta"><span class="tag">Профорієнтація</span><time datetime="2026-11-29">29 листопада 2026</time></p>
+          <h3 class="story-title"><a href="#">Майбутнє у системі МВС та поліції</a></h3>
+          <p class="story-sum">Профорієнтаційна зустріч для учнів 9–11 класів шкіл міста.</p>
+        </article>
+      </div>
+
+      <div class="archive" data-reveal>
+        <a class="archive-link" href="#">
+          <span class="archive-k">Усі новини</span>
+          <span class="archive-n">Архів із понад 1300 матеріалів — з пошуком і рубриками</span>
+          <span class="archive-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+        <p class="rubrics-l" id="rubrics-l">Рубрики</p>
+        <ul class="rubrics" aria-labelledby="rubrics-l">
+          <li><a href="#">Події</a></li>
+          <li><a href="#">Виховна робота</a></li>
+          <li><a href="#">Самоврядування</a></li>
+          <li><a href="#">Профорієнтація</a></li>
+          <li><a href="#">Проєкти</a></li>
+          <li><a href="#">Екологія</a></li>
+          <li><a href="#">Досягнення</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 ПРОФІЛЬ / ТЕСТ ================= -->
+  <section class="sec" id="profil" aria-labelledby="profil-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>02</b> — Профіль</p>
+        <div>
+          <h2 class="sec-title" id="profil-title">Який профіль твій?</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Шість питань — і стане зрозуміліше, куди тебе тягне більше: до економіки чи до права.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-aside" data-reveal>
+          <div class="prof">
+            <div class="prof-card"><span class="letter" aria-hidden="true">Е</span><b>Економічний</b><span class="d">поглиблено економіка й математика</span></div>
+            <div class="prof-card"><span class="letter" aria-hidden="true">П</span><b>Правовий</b><span class="d">поглиблено історія й правознавство</span></div>
+          </div>
+          <p class="aside-note">В обох профілях — <b>додаткові години української, англійської та ІТ</b>. Вступ — після 7, 8 або 9 класу на вільні місця.</p>
+          <div class="why">
+            <h3>Чому ліцей</h3>
+            <ul class="pills">
+              <li>Сучасні кабінети</li>
+              <li>Малі класи</li>
+              <li>Безпечний простір</li>
+              <li>Проєктна діяльність</li>
+              <li>Дистанційне навчання</li>
+              <li>Олімпіади, турніри, МАН</li>
+              <li>Дієве самоврядування</li>
+              <li>Квести, походи, подорожі</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quiz" id="quiz" data-reveal style="--d:.1s">
+          <div class="quiz-top">
+            <p class="quiz-step" id="q-step">Питання 1 / 6</p>
+            <div class="bar" id="q-bar" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Відповідей: 0 з 6"><span class="bar-fill" id="q-fill"></span></div>
+          </div>
+          <form class="q-form" id="q-form" novalidate>
+            <h3 class="q-text" id="q-text" tabindex="-1">Що ти відкриєш першим у стрічці новин?</h3>
+            <div class="opts" id="q-opts" role="radiogroup" aria-labelledby="q-text"></div>
+            <p class="q-hint" id="q-hint" aria-live="polite"></p>
+            <div class="quiz-nav">
+              <button class="btn btn--ghost" id="q-back" type="button" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg> Назад</button>
+              <button class="btn btn--accent" id="q-next" type="submit"><span id="q-next-label">Далі</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+            <noscript><p>Для тесту потрібен увімкнений JavaScript.</p></noscript>
+          </form>
+          <div class="q-result" id="q-result" hidden>
+            <p class="res-k">Твій результат</p>
+            <h3 class="res-title" id="res-title" tabindex="-1">Економічний профіль</h3>
+            <p class="res-lead" id="res-lead"></p>
+            <div class="split" aria-hidden="true"><span class="split-e" id="split-e" style="width:50%"></span><span class="split-l" id="split-l" style="width:50%"></span></div>
+            <p class="split-legend"><span id="split-e-t">Економіка — 50%</span><span id="split-l-t">Право — 50%</span></p>
+            <ul class="res-list" id="res-list"></ul>
+            <p class="res-note">Вступ — після 7, 8 або 9 класу на вільні місця. Тест — лише орієнтир: остаточний вибір за тобою.</p>
+            <div class="btn-row">
+              <a class="btn btn--accent" href="#">Подати заяву <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn--ghost" id="q-restart" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sync"/></svg> Пройти ще раз</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 ІСТОРІЯ ================= -->
+  <section class="sec" id="istoriia" aria-labelledby="istoriia-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>03</b> — Історія</p>
+        <div>
+          <h2 class="sec-title" id="istoriia-title">Від 2003-го — до «Мрії»</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Понад двадцять років — у кількох кадрах. Місія ліцею: компетентний випускник, що генерує ідеї, ухвалює нестандартні рішення й відповідає за них.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl" data-reveal>
+      <div class="tl-vp" id="tl-vp" tabindex="0" role="region" aria-label="Хронологія ліцею. Гортайте горизонтально стрілками або кнопками нижче">
+        <ol class="tl-track">
+          <li class="tl-item">
+            <h3 class="tl-h"><span class="tl-year">2003</span> <span class="tl-title">Заснування</span></h3>
+            <p>Ліцей створено рішенням Городищенської районної ради. Колишня назва — Городищенський економічний ліцей.</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-h"><span class="tl-year">2017</span> <span class="tl-title">«Інноваційні школи Черкащини»</span></h3>
+            <p>STEM-кабінети математики, фізики й біології, лінгафонний кабінет і набори LEGO-робототехніки.</p>
+          </li>
+          <li class="tl-item tl-item--soft">
+            <h3 class="tl-h"><span class="tl-year">постійно</span> <span class="tl-title">Міжнародні проєкти</span></h3>
+            <p>eTwinning, GoGlobal, Generation Global (Велика Британія), Climate Action (Бельгія).</p>
+          </li>
+          <li class="tl-item tl-item--soft">
+            <h3 class="tl-h"><span class="tl-year">за всю історію</span> <span class="tl-title">83 медалісти</span></h3>
+            <p>Стільки випускників ліцею нагороджено золотими або срібними медалями.</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-h"><span class="tl-year">2024/2025</span> <span class="tl-title">Двоє — з відзнакою</span></h3>
+            <p>Два випускники завершили навчання з відзнакою.</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-h"><span class="tl-year">2025/2026</span> <span class="tl-title">112 учнів, 16 педагогів</span></h3>
+            <p>Учні з трьох громад: Городищенської, Мліївської, Вільшанської. 10 педагогів — вищої категорії, 7 — «вчитель-методист», 1 — «Заслужений вчитель України».</p>
+          </li>
+          <li class="tl-item tl-item--hot">
+            <h3 class="tl-h"><span class="tl-year">2026</span> <span class="tl-title">Перехід на «Мрію»</span></h3>
+            <p>З 1 вересня — е-журнал і е-щоденник державної екосистеми «Мрія»: застосунок для учнів і батьків.</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-h"><span class="tl-year">2026/2027</span> <span class="tl-title">П’ять класів</span></h3>
+            <p>9, 10-А, 10-Б, 11-А, 11-Б. Прийом — після 7, 8 або 9 класу на вільні місця.</p>
+          </li>
+          <li class="tl-item tl-item--end">
+            <h3 class="tl-h"><span class="tl-year">далі</span> <span class="tl-title">Наступний рядок — твій</span></h3>
+            <p>Цю історію пишуть ліцеїсти. Почни з профілю.</p>
+            <a class="more" href="#profil">Пройти тест <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <div class="tl-ctrl">
+          <div class="tl-progress" aria-hidden="true"><span class="tl-thumb" id="tl-thumb"></span></div>
+          <p class="tl-hint">Тягніть мишею, гортайте або користуйтеся кнопками</p>
+          <div class="tl-btns">
+            <button class="icon-btn" id="tl-prev" type="button" aria-controls="tl-vp" aria-label="Попередня подія" aria-disabled="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg></button>
+            <button class="icon-btn" id="tl-next" type="button" aria-controls="tl-vp" aria-label="Наступна подія"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 СПІЛЬНОТИ ================= -->
+  <section class="sec" id="spilnoty" aria-labelledby="spilnoty-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>04</b> — Спільноти</p>
+        <div>
+          <h2 class="sec-title" id="spilnoty-title">Знайди своїх</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Ліцей — це не лише уроки. Натисніть на картку, щоб дізнатися більше.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="clubs">
+        <li class="club c1" data-reveal>
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-1"><span class="club-n">01</span> <span class="club-name">Ліцейна республіка</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Учнівське самоврядування</p>
+          <div class="club-more" id="club-1" hidden>
+            <p>Своя модель держави в ліцеї: президент, рада, конституція й суд честі. У рубриці «Самоврядування» — благодійний ярмарок 16–27 листопада і шоу-конкурс «ОСКАР. Червона доріжка ліцею».</p>
+            <ul class="club-tags"><li>Президент</li><li>Рада</li><li>Конституція</li><li>Суд честі</li><li>Символіка</li></ul>
+          </div>
+          <svg class="club-deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="120" cy="120" r="92" fill="none" stroke="currentColor"/>
+            <g class="st"><use href="#i-star" x="34" y="48" width="22" height="22"/><use href="#i-star" x="78" y="16" width="22" height="22"/><use href="#i-star" x="128" y="8" width="22" height="22"/></g>
+          </svg>
+        </li>
+        <li class="club c2" data-reveal style="--d:.08s">
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-2"><span class="club-n">02</span> <span class="club-name">НТ «ТЕМП»</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Наукове товариство</p>
+          <div class="club-more" id="club-2" hidden>
+            <p>Наукове товариство учнів ліцею. Напрями роботи й склад — на сторінці «ТЕМП» у розділі «Життя ліцею».</p>
+          </div>
+        </li>
+        <li class="club c3" data-reveal>
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-3"><span class="club-n">03</span> <span class="club-name">Літня школа «ЕРУДИТ»</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Літо з ліцеєм</p>
+          <div class="club-more" id="club-3" hidden>
+            <p>Літня школа при ліцеї. Програма й дати — на сторінці «ЕРУДИТ» у розділі «Життя ліцею».</p>
+          </div>
+        </li>
+        <li class="club c4" data-reveal style="--d:.08s">
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-4"><span class="club-n">04</span> <span class="club-name">Євроклуб</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Клуб і Євроквест</p>
+          <div class="club-more" id="club-4" hidden>
+            <p>Євроклуб ліцею. Одна з його ініціатив — Євроквест.</p>
+          </div>
+        </li>
+        <li class="club c5" data-reveal style="--d:.16s">
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-5"><span class="club-n">05</span> <span class="club-name">Клуб фінансової грамотності</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Гроші, бізнес, рішення</p>
+          <div class="club-more" id="club-5" hidden>
+            <p>Клуби фінансової грамотності, бізнес-ігри «Життєвий капітал» і «Щурячі перегони», Global Money Week і Шкільна академія підприємництва.</p>
+          </div>
+        </li>
+        <li class="club c6" data-reveal>
+          <h3 class="club-h"><button class="club-btn" type="button" aria-expanded="false" aria-controls="club-6"><span class="club-n">06</span> <span class="club-name">eTwinning і міжнародні проєкти</span><span class="club-ico" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+          <p class="club-lead">Проєкти з однолітками з інших країн</p>
+          <div class="club-more" id="club-6" hidden>
+            <p>eTwinning — європейська платформа шкільних проєктів. Ліцей також бере участь у GoGlobal, Generation Global (Велика Британія) і Climate Action (Бельгія).</p>
+            <ul class="club-tags"><li>eTwinning</li><li>GoGlobal</li><li>Generation Global</li><li>Climate Action</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 05 ДОСЯГНЕННЯ ================= -->
+  <section class="sec" id="dosiahnennia" aria-labelledby="dosiahnennia-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>05</b> — Досягнення</p>
+        <div>
+          <h2 class="sec-title" id="dosiahnennia-title">Стіна досягнень</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Перемоги ліцеїстів в одному місці. Фільтруйте за типом.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" role="group" aria-label="Фільтр досягнень за типом" data-reveal>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Усі <span class="chip-n" aria-hidden="true">3</span></button>
+        <button class="chip" type="button" data-filter="konkursy" aria-pressed="false">Конкурси <span class="chip-n" aria-hidden="true">1</span></button>
+        <button class="chip" type="button" data-filter="olimpiady" aria-pressed="false">Олімпіади <span class="chip-n" aria-hidden="true">0</span></button>
+        <button class="chip" type="button" data-filter="man" aria-pressed="false">МАН <span class="chip-n" aria-hidden="true">0</span></button>
+        <button class="chip" type="button" data-filter="medalisty" aria-pressed="false">Медалісти <span class="chip-n" aria-hidden="true">2</span></button>
+      </div>
+      <p class="sr-only" id="ach-live" aria-live="polite"></p>
+
+      <ul class="wall" id="wall" data-reveal>
+        <li class="ach a1" data-cat="konkursy">
+          <p class="ach-cat">Конкурси · листопад 2026</p>
+          <h3 class="ach-h"><span class="ach-num">II</span> місце в конкурсі знавців української мови ім. П. Яцика</h3>
+          <p class="ach-d">Учениця 11-Б, II етап, серед одинадцятикласників. У громаді — 41 учасник.</p>
+        </li>
+        <li class="ach a2" data-cat="medalisty">
+          <p class="ach-cat">Медалісти · за всю історію</p>
+          <h3 class="ach-h"><span class="ach-num">83</span> випускники із золотими або срібними медалями</h3>
+        </li>
+        <li class="ach a3" data-cat="medalisty">
+          <p class="ach-cat">Медалісти · 2024/2025</p>
+          <h3 class="ach-h"><span class="ach-num">2</span> випускники з відзнакою</h3>
+        </li>
+      </ul>
+      <div class="empty" id="ach-empty" hidden>
+        <svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-sync"/></svg>
+        <p class="empty-t">Дані підтягуються з розділу „Досягнення“</p>
+        <p class="empty-d">Щойно результати з’являться в розділі, вони автоматично потраплять на цю стіну.</p>
+        <a class="more" href="#">Відкрити розділ «Досягнення» <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="ach-more"><a class="more" href="#">Олімпіади, МАН і стипендіати Президента — у розділі «Досягнення» <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ================= 06 ГАЛЕРЕЯ ================= -->
+  <section class="sec" id="halereia" aria-labelledby="halereia-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sec-num"><b>06</b> — Галерея</p>
+        <div>
+          <h2 class="sec-title" id="halereia-title">Кадри з життя ліцею</h2>
+          <div class="sec-sub">
+            <p class="sec-intro">Фото з останніх новин. Натисніть, щоб роздивитися; гортайте стрілками.</p>
+            <a class="more" href="#">Фотокалейдоскоп <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="gal" data-reveal>
+        <li class="g"><button class="g-btn" type="button" data-i="0" aria-label="Відкрити фото: Магія народних традицій"><span class="media" style="--ar:4/5"><img src="img/12_2026-01_939405928_18101641781653735_2701202474246457389_n.jpg" alt="Ліцеїсти з учительками в пізнавальній подорожі маршрутом Кам’янка — Грушеве Село" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-12-03">3 грудня</time>Магія народних традицій</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="1" aria-label="Відкрити фото: Свято Андрія Первозваного та кусання калити"><span class="media" style="--ar:4/3"><img src="img/11_2026-01_936227767_18101384411653735_1095450611282921769_n.jpg" alt="Свято Андрія Первозваного в ліцеї: кусання калити" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-12-01">1 грудня</time>Свято Андрія Первозваного</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="2" aria-label="Відкрити фото: Єдність, що надихає: підсумки ліцейного ярмарку"><span class="media" style="--ar:1/1"><img src="img/11_2026-01__21.jpg" alt="Благодійний ліцейний ярмарок" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-12-01">1 грудня</time>Підсумки ліцейного ярмарку</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="3" aria-label="Відкрити фото: Меморіальний захід до Дня пам’яті жертв голодоморів"><span class="media" style="--ar:3/4"><img src="img/11_2026-1_IMG-43b5b6c7f86c51b996b70384494f3eff-V.jpg" alt="Меморіальний захід до Дня пам’яті жертв голодоморів" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-29">29 листопада</time>День пам’яті жертв голодоморів</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="4" aria-label="Відкрити фото: Майбутнє у системі МВС та поліції"><span class="media" style="--ar:4/3"><img src="img/11_2026-3c05ff727d34580c9b6c0473e20bfb3e.jpg" alt="Профорієнтаційна зустріч «Майбутнє у системі МВС та поліції»" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-29">29 листопада</time>Майбутнє у системі МВС</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="5" aria-label="Відкрити фото: День гідності і свободи"><span class="media" style="--ar:16/10"><img src="img/11_2026-01___.jpg" alt="Загальноліцейна лінійка до Дня гідності і свободи" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-22">22 листопада</time>День гідності і свободи</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="6" aria-label="Відкрити фото: Тренінг «Точка опори: гідність як простір безпеки»"><span class="media" style="--ar:4/5"><img src="img/11_2026-17__6.jpg" alt="Тренінг «Точка опори: гідність як простір безпеки» для десятикласників і педагогів" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-22">22 листопада</time>Тренінг «Точка опори»</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="7" aria-label="Відкрити фото: Підсумок акції «Батарейки, здавайтеся!»"><span class="media" style="--ar:1/1"><img src="img/11_2026-02_.jpg" alt="Учні пакують відпрацьовані батарейки — акція «Батарейки, здавайтеся!»" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-22">22 листопада</time>«Батарейки, здавайтеся!»</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="8" aria-label="Відкрити фото: Переможниця конкурсу знавців української мови ім. П. Яцика"><span class="media" style="--ar:4/3"><img src="img/11_2026-03__1.jpg" alt="Переможниця конкурсу знавців української мови імені Петра Яцика" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-19">19 листопада</time>Конкурс ім. П. Яцика</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="9" aria-label="Відкрити фото: Тиждень безпеки дорожнього руху"><span class="media" style="--ar:3/4"><img src="img/11_2026-01__1.jpg" alt="Заходи Тижня безпеки дорожнього руху в ліцеї" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-19">19 листопада</time>Тиждень безпеки дорожнього руху</span></button></li>
+        <li class="g"><button class="g-btn" type="button" data-i="10" aria-label="Відкрити фото: Шоу-конкурс «ОСКАР. Червона доріжка ліцею»"><span class="media" style="--ar:16/10"><img src="img/11_2026-IMG_20261113_104733.jpg" alt="Шоу-конкурс «ОСКАР. Червона доріжка ліцею»: фоє як зірковий променад" loading="lazy" decoding="async" onerror="imgFail(this)"></span><span class="g-cap"><time datetime="2026-11-16">16 листопада</time>«ОСКАР. Червона доріжка ліцею»</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= ФУТЕР ================= -->
+<footer class="ftr" id="kontakty">
+  <div class="wrap">
+    <p class="sec-num"><b>07</b> — Контакти</p>
+    <p class="ftr-big">Городищенський <span>ліцей</span></p>
+
+    <div class="ftr-grid">
+      <section aria-labelledby="f-contacts">
+        <h2 id="f-contacts">Контакти</h2>
+        <address>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><span class="contact-k">Адреса</span>м. Городище, Черкаська обл., 19502, <span class="ph" title="Заглушка: вулицю на сайті не знайдено">[вулиця]</span></div></div>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><span class="contact-k">Телефон</span><span class="ph" title="Заглушка: даних немає">[телефон]</span></div></div>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div><span class="contact-k">Ел. пошта</span><span class="ph" title="Заглушка: даних немає">[e-mail]</span></div></div>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-fb"/></svg><div><span class="contact-k">Соцмережі</span><a href="#">Facebook ліцею</a> <span class="ph" title="Заглушка: точної адреси сторінки немає">[посилання]</span></div></div>
+        </address>
+      </section>
+
+      <section id="dokumenty" aria-labelledby="f-docs">
+        <h2 id="f-docs">Документи</h2>
+        <p class="ftr-note">Публічна інформація</p>
+        <ul>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Статут</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Ліцензія</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Кошториси</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Звіти</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Конкурс на посаду директора</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Уся публічна інформація</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="f-services">
+        <h2 id="f-services">Сервіси</h2>
+        <ul>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>Е-щоденник «Мрія»</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>Microsoft 365 / Teams</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Вчителям — методична сторінка</a></li>
+          <li><a href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Говорімо українською правильно</a></li>
+        </ul>
+      </section>
+
+      <nav aria-labelledby="f-map">
+        <h2 id="f-map">Розділи</h2>
+        <ul>
+          <li><a href="#istoriia">Про ліцей</a></li>
+          <li><a href="#">Навчання</a></li>
+          <li><a href="#profil">Вступ</a></li>
+          <li><a href="#novyny">Життя ліцею</a></li>
+          <li><a href="#">Підтримка</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="ftr-bottom">
+      <p>© 2026 Городищенський ліцей Городищенської міської ради Черкаської області</p>
+      <a href="#top">Нагору <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="pill-wrap"><a class="pill" href="ohliad.html" title="← усі прототипи">Прототип 2 · Ліцейна республіка</a></div>
+
+<!-- ================= ЛАЙТБОКС ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото" hidden>
+  <div class="lb-bar">
+    <p class="lb-count" id="lb-count" aria-live="polite">1 / 11</p>
+    <button class="icon-btn" id="lb-close" type="button" aria-label="Закрити перегляд"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <figure class="lb-stage" id="lb-stage">
+    <div class="lb-media" id="lb-media"><img id="lb-img" alt=""></div>
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+    <button class="icon-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="Попереднє фото"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg></button>
+    <button class="icon-btn lb-nav lb-next" id="lb-next" type="button" aria-label="Наступне фото"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+  </figure>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var d = document, root = d.documentElement;
+  function $(s, c) { return (c || d).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(mq && mq.matches); }
+  function motionOn() { return root.classList.contains('motion') && !reduced(); }
+  var THEME_KEY = 'gorliceum-proto2-theme';
+  var PROTO_MSG = 'У прототипі ця сторінка не зібрана';
+
+  /* ---------- Дані ---------- */
+  var GALLERY = [
+    { src: 'img/12_2026-01_939405928_18101641781653735_2701202474246457389_n.jpg', title: 'Магія народних традицій', date: '3 грудня 2026', alt: 'Ліцеїсти з учительками в пізнавальній подорожі маршрутом Кам’янка — Грушеве Село' },
+    { src: 'img/11_2026-01_936227767_18101384411653735_1095450611282921769_n.jpg', title: 'Свято Андрія Первозваного та кусання калити', date: '1 грудня 2026', alt: 'Свято Андрія Первозваного в ліцеї: кусання калити' },
+    { src: 'img/11_2026-01__21.jpg', title: 'Єдність, що надихає: підсумки ліцейного ярмарку', date: '1 грудня 2026', alt: 'Благодійний ліцейний ярмарок' },
+    { src: 'img/11_2026-1_IMG-43b5b6c7f86c51b996b70384494f3eff-V.jpg', title: 'Меморіальний захід до Дня пам’яті жертв голодоморів', date: '29 листопада 2026', alt: 'Меморіальний захід до Дня пам’яті жертв голодоморів' },
+    { src: 'img/11_2026-3c05ff727d34580c9b6c0473e20bfb3e.jpg', title: 'Майбутнє у системі МВС та поліції', date: '29 листопада 2026', alt: 'Профорієнтаційна зустріч «Майбутнє у системі МВС та поліції»' },
+    { src: 'img/11_2026-01___.jpg', title: 'День гідності і свободи', date: '22 листопада 2026', alt: 'Загальноліцейна лінійка до Дня гідності і свободи' },
+    { src: 'img/11_2026-17__6.jpg', title: 'Тренінг «Точка опори: гідність як простір безпеки»', date: '22 листопада 2026', alt: 'Тренінг «Точка опори: гідність як простір безпеки» для десятикласників і педагогів' },
+    { src: 'img/11_2026-02_.jpg', title: 'Підсумок акції «Батарейки, здавайтеся!»', date: '22 листопада 2026', alt: 'Учні пакують відпрацьовані батарейки — акція «Батарейки, здавайтеся!»' },
+    { src: 'img/11_2026-03__1.jpg', title: 'Переможниця конкурсу знавців української мови ім. П. Яцика', date: '19 листопада 2026', alt: 'Переможниця конкурсу знавців української мови імені Петра Яцика' },
+    { src: 'img/11_2026-01__1.jpg', title: 'Тиждень безпеки дорожнього руху', date: '19 листопада 2026', alt: 'Заходи Тижня безпеки дорожнього руху в ліцеї' },
+    { src: 'img/11_2026-IMG_20261113_104733.jpg', title: 'Шоу-конкурс «ОСКАР. Червона доріжка ліцею»', date: '16 листопада 2026', alt: 'Шоу-конкурс «ОСКАР. Червона доріжка ліцею»: фоє як зірковий променад' }
+  ];
+
+  var QUIZ = [
+    { q: 'Що ти відкриєш першим у стрічці новин?', a: [
+      { t: 'Ціни, курси валют і нові бізнеси', e: 2, l: 0 },
+      { t: 'Гучні судові справи й нові закони', e: 0, l: 2 },
+      { t: 'Історичні розслідування', e: 0, l: 1 } ] },
+    { q: 'Яка задача тобі до смаку?', a: [
+      { t: 'Порахувати бюджет класної поїздки так, щоб вистачило на все', e: 2, l: 0 },
+      { t: 'Скласти правила, які всі вважатимуть чесними', e: 0, l: 2 } ] },
+    { q: 'Який предмет дається найлегше?', a: [
+      { t: 'Математика', e: 2, l: 0 },
+      { t: 'Історія', e: 0, l: 2 },
+      { t: 'Обидва — без проблем', e: 1, l: 1 } ] },
+    { q: 'Ліцейний благодійний ярмарок. Твоя роль?', a: [
+      { t: 'Рахую виручку і ставлю ціни', e: 2, l: 0 },
+      { t: 'Домовляюся з учасниками й стежу, щоб усе було за правилами', e: 0, l: 2 },
+      { t: 'Придумую, як залучити більше людей', e: 1, l: 1 } ] },
+    { q: 'Куди підеш після уроків?', a: [
+      { t: 'На бізнес-гру «Щурячі перегони»', e: 2, l: 0 },
+      { t: 'На засідання суду честі Ліцейної республіки', e: 0, l: 2 } ] },
+    { q: 'Ким бачиш себе через десять років?', a: [
+      { t: 'Власна справа, фінанси чи аналітика', e: 2, l: 0 },
+      { t: 'Право, правоохоронна чи державна служба', e: 0, l: 2 },
+      { t: 'Ще не знаю — і це нормально', e: 0, l: 0 } ] }
+  ];
+
+  var RESULTS = {
+    econ: {
+      title: 'Економічний профіль',
+      lead: 'Тобі ближчі цифри, ринки й рішення, які можна порахувати.',
+      list: [
+        ['Поглиблено', 'економіка й математика'],
+        ['Додатково', 'години української, англійської та ІТ'],
+        ['Поруч із тобою', 'Клуб фінансової грамотності, бізнес-ігри «Життєвий капітал» і «Щурячі перегони», Global Money Week, Шкільна академія підприємництва']
+      ]
+    },
+    law: {
+      title: 'Правовий профіль',
+      lead: 'Тобі ближчі аргументи, справедливість і уроки історії.',
+      list: [
+        ['Поглиблено', 'історія й правознавство'],
+        ['Додатково', 'години української, англійської та ІТ'],
+        ['Поруч із тобою', 'Ліцейна республіка з конституцією й судом честі; профорієнтаційні зустрічі — як-от «Майбутнє у системі МВС та поліції»']
+      ]
+    },
+    both: {
+      title: 'Тобі підходять обидва',
+      lead: 'Відповіді розділилися порівну. Порівняй профілі й приходь на День відкритих дверей.',
+      list: [
+        ['Економічний', 'поглиблено економіка й математика'],
+        ['Правовий', 'поглиблено історія й правознавство'],
+        ['В обох', 'додаткові години української, англійської та ІТ']
+      ]
+    }
+  };
+
+  /* ---------- Тост для незібраних сторінок ---------- */
+  var toastEl = $('#toast');
+  var toastShowT = 0, toastHideT = 0;
+  function toast(msg) {
+    if (!toastEl) return;
+    clearTimeout(toastShowT);
+    clearTimeout(toastHideT);
+    toastEl.classList.remove('is-on');
+    toastEl.textContent = '';
+    toastShowT = window.setTimeout(function () {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-on');
+    }, 40);
+    toastHideT = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 3000);
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    toast(PROTO_MSG);
+  });
+
+  /* ---------- Тема ---------- */
+  var themeBtns = $$('.theme-toggle');
+  var metaTheme = $('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false'); });
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f4f3ea' : '#0c0e0a');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (err) { /* приватний режим — тема лише на цю сесію */ }
+    });
+  });
+
+  /* ---------- Шапка: тінь при скролі ---------- */
+  var hdr = $('.hdr');
+  function onScroll() { if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Модальні шари (меню, лайтбокс) ---------- */
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  var activeModal = null, modalOpener = null, modalOnClose = null, inerted = [];
+  function focusables(c) {
+    return $$(FOCUSABLE, c).filter(function (el) { return el.getClientRects().length > 0; });
+  }
+  function openModal(el, opener, onClose) {
+    if (activeModal) closeModal(false);
+    activeModal = el;
+    modalOpener = opener || d.activeElement;
+    modalOnClose = onClose || null;
+    var sw = window.innerWidth - root.clientWidth;
+    el.hidden = false;
+    inerted = $$('body > *').filter(function (x) {
+      return x !== el && x !== toastEl && x.tagName !== 'SCRIPT' && !x.hasAttribute('inert');
+    });
+    inerted.forEach(function (x) { x.setAttribute('inert', ''); });
+    d.body.classList.add('no-scroll');
+    if (sw > 0) d.body.style.paddingRight = sw + 'px';
+    void el.offsetWidth;
+    el.classList.add('is-open');
+  }
+  function closeModal(returnFocus) {
+    var el = activeModal;
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.hidden = true;
+    inerted.forEach(function (x) { x.removeAttribute('inert'); });
+    inerted = [];
+    d.body.classList.remove('no-scroll');
+    d.body.style.paddingRight = '';
+    activeModal = null;
+    var cb = modalOnClose;
+    modalOnClose = null;
+    if (cb) cb();
+    var op = modalOpener;
+    modalOpener = null;
+    if (returnFocus !== false && op && typeof op.focus === 'function') op.focus();
+  }
+
+  /* ---------- Мега-панель (десктоп) ---------- */
+  var nav = $('.nav');
+  var megaBtn = null;
+  function megaPanel(b) { return d.getElementById(b.getAttribute('aria-controls')); }
+  function closeMega(focusBtn) {
+    if (!megaBtn) return;
+    var b = megaBtn;
+    megaBtn = null;
+    b.setAttribute('aria-expanded', 'false');
+    var p = megaPanel(b);
+    if (p) p.hidden = true;
+    if (focusBtn) b.focus();
+  }
+  function openMega(b) {
+    if (megaBtn && megaBtn !== b) closeMega(false);
+    megaBtn = b;
+    b.setAttribute('aria-expanded', 'true');
+    var p = megaPanel(b);
+    if (p) p.hidden = false;
+  }
+  $$('.nav-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b === megaBtn) closeMega(false); else openMega(b);
+    });
+  });
+  d.addEventListener('click', function (e) {
+    if (megaBtn && nav && !nav.contains(e.target)) closeMega(false);
+  });
+  if (nav) {
+    nav.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        var a = d.activeElement;
+        if (megaBtn && a && a !== d.body && !nav.contains(a)) closeMega(false);
+      }, 0);
+    });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.mega a') : null;
+      if (a && a.getAttribute('href').length > 1) closeMega(false);
+    });
+  }
+
+  /* ---------- Повноекранне меню ---------- */
+  var burger = $('#burger'), menu = $('#menu'), menuClose = $('#menu-close');
+  function openMenu() {
+    if (!menu || !burger) return;
+    closeMega(false);
+    openModal(menu, burger, function () { burger.setAttribute('aria-expanded', 'false'); });
+    burger.setAttribute('aria-expanded', 'true');
+    if (menuClose) menuClose.focus();
+  }
+  if (burger) burger.addEventListener('click', openMenu);
+  if (menuClose) menuClose.addEventListener('click', function () { closeModal(true); });
+  if (menu) {
+    menu.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a && a.getAttribute('href').length > 1) closeModal(false);
+    });
+  }
+  $$('.menu-sec-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      var p = d.getElementById(b.getAttribute('aria-controls'));
+      if (p) p.hidden = open;
+    });
+  });
+  if (window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 1120px)');
+    var onWide = function () { if (wide.matches && activeModal === menu) closeModal(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else if (wide.addListener) wide.addListener(onWide);
+  }
+
+  /* ---------- Hero: ротація слів + пауза руху ---------- */
+  var rotWord = $('#rot-word');
+  var PHRASES = ['генерує ідеї', 'ухвалює нестандартні рішення', 'відповідає за свої рішення'];
+  var FULL_PHRASE = 'генерує ідеї, ухвалює нестандартні рішення й відповідає за них';
+  var rotI = 0, rotTimer = 0, userPaused = false;
+  function rotTick() {
+    if (!rotWord) return;
+    rotI = (rotI + 1) % PHRASES.length;
+    rotWord.classList.remove('swap');
+    void rotWord.offsetWidth;
+    rotWord.textContent = PHRASES[rotI];
+    rotWord.classList.add('swap');
+  }
+  function rotStart() {
+    if (!rotWord || rotTimer || userPaused || d.hidden || !motionOn()) return;
+    rotTimer = window.setInterval(rotTick, 2800);
+  }
+  function rotStop() { window.clearInterval(rotTimer); rotTimer = 0; }
+  if (rotWord && !motionOn()) rotWord.textContent = FULL_PHRASE;
+  rotStart();
+  d.addEventListener('visibilitychange', function () { if (d.hidden) rotStop(); else rotStart(); });
+  if (mq) {
+    var onMq = function () {
+      if (reduced()) { rotStop(); if (rotWord) { rotWord.classList.remove('swap'); rotWord.textContent = FULL_PHRASE; } }
+      else rotStart();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  var pauseBtn = $('#motion-pause'), ticker = $('.ticker');
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', function () {
+      userPaused = pauseBtn.getAttribute('aria-pressed') !== 'true';
+      pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      pauseBtn.setAttribute('title', userPaused ? 'Відновити рух' : 'Зупинити рух');
+      if (ticker) ticker.classList.toggle('is-paused', userPaused);
+      root.classList.toggle('is-paused', userPaused);
+      if (userPaused) rotStop(); else rotStart();
+    });
+  }
+
+  /* ---------- Бігучий рядок: безшовна копія ---------- */
+  var tTrack = $('.ticker-track'), tList = $('.ticker-list');
+  if (tTrack && tList && motionOn()) {
+    var clone = tList.cloneNode(true);
+    clone.classList.add('is-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    $$('a', clone).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+    tTrack.appendChild(clone);
+    var setDur = function () {
+      var w = tList.getBoundingClientRect().width;
+      tTrack.style.setProperty('--dur', Math.max(30, Math.round(w / 55)) + 's');
+    };
+    setDur();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(setDur).catch(function () {});
+    window.addEventListener('resize', setDur);
+  }
+
+  /* ---------- Скрол-поява ---------- */
+  var revealEls = $$('[data-reveal]');
+  if (motionOn() && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- Тест «Який профіль твій?» ---------- */
+  var qForm = $('#q-form');
+  if (qForm) {
+    var qText = $('#q-text'), qOpts = $('#q-opts'), qHint = $('#q-hint'), qBack = $('#q-back'),
+        qNextLabel = $('#q-next-label'), qStep = $('#q-step'), qBar = $('#q-bar'), qFill = $('#q-fill'),
+        qRes = $('#q-result'), resTitle = $('#res-title'), resLead = $('#res-lead'), resList = $('#res-list');
+    var KEYS = ['А', 'Б', 'В'];
+    var step = 0;
+    var answers = QUIZ.map(function () { return null; });
+
+    var setBar = function () {
+      var n = answers.filter(function (a) { return a !== null; }).length;
+      qFill.style.width = (n / QUIZ.length * 100) + '%';
+      qBar.setAttribute('aria-valuenow', String(n));
+      qBar.setAttribute('aria-valuetext', 'Відповідей: ' + n + ' з ' + QUIZ.length);
+    };
+    var say = function (msg) {
+      qHint.textContent = '';
+      window.setTimeout(function () { qHint.textContent = msg; }, 30);
+    };
+    var render = function (focus) {
+      var item = QUIZ[step];
+      qText.textContent = item.q;
+      qOpts.textContent = '';
+      item.a.forEach(function (ans, i) {
+        var id = 'q' + step + 'o' + i;
+        var label = d.createElement('label');
+        label.className = 'opt';
+        label.htmlFor = id;
+        var input = d.createElement('input');
+        input.type = 'radio';
+        input.name = 'q' + step;
+        input.id = id;
+        input.value = String(i);
+        input.className = 'opt-input';
+        if (answers[step] === i) input.checked = true;
+        input.addEventListener('change', function () {
+          answers[step] = i;
+          qHint.textContent = '';
+          setBar();
+        });
+        var box = d.createElement('span');
+        box.className = 'opt-box';
+        var key = d.createElement('span');
+        key.className = 'opt-key';
+        key.setAttribute('aria-hidden', 'true');
+        key.textContent = KEYS[i];
+        var txt = d.createElement('span');
+        txt.className = 'opt-text';
+        txt.textContent = ans.t;
+        box.appendChild(key);
+        box.appendChild(txt);
+        label.appendChild(input);
+        label.appendChild(box);
+        qOpts.appendChild(label);
+      });
+      qStep.textContent = 'Питання ' + (step + 1) + ' / ' + QUIZ.length;
+      qBack.hidden = step === 0;
+      qNextLabel.textContent = step === QUIZ.length - 1 ? 'Мій результат' : 'Далі';
+      qHint.textContent = '';
+      setBar();
+      qForm.classList.remove('q-in');
+      if (focus) {
+        void qForm.offsetWidth;
+        qForm.classList.add('q-in');
+        qText.focus();
+      }
+    };
+    var showResult = function () {
+      var e = 0, l = 0;
+      answers.forEach(function (ai, qi) {
+        if (ai === null) return;
+        e += QUIZ[qi].a[ai].e;
+        l += QUIZ[qi].a[ai].l;
+      });
+      var total = e + l;
+      var pe = total ? Math.round(e / total * 100) : 50;
+      var pl = 100 - pe;
+      var key = e > l ? 'econ' : (l > e ? 'law' : 'both');
+      var r = RESULTS[key];
+      resTitle.textContent = r.title;
+      resLead.textContent = r.lead;
+      resList.textContent = '';
+      r.list.forEach(function (row) {
+        var li = d.createElement('li');
+        var b = d.createElement('b');
+        b.textContent = row[0];
+        var s = d.createElement('span');
+        s.textContent = row[1];
+        li.appendChild(b);
+        li.appendChild(s);
+        resList.appendChild(li);
+      });
+      $('#split-e').style.width = pe + '%';
+      $('#split-l').style.width = pl + '%';
+      $('#split-e-t').textContent = 'Економіка — ' + pe + '%';
+      $('#split-l-t').textContent = 'Право — ' + pl + '%';
+      qForm.hidden = true;
+      qRes.hidden = false;
+      qStep.textContent = 'Результат';
+      setBar();
+      resTitle.focus();
+    };
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (answers[step] === null) {
+        say('Обери одну з відповідей, щоб іти далі.');
+        var first = $('.opt-input', qOpts);
+        if (first) first.focus();
+        return;
+      }
+      if (step < QUIZ.length - 1) { step += 1; render(true); }
+      else showResult();
+    });
+    qBack.addEventListener('click', function () {
+      if (step > 0) { step -= 1; render(true); }
+    });
+    $('#q-restart').addEventListener('click', function () {
+      for (var i = 0; i < answers.length; i++) answers[i] = null;
+      step = 0;
+      qRes.hidden = true;
+      qForm.hidden = false;
+      render(true);
+    });
+    render(false);
+  }
+
+  /* ---------- Хронологія: drag + кнопки + snap ---------- */
+  var vp = $('#tl-vp'), tlPrev = $('#tl-prev'), tlNext = $('#tl-next'), tlThumb = $('#tl-thumb');
+  if (vp && tlPrev && tlNext) {
+    var tlItems = $$('.tl-item', vp);
+    var stepW = function () { return tlItems.length ? tlItems[0].getBoundingClientRect().width : vp.clientWidth * 0.8; };
+    var behavior = function () { return reduced() ? 'auto' : 'smooth'; };
+    var tlRaf = 0;
+    var tlUpdate = function () {
+      tlRaf = 0;
+      var max = vp.scrollWidth - vp.clientWidth;
+      var x = vp.scrollLeft;
+      tlPrev.setAttribute('aria-disabled', x <= 2 ? 'true' : 'false');
+      tlNext.setAttribute('aria-disabled', x >= max - 2 ? 'true' : 'false');
+      if (tlThumb) {
+        var ratio = vp.scrollWidth ? vp.clientWidth / vp.scrollWidth : 1;
+        var w = Math.max(8, Math.min(100, ratio * 100));
+        tlThumb.style.width = w + '%';
+        tlThumb.style.left = (max > 0 ? (x / max) * (100 - w) : 0) + '%';
+      }
+    };
+    var tlMove = function (dir) {
+      var btn = dir < 0 ? tlPrev : tlNext;
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      vp.scrollBy({ left: dir * stepW(), behavior: behavior() });
+    };
+    tlPrev.addEventListener('click', function () { tlMove(-1); });
+    tlNext.addEventListener('click', function () { tlMove(1); });
+    vp.addEventListener('scroll', function () { if (!tlRaf) tlRaf = window.requestAnimationFrame(tlUpdate); }, { passive: true });
+    window.addEventListener('resize', tlUpdate);
+    tlUpdate();
+
+    var drag = null, dragged = false, snapT = 0;
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest && e.target.closest('a, button')) return;
+      window.clearTimeout(snapT);
+      drag = { x: e.clientX, left: vp.scrollLeft };
+      dragged = false;
+      vp.classList.add('is-drag');
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 3) dragged = true;
+      vp.scrollLeft = drag.left - dx;
+    });
+    var endDrag = function () {
+      if (!drag) return;
+      drag = null;
+      var w = stepW();
+      var target = w ? Math.round(vp.scrollLeft / w) * w : vp.scrollLeft;
+      vp.scrollTo({ left: target, behavior: behavior() });
+      snapT = window.setTimeout(function () { vp.classList.remove('is-drag'); }, reduced() ? 0 : 450);
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('click', function (e) {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+
+  /* ---------- Спільноти: розгортання карток ---------- */
+  $$('.club-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      var card = b.closest('.club');
+      var panel = d.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.hidden = open;
+      if (card) card.classList.toggle('is-open', !open);
+    });
+  });
+
+  /* ---------- Досягнення: фільтр ---------- */
+  var chips = $$('.chip[data-filter]');
+  var wall = $('#wall'), achItems = $$('.ach'), achEmpty = $('#ach-empty'), achLive = $('#ach-live');
+  var CAT_LABEL = { all: 'Усі', konkursy: 'Конкурси', olimpiady: 'Олімпіади', man: 'МАН', medalisty: 'Медалісти' };
+  chips.forEach(function (c) {
+    var f = c.getAttribute('data-filter');
+    var n = f === 'all' ? achItems.length : achItems.filter(function (i) { return i.getAttribute('data-cat') === f; }).length;
+    var badge = $('.chip-n', c);
+    if (badge) badge.textContent = String(n);
+  });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      var shown = 0;
+      achItems.forEach(function (i) {
+        var on = f === 'all' || i.getAttribute('data-cat') === f;
+        i.hidden = !on;
+        if (on) shown += 1;
+      });
+      if (wall) {
+        wall.classList.toggle('is-filtered', f !== 'all');
+        wall.hidden = shown === 0;
+        wall.classList.add('is-in');
+      }
+      if (achEmpty) achEmpty.hidden = shown > 0;
+      if (achLive) {
+        achLive.textContent = shown
+          ? CAT_LABEL[f] + ': показано ' + shown
+          : CAT_LABEL[f] + ': дані підтягуються з розділу «Досягнення»';
+      }
+    });
+  });
+
+  /* ---------- Галерея + лайтбокс ---------- */
+  var lb = $('#lb'), lbImg = $('#lb-img'), lbMedia = $('#lb-media'), lbCap = $('#lb-cap'),
+      lbCount = $('#lb-count'), lbClose = $('#lb-close'), lbStage = $('#lb-stage');
+  var lbI = 0;
+  function lbLoaded() { lbMedia.classList.remove('is-loading'); }
+  function lbFailed() {
+    lbMedia.classList.remove('is-loading');
+    lbMedia.classList.add('is-fallback');
+    lbMedia.setAttribute('role', 'img');
+    lbMedia.setAttribute('aria-label', (lbImg.alt || 'Фото') + ' (фото тимчасово недоступне)');
+    lbImg.hidden = true;
+  }
+  function lbShow(i) {
+    lbI = (i + GALLERY.length) % GALLERY.length;
+    var g = GALLERY[lbI];
+    lbMedia.classList.remove('is-fallback');
+    lbMedia.removeAttribute('role');
+    lbMedia.removeAttribute('aria-label');
+    lbMedia.classList.add('is-loading');
+    lbImg.hidden = false;
+    lbImg.alt = g.alt;
+    lbImg.src = g.src;
+    lbCap.textContent = g.title + ' — ' + g.date;
+    lbCount.textContent = (lbI + 1) + ' / ' + GALLERY.length;
+    if (lbImg.complete) {
+      if (lbImg.naturalWidth > 0) lbLoaded(); else lbFailed();
+    }
+  }
+  function lbGo(dir) { lbShow(lbI + dir); }
+  if (lb && lbImg) {
+    lbImg.addEventListener('load', lbLoaded);
+    lbImg.addEventListener('error', lbFailed);
+    $$('.g-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        openModal(lb, b);
+        lbShow(parseInt(b.getAttribute('data-i'), 10) || 0);
+        lbClose.focus();
+      });
+    });
+    $('#lb-prev').addEventListener('click', function () { lbGo(-1); });
+    $('#lb-next').addEventListener('click', function () { lbGo(1); });
+    lbClose.addEventListener('click', function () { closeModal(true); });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target === lbStage || e.target === lbMedia) closeModal(true);
+    });
+    var touchX = null;
+    lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1);
+    });
+  }
+
+  /* ---------- Клавіатура: Esc, стрілки, пастка фокусу ---------- */
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (activeModal) { e.preventDefault(); closeModal(true); return; }
+      if (megaBtn) { e.preventDefault(); closeMega(true); return; }
+    }
+    if (activeModal && activeModal === lb && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      lbGo(e.key === 'ArrowLeft' ? -1 : 1);
+      return;
+    }
+    if (e.key === 'Tab' && activeModal) {
+      var f = focusables(activeModal);
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], cur = d.activeElement;
+      if (e.shiftKey && (cur === first || !activeModal.contains(cur))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (cur === last || !activeModal.contains(cur))) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

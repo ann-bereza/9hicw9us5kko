@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редизайн сайту ліцею</title>
+<meta name="description" content="Аудит сайту Городищенського ліцею і три інтерактивні прототипи нового дизайну.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&family=Rubik:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --surface-2:#efece4; --ink:#16181d; --ink-2:#4a4f59; --ink-3:#6b707a;
+  --line:#e2ddd2; --green:#1f7a3d; --green-ink:#14582b; --green-soft:#e3f1e6; --red:#c8323a; --red-soft:#fbe7e7;
+  --amber:#a86400; --amber-soft:#fdf0d8; --blue:#2856c7; --blue-soft:#e6ecfb;
+  --radius:18px; --shadow:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --surface:#1a1d22; --surface-2:#22262c; --ink:#eef0f3; --ink-2:#b9bec8; --ink-3:#8d939e;
+    --line:#2d323a; --green:#5cc47c; --green-ink:#8fe0a6; --green-soft:#1d3226; --red:#ff7a7f; --red-soft:#3a2023;
+    --amber:#f0b45a; --amber-soft:#3a2d17; --blue:#8aa8ff; --blue-soft:#1f2740; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --surface:#1a1d22; --surface-2:#22262c; --ink:#eef0f3; --ink-2:#b9bec8; --ink-3:#8d939e;
+  --line:#2d323a; --green:#5cc47c; --green-ink:#8fe0a6; --green-soft:#1d3226; --red:#ff7a7f; --red-soft:#3a2023;
+  --amber:#f0b45a; --amber-soft:#3a2d17; --blue:#8aa8ff; --blue-soft:#1f2740; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.toc{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.toc a:hover{background:var(--surface-2);color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+@media (max-width:760px){.toc{display:none}.theme{margin-left:auto}}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-ink);background:var(--green-soft);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(32px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px;font-weight:800;max-width:16ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+@media (min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:14px;color:var(--ink-2)}
+.stat.bad b{color:var(--red)}
+
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head .n{font-weight:800;color:var(--green);font-size:14px;letter-spacing:.08em}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}
+.sec-sub{color:var(--ink-2);max-width:70ch;margin:0 0 28px}
+
+/* prototype cards */
+.protos{display:grid;gap:20px}
+@media (min-width:980px){.protos{grid-template-columns:repeat(3,1fr)}}
+.proto{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.mini{height:200px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.proto .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proto h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.proto .tag{font-size:13px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.proto p{margin:0;color:var(--ink-2)}
+.proto ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.proto li{margin:3px 0}
+.for{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.open{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:0 18px}
+.open:hover{background:var(--green);color:#fff}
+
+/* mini previews (pure CSS sketches of each direction) */
+.m1{background:#faf8f3;font-family:Manrope,sans-serif;color:#16181d;padding:14px}
+.m1 .bar{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800}
+.m1 .bar i{width:16px;height:16px;border-radius:50%;background:#1f7a3d}
+.m1 .bar s{margin-left:auto;text-decoration:none;background:#1f7a3d;color:#fff;border-radius:6px;padding:3px 7px;font-weight:700}
+.m1 .h{font-size:19px;font-weight:800;line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em;max-width:12ch}
+.m1 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.m1 .tiles span{height:30px;border-radius:9px;background:#fff;border:1px solid #e6e1d6;font-size:9px;font-weight:700;display:flex;align-items:center;padding:0 7px}
+.m1 .tiles span:first-child{background:#e3f1e6;border-color:#cfe6d5;color:#14582b}
+.m1 .photo{position:absolute;right:14px;top:44px;width:38%;height:76px;border-radius:12px;background:linear-gradient(135deg,#2c8a4b,#8fc79c)}
+.m2{background:#0f1012;color:#f3f3f0;font-family:Unbounded,sans-serif;padding:14px}
+.m2 .h{font-size:23px;line-height:1;font-weight:700;letter-spacing:-.02em;margin-top:18px}
+.m2 .h em{font-style:normal;color:#d4f53c}
+.m2 .tick{position:absolute;left:0;right:0;bottom:44px;background:#d4f53c;color:#0f1012;font:700 9px Manrope,sans-serif;padding:5px 0;white-space:nowrap;text-transform:uppercase;letter-spacing:.08em}
+.m2 .tick b{display:inline-block;padding-left:12px}
+.m2 .row{position:absolute;left:14px;right:14px;bottom:10px;display:flex;gap:6px}
+.m2 .row span{flex:1;height:24px;border:1px solid #3a3b40;border-radius:6px}
+.m2 .row span:first-child{flex:2;background:#e0414a;border-color:#e0414a}
+.m2 .n{font:700 9px Manrope,sans-serif;color:#9a9ca3;letter-spacing:.1em}
+.m3{background:#eef2f7;font-family:Rubik,sans-serif;color:#1a2433;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.m3 .card{background:#fff;border-radius:12px;padding:9px;font-size:9px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.m3 .now{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.m3 .ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(#1f8a3b 0 64%,#dfe6ee 0);display:grid;place-items:center;flex:none}
+.m3 .ring::after{content:"";width:28px;height:28px;border-radius:50%;background:#fff}
+.m3 .now b{display:block;font-size:12px}
+.m3 .pill{display:inline-block;background:#e3f4e8;color:#16733a;border-radius:999px;padding:1px 6px;font-weight:600}
+.m3 .tabs{position:absolute;left:0;right:0;bottom:0;height:30px;background:#fff;border-top:1px solid #dde3ea;display:flex;justify-content:space-around;align-items:center}
+.m3 .tabs span{width:16px;height:4px;border-radius:2px;background:#c6cfda}
+.m3 .tabs span:first-child{background:#1f8a3b}
+
+/* chosen variant */
+.finals{display:grid;gap:20px}
+@media (min-width:900px){.finals{grid-template-columns:1fr 1fr}}
+.final{background:var(--surface);border:2px solid var(--green);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s}
+.final:hover{transform:translateY(-2px)}
+.final .mini{height:210px}
+.final .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.final .tag{font-size:13px;font-weight:700;color:var(--green-ink);text-transform:uppercase;letter-spacing:.06em}
+.final h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.final p{margin:0;color:var(--ink-2)}
+.final .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;padding:0 18px;align-self:flex-start}
+:root[data-theme="dark"] .final .go{color:#0d1a12}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .final .go{color:#0d1a12}}
+.m1 .nowcard{margin:14px 0 10px;background:#1f7a3d;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:9.5px;max-width:72%}
+.m1 .nowcard .ring{width:36px;height:36px;border-radius:50%;background:conic-gradient(#fff 0 22%,rgba(255,255,255,.25) 0);display:grid;place-items:center;flex:none}
+.m1 .nowcard .ring::after{content:"";width:26px;height:26px;border-radius:50%;background:#1f7a3d}
+.m1 .nowcard em{font-style:normal;display:block;opacity:.85}
+.m1 .nowcard b{display:block;font-size:13px}
+.final .m2 .row{bottom:14px}
+
+/* recommendation */
+.reco{margin-top:24px;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 25%,transparent);border-radius:22px;padding:22px 24px;display:grid;gap:10px}
+.reco h3{margin:0;font-size:20px;color:var(--green-ink)}
+.reco p{margin:0;color:var(--ink)}
+
+/* audit */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.issues{display:grid;gap:10px}
+.issue{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.issue .sev{grid-row:span 2;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:8px;white-space:nowrap;margin-top:2px}
+.sev.c{background:var(--red-soft);color:var(--red)}
+.sev.i{background:var(--amber-soft);color:var(--amber)}
+.sev.t{background:var(--blue-soft);color:var(--blue)}
+.issue b{font-size:16.5px}
+.issue p{margin:0;color:var(--ink-2);font-size:15px}
+.issue .fix{color:var(--green-ink);font-weight:600}
+@media (max-width:560px){.issue{grid-template-columns:1fr}.issue .sev{grid-row:auto;justify-self:start}}
+
+/* IA */
+.ia{display:grid;gap:18px;align-items:start}
+@media (min-width:900px){.ia{grid-template-columns:1fr 64px 1.25fr}}
+.ia-old{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:6px}
+.ia-old span{font-size:13px;padding:4px 9px;border-radius:8px;background:var(--surface-2);color:var(--ink-2)}
+.ia-old .dup{background:var(--red-soft);color:var(--red)}
+.arrow{display:grid;place-items:center;color:var(--green);font-weight:800;font-size:28px;padding:4px 0}
+@media (max-width:899px){.arrow{transform:rotate(90deg)}}
+.ia-new{display:grid;gap:10px}
+@media (min-width:600px){.ia-new{grid-template-columns:repeat(2,1fr)}}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.col h4{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.col h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--green)}
+.col p{margin:0;font-size:14px;color:var(--ink-2)}
+.col.doc h4::before{background:var(--ink-3)}
+.legend{font-size:13px;color:var(--ink-3);margin-top:10px}
+
+/* patterns */
+.pats{display:grid;gap:12px}
+@media (min-width:640px){.pats{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.pats{grid-template-columns:repeat(3,1fr)}}
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px}
+.pat b{font-size:16px}
+.pat p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.where{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.where a{font-size:12px;font-weight:800;text-decoration:none;padding:3px 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2)}
+.where a:hover{background:var(--ink);color:var(--bg)}
+
+/* roadmap */
+.road{display:grid;gap:14px;counter-reset:st}
+@media (min-width:900px){.road{grid-template-columns:repeat(4,1fr)}}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.st::before{counter-increment:st;content:"Етап " counter(st);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.st h4{margin:6px 0 4px;font-size:17px}
+.st .t{font-size:13px;color:var(--ink-3);font-weight:700}
+.st ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.check{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.check h3{margin:0 0 4px;font-size:20px}
+.check .meta{font-size:14px;color:var(--ink-3);margin-bottom:12px}
+.progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:15.5px}
+.check label:first-of-type{border-top:0}
+.check input{width:20px;height:20px;accent-color:var(--green);margin-top:3px;flex:none}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through}
+
+footer{padding:40px 0 60px;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:4px 0;max-width:80ch}
+</style>
+</head>
+<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту ліцею станом на 7 грудня 2026. <a href="index.html" style="color:#c8f53c;font-weight:700">Відкрити прототип сайту →</a></div>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true">ГЛ</i>Редизайн сайту ліцею</a>
+    <nav class="toc" aria-label="Розділи сторінки">
+      <a href="#final">Обраний варіант</a>
+      <a href="#protos">Прототипи</a>
+      <a href="#audit">Аудит</a>
+      <a href="#ia">Структура</a>
+      <a href="#patterns">Рішення</a>
+      <a href="#road">План</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Перемкнути тему">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+  <div class="hero">
+    <span class="eyebrow">gorliceum.ck.ua · концепція оновлення</span>
+    <h1>Сайт ліцею, яким зручно користуватися з телефона</h1>
+    <p class="lead">Що заважає на поточному сайті Городищенського ліцею, як упорядкувати 22 пункти меню в п’ять зрозумілих розділів, і три інтерактивні прототипи головної сторінки на реальному контенті сайту.</p>
+    <div class="stats" aria-label="Поточний сайт у цифрах">
+      <div class="stat bad"><b>1009 px</b><span>фіксована ширина: на телефоні сторінка не вміщується, а масштабування заборонене</span></div>
+      <div class="stat bad"><b>22</b><span>пункти верхнього рівня у двох меню, «Батькам» — двічі</span></div>
+      <div class="stat bad"><b>6,3 МБ</b><span>завантажує головна сторінка; три копії jQuery і MooTools</span></div>
+      <div class="stat bad"><b>0 із 17</b><span>зображень мають текстовий опис (alt); немає жодного заголовка h1</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="final">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">00</span><h2>Обраний варіант</h2></div>
+    <p class="sec-sub">Найкраще з трьох прототипів, зібране в одну пару сторінок: спокійна головна для всіх і окрема яскрава сторінка для вступників. Сторінки пов’язані між собою: кнопки «Вступ 2027» на головній ведуть на сторінку вступу, а логотип на ній — назад на головну.</p>
+    <div class="finals">
+      <a class="final" href="index.html">
+        <div class="mini m1" aria-hidden="true">
+          <div class="bar"><i></i>Городищенський ліцей<s>Вступ 2027</s></div>
+          <div class="nowcard"><span class="ring"></span><span><em>Зараз · 4-й урок · 11-А</em><b>Економіка</b>ще 35 хв · далі Міжнар. гуманіт. право</span></div>
+          <div class="tiles"><span>Розклад</span><span>Заміни</span><span>«Мрія»</span></div>
+        </div>
+        <div class="body">
+          <span class="tag">Головна сторінка</span>
+          <h3>«Ясно» + «Мій клас / Зараз / Далі»</h3>
+          <p>Структура, пошук, входи за аудиторіями й панель доступності — з «Ясно». Угорі — картка з прототипу 3: обираєш клас, бачиш поточний урок, хвилини до дзвінка й наступний урок.</p>
+          <span class="go">Відкрити головну <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="final" href="vstup-2027.html">
+        <div class="mini m2" aria-hidden="true">
+          <div class="n">ВСТУП 2027</div>
+          <div class="h">Економіка.<br>Право.<br><em>Твій вибір.</em></div>
+          <div class="row"><span></span><span></span><span></span></div>
+        </div>
+        <div class="body">
+          <span class="tag">Сторінка вступу</span>
+          <h3>«Вступ 2027» у стилі «Ліцейної республіки»</h3>
+          <p>Для 7–9-класників і батьків: порівняння профілів, тест «Який профіль твій?», кроки вступу, документи, питання й відповіді та форма заявки, у якій уже обрано профіль за результатом тесту.</p>
+          <span class="go">Відкрити сторінку вступу <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="protos">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">01</span><h2>Три прототипи</h2></div>
+    <p class="sec-sub">Усі три зібрані на справжньому контенті сайту: новини, факти про ліцей, реальний розклад І семестру 2026/2027. Фото — з новин на сайті ліцею. Те, чого на сайті немає (телефон, розклад дзвінків, дати канікул), позначено як «приклад» або [заглушку].</p>
+    <div class="protos">
+      <article class="proto">
+        <div class="mini m1" aria-hidden="true">
+          <div class="bar"><i></i>Городищенський ліцей<s>Вступ 2027</s></div>
+          <div class="photo"></div>
+          <div class="h">Економіка і право для 10–11 класів</div>
+          <div class="tiles"><span>Розклад</span><span>Заміни</span><span>«Мрія»</span><span>Teams</span><span>Канікули</span><span>Психолог</span></div>
+        </div>
+        <div class="body">
+          <span class="tag">Прототип 1</span>
+          <h3>«Ясно» — портал від задач відвідувача</h3>
+          <p>Спокійний, світлий, «державний» у доброму сенсі. Головне — швидко знайти потрібне: батькам, учням, вступникам і вчителям.</p>
+          <ul>
+            <li>Пошук по всьому сайту з Ctrl&nbsp;K</li>
+            <li>Перемикач «Для кого ви тут?»</li>
+            <li>«Сьогодні в ліцеї»: уроки класу, днів до канікул</li>
+            <li>Фільтр новин замість 119 сторінок</li>
+            <li>Панель доступності: розмір тексту, контраст, темна тема</li>
+          </ul>
+          <div class="for"><span class="chip">Батьки</span><span class="chip">Офіційна інформація</span><span class="chip">Довіра</span></div>
+          <a class="open" href="prototype-1-yasno.html">Відкрити прототип <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="proto">
+        <div class="mini m2" aria-hidden="true">
+          <div class="n">01 — ЛІЦЕЙ</div>
+          <div class="h">Економіка.<br>Право.<br><em>Рішення.</em></div>
+          <div class="tick"><b>Магія народних традицій ✦ Підсумки ярмарку ✦ «ОСКАР» ✦ День гідності і свободи ✦</b></div>
+          <div class="row"><span></span><span></span><span></span></div>
+        </div>
+        <div class="body">
+          <span class="tag">Прототип 2</span>
+          <h3>«Ліцейна республіка» — сміливий журнал</h3>
+          <p>Темний, контрастний, з великою типографікою. Продає ліцей підліткам: життя, спільноти, досягнення.</p>
+          <ul>
+            <li>Квіз «Який профіль твій?» — економічний чи правовий</li>
+            <li>Бігучий рядок новин і журнальна сітка</li>
+            <li>Таймлайн історії 2003 → 2026</li>
+            <li>Спільноти: республіка, «ТЕМП», «ЕРУДИТ», Євроклуб</li>
+            <li>Стіна досягнень із фільтрами, галерея-лайтбокс</li>
+          </ul>
+          <div class="for"><span class="chip">Вступники</span><span class="chip">Підлітки</span><span class="chip">Імідж</span></div>
+          <a class="open" href="prototype-2-respublika.html">Відкрити прототип <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="proto">
+        <div class="mini m3" aria-hidden="true">
+          <div class="card now"><span class="ring"></span><span><span class="pill">Зараз · 3 урок</span><b>Економіка</b>ще 16 хв · далі Англ. мова</span></div>
+          <div class="card"><b>20 днів</b><br>до канікул</div>
+          <div class="card"><b>2 заміни</b><br>на завтра</div>
+          <div class="tabs"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="body">
+          <span class="tag">Прототип 3</span>
+          <h3>«Ліцей у кишені» — застосунок для щодня</h3>
+          <p>Особистий кабінет без реєстрації: обираєш свій клас — і бачиш свій день. Як застосунок на телефоні.</p>
+          <ul>
+            <li>«Зараз / Далі»: поточний урок, хвилини до дзвінка</li>
+            <li>Розклад тижня для свого класу, друк</li>
+            <li>Заміни зі сповіщеннями, відлік до канікул</li>
+            <li>Календар подій, стрічка новин із пошуком</li>
+            <li>Анонімне повідомлення про булінг</li>
+          </ul>
+          <div class="for"><span class="chip">Учні</span><span class="chip">Щоденне використання</span><span class="chip">Мобільний</span></div>
+          <a class="open" href="prototype-3-kyshenia.html">Відкрити прототип <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="reco">
+      <h3>Що я б обрав — і що вже зібрано <a href="#final">в обраному варіанті</a></h3>
+      <p><b>Основа сайту — «Ясно» (1).</b> Його структура й тон найкраще підходять офіційному сайту закладу освіти, на який заходять батьки, управління освіти й перевірки.</p>
+      <p><b>З «Ліцею в кишені» (3) — віджет «Мій клас / Зараз / Далі» і розклад</b> на головну для учнів: це те, заради чого сайт відкривають щодня.</p>
+      <p><b>З «Ліцейної республіки» (2) — окрема сторінка «Вступ 2027»</b> з квізом профілю, спільнотами й досягненнями: вона має «продавати» ліцей дев’ятикласникам.</p>
+    </div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">02</span><h2>Що заважає зараз</h2></div>
+    <p class="sec-sub">Перевірено 7 грудня 2026 на головній і внутрішніх сторінках. До кожної проблеми — що з нею зробити.</p>
+    <div class="filters" role="group" aria-label="Фільтр проблем">
+      <button type="button" data-f="all" aria-pressed="true">Усі</button>
+      <button type="button" data-f="c" aria-pressed="false">Критично</button>
+      <button type="button" data-f="i" aria-pressed="false">Важливо</button>
+      <button type="button" data-f="t" aria-pressed="false">Технічне</button>
+    </div>
+    <div class="issues" id="issues">
+      <div class="issue" data-s="c"><span class="sev c">Критично</span><b>Сайт не адаптований до телефонів</b><p>Ширина зафіксована на 1009 px: на телефоні — горизонтальна прокрутка й дрібний текст, а <code>user-scalable=no</code> не дає збільшити сторінку пальцями. <span class="fix">→ Новий адаптивний шаблон, mobile-first.</span></p></div>
+      <div class="issue" data-s="c"><span class="sev c">Критично</span><b>Немає контактів</b><p>На головній немає ні телефону, ні e-mail, ні адреси, ні карти. Посилання «Зворотній зв’язок» нікуди не веде. <span class="fix">→ Контакти у футері кожної сторінки + окрема сторінка з картою й графіком роботи.</span></p></div>
+      <div class="issue" data-s="c"><span class="sev c">Критично</span><b>Застаріла й суперечлива інформація</b><p>Структура навчального року — ще 2025/2026; розділ «ЗНО» замість НМТ; в «Історії» згадано nz.ua, хоча з 1 вересня 2026 працює «Мрія»; у футері «© 2016». Дві назви (Городищенський ліцей / економічний ліцей) і дві дати створення (14 травня та 18 серпня 2003). <span class="fix">→ Одна редакція фактів, автоматичний рік у футері, перевірка розділів перед навчальним роком.</span></p></div>
+      <div class="issue" data-s="i"><span class="sev i">Важливо</span><b>Навігація мовою установи, а не відвідувача</b><p>22 пункти верхнього рівня у верхньому й бічному меню; «Батькам» є двічі, і одне з них веде на «Модель виховної системи»; «Конкурс на посаду директора» стоїть поруч із «Євроклубом». <span class="fix">→ 5 розділів + входи за аудиторіями (див. «Структура»).</span></p></div>
+      <div class="issue" data-s="i"><span class="sev i">Важливо</span><b>Новини: 119 сторінок без фільтрів</b><p>~1300 новин однією стрічкою, без категорій і пошуку за темою. На кожній картці — «Перегляди», «Надрукувати» і однакове «Детальніше...». <span class="fix">→ Категорії-фільтри, «Показати ще», клікабельна картка цілком, архів за роками.</span></p></div>
+      <div class="issue" data-s="i"><span class="sev i">Важливо</span><b>Розклад — одна велика таблиця</b><p>Усі 5 класів в одній таблиці, на телефоні її не прочитати; розклад дзвінків окремо, в розділі «Батькам». <span class="fix">→ Розклад «мого класу» з часом уроків, підсвіткою поточного уроку й замінами.</span></p></div>
+      <div class="issue" data-s="i"><span class="sev i">Важливо</span><b>Фото живуть деінде</b><p>Повні фотозвіти — у Facebook, «Фотокалейдоскоп» — папка Google Drive. На сайті — по одному фото без опису. <span class="fix">→ Галерея в новині (лайтбокс), alt-тексти, посилання на Facebook як доповнення, а не заміна.</span></p></div>
+      <div class="issue" data-s="i"><span class="sev i">Важливо</span><b>Доступність</b><p>0 із 17 зображень мають alt, немає заголовка h1, малий контраст сірого тексту на градієнтах, заборона масштабування. <span class="fix">→ Рівень WCAG 2.1 AA: alt, структура заголовків, контраст, фокус, керування з клавіатури.</span></p></div>
+      <div class="issue" data-s="t"><span class="sev t">Технічне</span><b>Застаріла платформа</b><p>Joomla 3 (шаблон Artisteer, папка <code>media/jui</code>) — підтримку Joomla 3 завершено у 2023 році, оновлень безпеки більше немає. <span class="fix">→ Перехід на Joomla 5 або іншу актуальну CMS з новим шаблоном; перенесення ~1300 матеріалів.</span></p></div>
+      <div class="issue" data-s="t"><span class="sev t">Технічне</span><b>Помилки й зайві скрипти</b><p>Три копії jQuery (одна — <code>jquery-latest</code> із зовнішнього CDN) + MooTools; шрифт підключено по http і браузер його блокує; JS-помилка <code>tooltip is not a function</code>. Головна важить ~6,3 МБ. <span class="fix">→ Один набір скриптів, WebP/AVIF-зображення з lazy-load, ціль &lt; 1,5 МБ.</span></p></div>
+      <div class="issue" data-s="t"><span class="sev t">Технічне</span><b>Поширення й пошук</b><p>Немає Open Graph-тегів — у Facebook і Viber посилання на новину без картинки й опису; meta description — стара назва «економічний ліцей». <span class="fix">→ OG-теги з фото новини, правильні title/description, sitemap.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">03</span><h2>Нова структура: 22 → 5</h2></div>
+    <p class="sec-sub">Жоден розділ не зникає — їх просто розкладено за тим, навіщо людина прийшла. Документи «Публічної інформації», обов’язкові за ст. 30 Закону «Про освіту», лишаються, але з одним входом і пошуком.</p>
+    <div class="ia">
+      <div class="ia-old" aria-label="Поточне меню">
+        <span>Головна</span><span>Наш ліцей</span><span>Учням</span><span>Дистанційне навчання</span><span>Досягнення учнів</span><span>Заходи, події</span><span>Проєкти</span><span>Електронний журнал</span><span>Правила і алгоритми</span><span>Інноваційні школи Черкащини</span><span>Методична сторінка</span><span>НТ «ТЕМП»</span><span>Літня школа «ЕРУДИТ»</span><span>Учнівське самоврядування</span><span>Євроклуб</span><span>Публічна інформація</span><span class="dup">Батькам</span><span>Сторінка психолога</span><span>Говорімо українською</span><span>Протидія булінгу</span><span>Конкурс на посаду директора</span><span>Фотокалейдоскоп</span><span class="dup">…і ще раз «Батькам» у психолога</span>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>
+        <div class="ia-new">
+          <div class="col"><h4>Про ліцей</h4><p>Історія і місія · Педагоги · Інноваційні школи Черкащини · Символіка · Контакти</p></div>
+          <div class="col"><h4>Навчання</h4><p>Розклад · Заміни · Структура року · Дистанційне · Е-щоденник «Мрія» · ДПА / НМТ · Олімпіади</p></div>
+          <div class="col"><h4>Вступ</h4><p>Профілі · Умови й документи · День відкритих дверей · Питання й відповіді</p></div>
+          <div class="col"><h4>Життя ліцею</h4><p>Новини · Досягнення · Проєкти · Ліцейна республіка · «ТЕМП» · «ЕРУДИТ» · Євроклуб · Фотогалерея</p></div>
+          <div class="col"><h4>Підтримка</h4><p>Психолог · Протидія булінгу · Батькам · Правила і алгоритми · Говорімо українською</p></div>
+          <div class="col doc"><h4>Документи + «Вчителям»</h4><p>Публічна інформація у футері й пошуку; методична сторінка — окремий вхід для педагогів</p></div>
+        </div>
+        <p class="legend">Плюс швидкі входи на головній: Учням · Батькам · Вступникам · Вчителям.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="patterns">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">04</span><h2>Інтерактивні рішення</h2></div>
+    <p class="sec-sub">Їх можна комбінувати незалежно від обраного стилю. Мітки ведуть у прототип, де рішення вже працює.</p>
+    <div class="pats">
+      <div class="pat"><b>Пошук як у застосунках</b><p>Ctrl&nbsp;K або «/» відкриває пошук по сторінках, новинах і документах із підсвіткою збігів.</p><div class="where"><a href="prototype-1-yasno.html">Прототип 1</a></div></div>
+      <div class="pat"><b>Входи за аудиторіями</b><p>Учням, батькам, вступникам, вчителям — по 4–6 найпотрібніших посилань для кожного.</p><div class="where"><a href="prototype-1-yasno.html">Прототип 1</a></div></div>
+      <div class="pat"><b>«Мій клас» і «Зараз / Далі»</b><p>Обрав клас один раз — сайт пам’ятає. Поточний урок, хвилини до дзвінка, наступний урок.</p><div class="where"><a href="prototype-3-kyshenia.html">Прототип 3</a><a href="prototype-1-yasno.html">1 (міні)</a></div></div>
+      <div class="pat"><b>Новини з фільтрами</b><p>Категорії, «Показати ще» замість 119 сторінок, уся картка клікабельна.</p><div class="where"><a href="prototype-1-yasno.html">Прототип 1</a><a href="prototype-3-kyshenia.html">3</a></div></div>
+      <div class="pat"><b>Квіз «Який профіль твій?»</b><p>6 питань — і рекомендація: економічний чи правовий профіль, з кнопкою подати заяву.</p><div class="where"><a href="prototype-2-respublika.html">Прототип 2</a></div></div>
+      <div class="pat"><b>Відлік до канікул</b><p>Скільки днів лишилось до канікул і прогрес семестру — дрібниця, яку учні люблять.</p><div class="where"><a href="prototype-3-kyshenia.html">Прототип 3</a><a href="prototype-1-yasno.html">1</a></div></div>
+      <div class="pat"><b>Календар подій</b><p>Місяць із позначками подій; клік по дню — список заходів.</p><div class="where"><a href="prototype-3-kyshenia.html">Прототип 3</a></div></div>
+      <div class="pat"><b>Таймлайн історії</b><p>Горизонтальна стрічка 2003 → 2026 замість довгого тексту «Історія успіху».</p><div class="where"><a href="prototype-2-respublika.html">Прототип 2</a></div></div>
+      <div class="pat"><b>Анонімне повідомлення про булінг</b><p>Помітна кнопка й коротка форма — без пошуку по розділах і документах.</p><div class="where"><a href="prototype-3-kyshenia.html">Прототип 3</a></div></div>
+      <div class="pat"><b>Панель доступності</b><p>Більший шрифт, високий контраст, темна тема — для слабозорих і для читання ввечері.</p><div class="where"><a href="prototype-1-yasno.html">Прототип 1</a><a href="prototype-2-respublika.html">2 (тема)</a></div></div>
+      <div class="pat"><b>Галерея-лайтбокс</b><p>Фотозвіт прямо на сайті: стрілки, свайп, закриття Esc.</p><div class="where"><a href="prototype-2-respublika.html">Прототип 2</a></div></div>
+      <div class="pat"><b>Спільноти й досягнення</b><p>Картки клубів і «стіна» перемог із фільтрами — живе обличчя ліцею для вступників.</p><div class="where"><a href="prototype-2-respublika.html">Прототип 2</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="road">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">05</span><h2>План робіт</h2></div>
+    <div class="road">
+      <div class="st"><span class="t">1–2 тижні</span><h4>Швидкі виправлення</h4><ul><li>Контакти у футер</li><li>Структура року 2026/2027, НМТ замість ЗНО</li><li>Прибрати <code>user-scalable=no</code></li><li>Шрифт по https, одна копія jQuery</li><li>«© 2026», одна назва ліцею</li></ul></div>
+      <div class="st"><span class="t">3–6 тижнів</span><h4>Новий шаблон</h4><ul><li>Оновлення CMS (Joomla 5 або інша)</li><li>Адаптивний шаблон за обраним прототипом</li><li>Нове меню з 5 розділів</li><li>Переадресації зі старих адрес</li></ul></div>
+      <div class="st"><span class="t">паралельно</span><h4>Контент</h4><ul><li>Категорії для новин</li><li>Правило: фото + alt + категорія в кожній новині</li><li>Оновлення «Про ліцей», «Вступ»</li><li>Галерея замість Google Drive</li></ul></div>
+      <div class="st"><span class="t">після запуску</span><h4>Інтерактив</h4><ul><li>Розклад і заміни з таблиці (напр. Google Sheets)</li><li>Календар подій</li><li>Сторінка «Вступ 2027» з квізом</li><li>OG-теги, швидкість, аналітика</li></ul></div>
+    </div>
+    <div class="check">
+      <h3>Чекліст швидких виправлень</h3>
+      <p class="meta">Позначки зберігаються в цьому браузері. <span id="cnt">0 з 8</span></p>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div id="checks">
+        <label><input type="checkbox"><span>Додати телефон, e-mail, адресу і карту у футер</span></label>
+        <label><input type="checkbox"><span>Оновити «Структуру навчального року» до 2026/2027</span></label>
+        <label><input type="checkbox"><span>Перейменувати «ЗНО» на «НМТ» і оновити вміст</span></label>
+        <label><input type="checkbox"><span>Виправити в «Історії ліцею» nz.ua → «Мрія»; одна дата створення</span></label>
+        <label><input type="checkbox"><span>Прибрати <code>user-scalable=no</code> з meta viewport</span></label>
+        <label><input type="checkbox"><span>Шрифт Ubuntu по https (або прибрати), видалити <code>jquery-latest</code></span></label>
+        <label><input type="checkbox"><span>Додати alt-тексти до фото в нових новинах</span></label>
+        <label><input type="checkbox"><span>Рік у футері — «© 2026» (або автоматично)</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Концепція редизайну сайту gorliceum.ck.ua. Це концепт, а не офіційний сайт ліцею. Контент і фото — із сайту ліцею станом на 7 грудня 2026; імен учнів у прототипах немає.</p>
+    <p>Розклад дзвінків, дати канікул 2026/2027, заміни й майбутні події в прототипах — приклади; телефон, e-mail і вулиця — заглушки.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='glr-index-theme';
+  function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+  var saved=store(KEY); if(saved) root.setAttribute('data-theme',saved);
+  document.getElementById('theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next); store(KEY,next);
+  });
+
+  var btns=document.querySelectorAll('.filters button'), items=document.querySelectorAll('#issues .issue');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')});
+    var f=b.dataset.f; items.forEach(function(it){ it.hidden = !(f==='all' || it.dataset.s===f); });
+  });});
+
+  var boxes=document.querySelectorAll('#checks input'), CK='glr-index-checks';
+  var state=[]; try{ state=JSON.parse(store(CK)||'[]')||[]; }catch(e){ state=[]; }
+  function render(){
+    var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+    document.getElementById('cnt').textContent=n+' з '+boxes.length;
+    document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(function(b,i){ b.checked=!!state[i]; b.addEventListener('change',function(){
+    state=[].map.call(boxes,function(x){return x.checked}); store(CK,JSON.stringify(state)); render(); }); });
+  render();
+})();
+</script>
+</body>
+</html>
