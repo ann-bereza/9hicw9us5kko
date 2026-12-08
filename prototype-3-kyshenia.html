@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сьогодні · Городищенський ліцей — Ліцей у кишені</title>
-<meta name="description" content="Прототип 3 редизайну сайту Городищенського ліцею: персональний розклад, «Зараз / Далі», заміни, новини й календар подій.">
+<meta name="description" content="Прототип 3 редизайну сайту Городищенського ліцею: персональний розклад, «Зараз / Далі», заміни, новини й календар подій. Набір — до 10 класу, з 1 вересня 2027 року — академічний ліцей.">
 <meta name="theme-color" content="#1f8a3b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ліцей">
@@ -170,6 +170,10 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;margin:6px 0 16px}
 .hero h1{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin-top:2px}
 .hero-sub{color:var(--ink2);margin-top:4px}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 16px;border-radius:16px;background:var(--g-t);color:var(--g-dd);font-size:14px;line-height:1.45}
+.notice .ic{width:20px;height:20px;margin-top:1px;color:var(--g-d)}
+.notice p{flex:1;min-width:0}
+.notice a{color:var(--g-dd);font-weight:600;white-space:nowrap}
 .cls-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 16px;border-radius:999px;background:#fff;border:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);font-weight:500;color:var(--ink)}
 .cls-chip .k{color:var(--muted);font-weight:400}
 .cls-chip b{color:var(--g-dd);font-weight:600}
@@ -513,7 +517,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .stars{position:absolute;right:18px;top:18px;display:flex;gap:6px}
 .stars i{width:12px;height:12px;background:#ff6b72;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .profiles{display:grid;gap:10px}
-@media (min-width:560px){.profiles{grid-template-columns:1fr 1fr}}
+@media (min-width:560px){.profiles{grid-template-columns:1fr 1fr}.profiles .pf:last-child:nth-child(odd){grid-column:1/-1}}
 .pf{border-radius:16px;padding:14px;background:var(--bg)}
 .pf-ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--g-d);display:grid;place-items:center;margin-bottom:10px}
 .pf h3{font-size:16px;font-weight:600}
@@ -625,7 +629,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 }
 </style>
 </head>
-<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту ліцею станом на 7 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
+<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту й афіші ліцею станом на 8 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
@@ -715,7 +719,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
         </fieldset>
       </div>
       <a class="side-cta" href="#shche" data-scroll="vstup">
-        <span><b>Вступ до ліцею</b><span>Після 7, 8 або 9 класу</span></span>
+        <span><b>Вступ до ліцею</b><span>До 10 класу, після 9-го</span></span>
         <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>
       </a>
     </div>
@@ -742,6 +746,11 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
             <span class="sr-only">— змінити клас і роль</span>
           </button>
         </div>
+
+        <aside class="notice" aria-label="Оголошення">
+          <svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg>
+          <p><strong>1 вересня 2027 року</strong> наш заклад відчиняє двері як академічний ліцей — простір сучасної профільної освіти. Набір — до 10 класу. <a href="#shche" data-scroll="vstup">Про вступ</a></p>
+        </aside>
 
         <div class="dash">
           <div class="dash-col">
@@ -982,30 +991,45 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
             <section class="card cta" id="vstup" aria-labelledby="h-vstup">
               <div class="stars" aria-hidden="true"><i></i><i></i><i></i></div>
               <p class="ov">Вступ</p>
-              <h2 id="h-vstup" tabindex="-1">Навчайся в ліцеї</h2>
-              <p>Приймаємо після 7, 8 або 9 класу на вільні місця. Малі класи, сучасні кабінети, проєкти, олімпіади й дієве самоврядування.</p>
+              <h2 id="h-vstup" tabindex="-1">З 2027 року — академічний ліцей</h2>
+              <p>Набір — до 10 класу, після 9-го. З 1 вересня 2027 року — три роки навчання (10–12 класи) і профіль на вибір. Конкурс — лише якщо заяв більше, ніж місць.</p>
               <div class="cta-btns">
                 <a href="#" class="btn btn-light">Умови вступу<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <button type="button" class="btn btn-line" data-scroll="profiles">Профілі 10–11 класів</button>
+                <button type="button" class="btn btn-line" data-scroll="profiles">Профілі з 2027 року</button>
               </div>
             </section>
 
             <section class="card" id="profiles" aria-labelledby="h-profiles">
-              <div class="card-head"><h2 id="h-profiles" tabindex="-1">Профілі 10–11 класів</h2></div>
+              <div class="card-head"><h2 id="h-profiles" tabindex="-1">Профілі з 2027 року</h2><span class="ex">приклади</span></div>
+              <p class="card-sub">Набір — до 10 класу. 10 клас — адаптаційний рік. Профілі — з трьох напрямів:</p>
               <div class="profiles">
                 <div class="pf">
                   <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
-                  <h3>Економічний</h3>
-                  <p>Поглиблено — економіка й математика.</p>
+                  <h3>STEM</h3>
+                  <p>Напр.: Математичний, Інформаційно-технологічний, Природничий.</p>
                 </div>
                 <div class="pf">
-                  <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span>
-                  <h3>Правовий</h3>
-                  <p>Поглиблено — історія й правознавство.</p>
+                  <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+                  <h3>Мовно-літературні</h3>
+                  <p>Напр.: Українська філологія, Іноземні мови.</p>
+                </div>
+                <div class="pf">
+                  <span class="pf-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                  <h3>Соціально-гуманітарні</h3>
+                  <p>Напр.: Історико-правничий, Економічний.</p>
                 </div>
               </div>
-              <p class="facts-note">В обох профілях — додаткові години української, англійської та ІТ.</p>
-              <h3 class="mini-l" style="margin-top:16px">Спільноти й проєкти</h3>
+              <p class="facts-note">Профілі на 2027/2028 рік ліцей визначить у своїй освітній програмі: <span class="ph">[перелік профілів]</span>. Назви вище — приклади.</p>
+              <h3 class="mini-l" style="margin-top:16px">Чому академічний ліцей</h3>
+              <ul class="ob-feats">
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Вибір профілю з урахуванням вподобань ліцеїстів</li>
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Поглиблене вивчення ключових предметів</li>
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Вибір спецкурсів за власними інтересами</li>
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Сучасне освітнє середовище</li>
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Атмосфера поваги й академічної свободи</li>
+                <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Простір для розвитку талантів та активності</li>
+              </ul>
+              <h3 class="mini-l">Спільноти й проєкти</h3>
               <ul class="tags">
                 <li class="tag">Ліцейна республіка</li><li class="tag">НТ «ТЕМП»</li><li class="tag">Літня школа «ЕРУДИТ»</li><li class="tag">Євроклуб</li><li class="tag">Клуби фінансової грамотності</li><li class="tag">Шкільна академія підприємництва</li><li class="tag">eTwinning</li><li class="tag">Global Money Week</li><li class="tag">«Батарейки, здавайтеся!»</li>
               </ul>
@@ -1028,8 +1052,8 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
             <section class="card" aria-labelledby="h-contacts">
               <div class="card-head"><h2 id="h-contacts">Контакти</h2></div>
               <ul class="clist">
-                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="c-l">Адреса</span><span class="c-v">м. Городище, <span class="ph">[вулиця]</span>, Черкаська обл., 19502</span></span></li>
-                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="c-l">Телефон</span><span class="c-v"><span class="ph">[телефон]</span></span></span></li>
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="c-l">Адреса</span><span class="c-v">м. Городище, вул. Володимира Мономаха, 3-А (3-й поверх), Черкаська обл., 19502</span></span></li>
+                <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="c-l">Телефон директора</span><a href="tel:+380677873810">+38 (067) 787 38 10</a><span class="c-l">Жанна Іванівна Здоренко</span></span></li>
                 <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="c-l">Електронна пошта</span><span class="c-v"><span class="ph">[e-mail]</span></span></span></li>
                 <li><span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><span class="c-l">Соцмережі</span><a href="#">Сторінка ліцею у Facebook</a></span></li>
               </ul>
@@ -1040,7 +1064,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
               <ul class="menu">
                 <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="m-b"><span class="m-t">Про ліцей</span><span class="m-s">Історія і місія · Педагоги · Інноваційні школи Черкащини · Символіка · Контакти</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
                 <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="m-b"><span class="m-t">Навчання</span><span class="m-s">Розклад · Заміни · Структура року · Дистанційне навчання · Е-щоденник «Мрія» · ДПА / НМТ · Олімпіади</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="m-b"><span class="m-t">Вступ</span><span class="m-s">Профілі · Умови і документи · День відкритих дверей · Питання й відповіді</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+                <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="m-b"><span class="m-t">Вступ</span><span class="m-s">Набір до 10 класу · Академічний ліцей з 2027 року · Профілі · Умови і документи · День відкритих дверей · Питання й відповіді</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
                 <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="m-b"><span class="m-t">Життя ліцею</span><span class="m-s">Новини · Досягнення · Проєкти · Ліцейна республіка · ТЕМП · ЕРУДИТ · Євроклуб · Фотогалерея</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
                 <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="m-b"><span class="m-t">Підтримка</span><span class="m-s">Психолог · Протидія булінгу · Батькам · Правила і алгоритми · Говорімо українською</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
                 <li><a href="#"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><span class="m-b"><span class="m-t">Документи</span><span class="m-s">Публічна інформація: статут, ліцензія, кошториси, звіти</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
@@ -1075,7 +1099,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 
       <footer class="foot">
         <p><b>Городищенський ліцей</b> Городищенської міської ради Черкаської області</p>
-        <p>м. Городище, <span class="ph">[вулиця]</span>, 19502 · <span class="ph">[телефон]</span> · <span class="ph">[e-mail]</span></p>
+        <p>м. Городище, вул. Володимира Мономаха, 3-А (3-й поверх), 19502 · <a href="tel:+380677873810">+38 (067) 787 38 10</a> · <span class="ph">[e-mail]</span></p>
         <p class="foot-proto">Прототип редизайну сайту gorliceum.ck.ua, грудень 2026. Новини й розклад — із сайту ліцею; дзвінки, дати року, заміни та майбутні події — приклад.</p>
       </footer>
     </div>

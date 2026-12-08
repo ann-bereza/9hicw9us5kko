@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Городищенський ліцей — Прототип 2 · Ліцейна республіка</title>
-<meta name="description" content="Концепт головної сторінки Городищенського ліцею: економічний і правовий профілі, новини, спільноти, досягнення.">
+<meta name="description" content="Концепт головної сторінки Городищенського ліцею: набір до 10 класу, з 1 вересня 2027 року — академічний ліцей з профільним навчанням у 10–12 класах. Новини, спільноти, досягнення.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c0e0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,6 +192,14 @@ html[data-theme="light"] .theme-toggle .i-moon{display:block}
 .menu-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .menu-extra a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
 
+/* Оголошення під шапкою */
+.announce{background:var(--bg-2);border-bottom:1px solid var(--rule)}
+.announce-in{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding-block:6px}
+.announce-t{flex:1 1 300px;min-width:0;margin:0;padding-block:6px;font-size:.92rem;line-height:1.45}
+.announce-t::before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;vertical-align:-1px;background:var(--red-fill);clip-path:var(--star)}
+.announce-t strong{font-weight:800;color:var(--accent-text)}
+.announce .more{font-size:.92rem;white-space:nowrap}
+
 /* ================= Hero ================= */
 .hero{position:relative;overflow:hidden}
 .orb{position:absolute;z-index:0;top:-90px;right:-46%;width:min(130vw,820px);height:auto;color:var(--rule-2);pointer-events:none}
@@ -211,6 +219,9 @@ html[data-theme="light"] .theme-toggle .i-moon{display:block}
 .h1 .w:nth-child(3){padding-left:6%}
 .h1 .pt{color:var(--red)}
 @media (min-width:1000px){.h1 .w:nth-child(2){padding-left:27%}.h1 .w:nth-child(3){padding-left:11%}}
+/* Довший заголовок («З 2027 року — академічний ліцей»): менший кегль, щоб рядки з відступом не обрізались */
+.h1--long{font-size:clamp(1.75rem,9.2vw,6.6rem)}
+@media (min-width:1000px){.h1--long{font-size:clamp(1.75rem,7.6vw,6.6rem)}}
 .motion .h1 .w-in{animation:wordUp 1.05s var(--ease) both;animation-delay:calc(.12s + var(--i) * .15s)}
 @keyframes wordUp{from{transform:translateY(108%)}to{transform:none}}
 .hero-row{display:grid;gap:36px;margin-top:34px}
@@ -326,16 +337,21 @@ html:not(.motion) .ticker-view{overflow-x:auto}
 .rubrics a:hover{border-color:var(--text)}
 .rubrics-l{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
 
-/* ================= 02 Профіль / тест ================= */
+/* ================= 02 Вступ / квіз ================= */
 .quiz-layout{display:grid;gap:44px}
 @media (min-width:1000px){.quiz-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}}
-.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-.prof-card{min-width:0;padding:16px 14px;border:1px solid var(--rule-2);border-radius:6px}
-.prof-card .letter{display:block;font-family:var(--font-d);font-weight:900;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
+.prof{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+.prof-card{min-width:0;display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:0 12px;align-items:start;padding:16px 14px;border:1px solid var(--rule-2);border-radius:6px}
+.prof-card .letter{grid-row:1/span 2;display:block;font-family:var(--font-d);font-weight:900;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
 .prof-card:first-child .letter{color:var(--accent-text)}
 .prof-card:last-child .letter{color:var(--red)}
-.prof-card b{display:block;margin-top:12px;font-family:var(--font-d);font-weight:700;font-size:.92rem;line-height:1.2;letter-spacing:-.01em}
+.prof-card b{display:block;margin-top:2px;font-family:var(--font-d);font-weight:700;font-size:.92rem;line-height:1.2;letter-spacing:-.01em}
 .prof-card span.d{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.4}
+@media (min-width:560px) and (max-width:999px){
+  .prof{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prof-card{display:block}
+  .prof-card b{margin-top:12px}
+}
 .aside-note{margin:18px 0 0;color:var(--muted)}
 .aside-note b{color:var(--text)}
 .why{margin-top:32px}
@@ -345,6 +361,7 @@ html:not(.motion) .ticker-view{overflow-x:auto}
 .quiz{position:relative;padding:24px 18px;border:1px solid var(--rule-2);border-radius:8px;background:var(--bg-2)}
 @media (min-width:700px){.quiz{padding:40px}}
 .quiz::before{content:"";position:absolute;right:-1px;top:-1px;width:72px;height:72px;background:var(--accent);clip-path:polygon(100% 0,0 0,100% 100%);border-top-right-radius:8px}
+.quiz-k{margin:0 56px 14px 0}
 .quiz-top{display:flex;align-items:center;gap:16px;margin:0 56px 26px 0}
 .quiz-step{margin:0;white-space:nowrap;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 .bar{flex:1;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
@@ -375,9 +392,15 @@ html[data-theme="light"] .opt-input:checked + .opt-box{border-color:var(--on-acc
 .res-lead{margin:0 0 22px;font-size:1.08rem}
 .motion .q-result:not([hidden]){animation:qIn .55s var(--ease) both}
 .split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--rule)}
-.split-e{background:var(--accent);transition:width .8s var(--ease)}
-.split-l{background:var(--red-fill);transition:width .8s var(--ease)}
-.split-legend{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-weight:800;font-size:.9rem}
+.split-s{background:var(--accent);transition:width .8s var(--ease)}
+.split-m{background:var(--text);transition:width .8s var(--ease)}
+.split-g{background:var(--red-fill);transition:width .8s var(--ease)}
+.split-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-weight:800;font-size:.9rem}
+.split-legend span{display:inline-flex;align-items:center;gap:8px}
+.split-legend span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px var(--rule-2)}
+.split-legend .lg-s::before{background:var(--accent)}
+.split-legend .lg-m::before{background:var(--text)}
+.split-legend .lg-g::before{background:var(--red-fill)}
 .res-list{list-style:none;margin:22px 0 0;padding:0}
 .res-list li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
 @media (min-width:560px){.res-list li{grid-template-columns:170px minmax(0,1fr);gap:16px}}
@@ -536,6 +559,7 @@ address{font-style:normal}
 .contact .ic{margin-top:3px;color:var(--accent-text)}
 .contact-k{display:block;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.contact-who{display:block;color:var(--muted);font-size:.9rem;line-height:1.4}
 .ftr-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
 .ftr-bottom p{margin:0}
 .ftr-bottom a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:800;color:var(--text)}
@@ -564,7 +588,7 @@ address{font-style:normal}
 }
 </style>
 </head>
-<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту ліцею станом на 7 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
+<body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту й афіші ліцею станом на 8 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -637,9 +661,9 @@ address{font-style:normal}
           <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-3">Вступ <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
           <div class="mega" id="mega-3" hidden>
             <div class="wrap mega-in">
-              <div><p class="mega-k">Вступ</p><p class="mega-d">Два профілі, умови прийому, День відкритих дверей і відповіді на часті питання.</p></div>
+              <div><p class="mega-k">Вступ</p><p class="mega-d">Набір — до 10 класу. З 1 вересня 2027 року — академічний ліцей з профілями на вибір. Умови прийому, День відкритих дверей і відповіді на часті питання.</p></div>
               <ul class="mega-links">
-                <li><a href="#profil">Профілі <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="#profil">Академічний ліцей 2027 <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
                 <li><a href="#">Умови і документи <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
                 <li><a href="#">День відкритих дверей <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
                 <li><a href="#">Питання й відповіді <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
@@ -734,7 +758,7 @@ address{font-style:normal}
       <li class="menu-sec">
         <button class="menu-sec-btn" type="button" aria-expanded="false" aria-controls="ms-3"><span class="n">03</span> <span class="t">Вступ</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
         <ul class="menu-sub" id="ms-3" hidden>
-          <li><a href="#profil">Профілі</a></li>
+          <li><a href="#profil">Академічний ліцей 2027</a></li>
           <li><a href="#">Умови і документи</a></li>
           <li><a href="#">День відкритих дверей</a></li>
           <li><a href="#">Питання й відповіді</a></li>
@@ -765,7 +789,7 @@ address{font-style:normal}
       </li>
     </ul>
     <div class="menu-foot">
-      <a class="btn btn--accent" href="#profil">Вступ: який профіль твій? <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--accent" href="#profil">Вступ: набір до 10 класу <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       <div class="menu-extra">
         <a href="#dokumenty"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Документи</a>
         <a href="#">Вчителям</a>
@@ -779,6 +803,14 @@ address{font-style:normal}
 </div>
 
 <main id="main" tabindex="-1">
+
+  <!-- ================= ОГОЛОШЕННЯ ================= -->
+  <aside class="announce" aria-label="Оголошення">
+    <div class="wrap announce-in">
+      <p class="announce-t"><strong>1 вересня 2027 року</strong> наш заклад відчиняє двері як академічний ліцей — простір сучасної профільної освіти. Набір — до 10 класу.</p>
+      <a class="more" href="#profil">Що зміниться <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+    </div>
+  </aside>
 
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-title">
@@ -795,17 +827,17 @@ address{font-style:normal}
     </svg>
     <div class="wrap hero-in">
       <p class="kicker">Городищенський ліцей · Черкащина · з 2003 року</p>
-      <h1 class="h1" id="hero-title">
-        <span class="w"><span class="w-in" style="--i:0">Економіка<span class="pt">.</span></span></span>
-        <span class="w"><span class="w-in" style="--i:1">Право<span class="pt">.</span></span></span>
-        <span class="w"><span class="w-in" style="--i:2">Рішення<span class="pt">.</span></span></span>
+      <h1 class="h1 h1--long" id="hero-title">
+        <span class="w"><span class="w-in" style="--i:0">З 2027 року —</span></span>
+        <span class="w"><span class="w-in" style="--i:1">академічний</span></span>
+        <span class="w"><span class="w-in" style="--i:2">ліцей<span class="pt">.</span></span></span>
       </h1>
       <div class="hero-row">
         <div>
           <p class="rot">Ліцей для тих, хто <span class="rot-box" aria-hidden="true"><span class="rot-word" id="rot-word">генерує ідеї</span></span><span class="sr-only">генерує ідеї, ухвалює нестандартні рішення й відповідає за них</span></p>
-          <p class="hero-sub">Два профілі для 10–11 класів: <b>економічний</b> — поглиблено економіка й математика; <b>правовий</b> — історія й правознавство. В обох — додаткові години української, англійської та ІТ.</p>
+          <p class="hero-sub"><b>Набір — до 10 класу.</b> 1 вересня 2027 року ліцей відчиняє двері як простір сучасної профільної освіти: три роки навчання, профіль з урахуванням твоїх вподобань і спецкурси за власними інтересами.</p>
           <div class="btn-row">
-            <a class="btn btn--accent" href="#profil">Який профіль твій? <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--accent" href="#profil">Який напрям твій? <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--ghost" href="#novyny">Свіжі новини</a>
           </div>
         </div>
@@ -925,15 +957,15 @@ address{font-style:normal}
     </div>
   </section>
 
-  <!-- ================= 02 ПРОФІЛЬ / ТЕСТ ================= -->
+  <!-- ================= 02 ВСТУП / КВІЗ ================= -->
   <section class="sec" id="profil" aria-labelledby="profil-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="sec-num"><b>02</b> — Профіль</p>
+        <p class="sec-num"><b>02</b> — Вступ</p>
         <div>
-          <h2 class="sec-title" id="profil-title">Який профіль твій?</h2>
+          <h2 class="sec-title" id="profil-title">Набір — до 10 класу</h2>
           <div class="sec-sub">
-            <p class="sec-intro">Шість питань — і стане зрозуміліше, куди тебе тягне більше: до економіки чи до права.</p>
+            <p class="sec-intro">1 вересня 2027 року ліцей відчиняє двері як академічний ліцей — простір сучасної профільної освіти. Навчання триватиме три роки: 10–12 класи. Шість питань квізу підкажуть, який напрям тобі ближчий.</p>
           </div>
         </div>
       </div>
@@ -941,29 +973,29 @@ address{font-style:normal}
       <div class="quiz-layout">
         <div class="quiz-aside" data-reveal>
           <div class="prof">
-            <div class="prof-card"><span class="letter" aria-hidden="true">Е</span><b>Економічний</b><span class="d">поглиблено економіка й математика</span></div>
-            <div class="prof-card"><span class="letter" aria-hidden="true">П</span><b>Правовий</b><span class="d">поглиблено історія й правознавство</span></div>
+            <div class="prof-card"><span class="letter" aria-hidden="true">S</span><b>STEM</b><span class="d">Приклади: математичний, інформаційно-технологічний, природничий</span></div>
+            <div class="prof-card"><span class="letter" aria-hidden="true">М</span><b>Мовно-літературні</b><span class="d">Приклади: українська філологія, іноземні мови</span></div>
+            <div class="prof-card"><span class="letter" aria-hidden="true">С</span><b>Соціально-гуманітарні</b><span class="d">Приклади: історико-правничий, економічний</span></div>
           </div>
-          <p class="aside-note">В обох профілях — <b>додаткові години української, англійської та ІТ</b>. Вступ — після 7, 8 або 9 класу на вільні місця.</p>
+          <p class="aside-note"><b>10 клас — адаптаційний:</b> спробувати різне, а тоді обрати профіль з одного з трьох напрямів. Профілі на 2027/2028 рік ліцей визначить у своїй освітній програмі: <span class="ph" title="Заглушка: перелік профілів ліцей ще не визначив">[перелік профілів]</span>. Назви вище — приклади.</p>
           <div class="why">
-            <h3>Чому ліцей</h3>
+            <h3>Чому академічний ліцей</h3>
             <ul class="pills">
-              <li>Сучасні кабінети</li>
-              <li>Малі класи</li>
-              <li>Безпечний простір</li>
-              <li>Проєктна діяльність</li>
-              <li>Дистанційне навчання</li>
-              <li>Олімпіади, турніри, МАН</li>
-              <li>Дієве самоврядування</li>
-              <li>Квести, походи, подорожі</li>
+              <li>Вибір профілю з урахуванням вподобань ліцеїстів</li>
+              <li>Поглиблене вивчення ключових предметів</li>
+              <li>Вибір спецкурсів за власними інтересами</li>
+              <li>Сучасне освітнє середовище</li>
+              <li>Атмосфера поваги й академічної свободи</li>
+              <li>Простір для розвитку талантів та активності</li>
             </ul>
           </div>
         </div>
 
         <div class="quiz" id="quiz" data-reveal style="--d:.1s">
+          <p class="res-k quiz-k">Квіз · Який напрям твій?</p>
           <div class="quiz-top">
             <p class="quiz-step" id="q-step">Питання 1 / 6</p>
-            <div class="bar" id="q-bar" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Відповідей: 0 з 6"><span class="bar-fill" id="q-fill"></span></div>
+            <div class="bar" id="q-bar" role="progressbar" aria-label="Прогрес квізу" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Відповідей: 0 з 6"><span class="bar-fill" id="q-fill"></span></div>
           </div>
           <form class="q-form" id="q-form" novalidate>
             <h3 class="q-text" id="q-text" tabindex="-1">Що ти відкриєш першим у стрічці новин?</h3>
@@ -973,16 +1005,16 @@ address{font-style:normal}
               <button class="btn btn--ghost" id="q-back" type="button" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg> Назад</button>
               <button class="btn btn--accent" id="q-next" type="submit"><span id="q-next-label">Далі</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
             </div>
-            <noscript><p>Для тесту потрібен увімкнений JavaScript.</p></noscript>
+            <noscript><p>Для квізу потрібен увімкнений JavaScript.</p></noscript>
           </form>
           <div class="q-result" id="q-result" hidden>
             <p class="res-k">Твій результат</p>
-            <h3 class="res-title" id="res-title" tabindex="-1">Економічний профіль</h3>
+            <h3 class="res-title" id="res-title" tabindex="-1">STEM-напрям</h3>
             <p class="res-lead" id="res-lead"></p>
-            <div class="split" aria-hidden="true"><span class="split-e" id="split-e" style="width:50%"></span><span class="split-l" id="split-l" style="width:50%"></span></div>
-            <p class="split-legend"><span id="split-e-t">Економіка — 50%</span><span id="split-l-t">Право — 50%</span></p>
+            <div class="split" aria-hidden="true"><span class="split-s" id="split-s" style="width:33.34%"></span><span class="split-m" id="split-m" style="width:33.33%"></span><span class="split-g" id="split-g" style="width:33.33%"></span></div>
+            <p class="split-legend"><span class="lg-s" id="split-s-t">STEM — 33%</span><span class="lg-m" id="split-m-t">Мовно-літературний — 33%</span><span class="lg-g" id="split-g-t">Соціально-гуманітарний — 33%</span></p>
             <ul class="res-list" id="res-list"></ul>
-            <p class="res-note">Вступ — після 7, 8 або 9 класу на вільні місця. Тест — лише орієнтир: остаточний вибір за тобою.</p>
+            <p class="res-note">Набір — до 10 класу. Квіз — лише орієнтир: остаточний вибір за тобою, а 10 клас — адаптаційний, щоб спробувати різне.</p>
             <div class="btn-row">
               <a class="btn btn--accent" href="#">Подати заяву <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
               <button class="btn btn--ghost" id="q-restart" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sync"/></svg> Пройти ще раз</button>
@@ -1040,12 +1072,16 @@ address{font-style:normal}
           </li>
           <li class="tl-item">
             <h3 class="tl-h"><span class="tl-year">2026/2027</span> <span class="tl-title">П’ять класів</span></h3>
-            <p>9, 10-А, 10-Б, 11-А, 11-Б. Прийом — після 7, 8 або 9 класу на вільні місця.</p>
+            <p>9, 10-А, 10-Б, 11-А, 11-Б. Набір — лише до 10 класу, після 9-го: до 8 класу з 2026 року не набирають.</p>
+          </li>
+          <li class="tl-item tl-item--hot">
+            <h3 class="tl-h"><span class="tl-year">2027</span> <span class="tl-title">Академічний ліцей</span></h3>
+            <p>З 1 вересня — простір сучасної профільної освіти: 10–12 класи, три роки навчання. 10 клас — адаптаційний, далі профіль з урахуванням вподобань.</p>
           </li>
           <li class="tl-item tl-item--end">
             <h3 class="tl-h"><span class="tl-year">далі</span> <span class="tl-title">Наступний рядок — твій</span></h3>
-            <p>Цю історію пишуть ліцеїсти. Почни з профілю.</p>
-            <a class="more" href="#profil">Пройти тест <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <p>Цю історію пишуть ліцеїсти. Почни з вибору напряму.</p>
+            <a class="more" href="#profil">Пройти квіз <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
           </li>
         </ol>
       </div>
@@ -1217,8 +1253,8 @@ address{font-style:normal}
       <section aria-labelledby="f-contacts">
         <h2 id="f-contacts">Контакти</h2>
         <address>
-          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><span class="contact-k">Адреса</span>м. Городище, Черкаська обл., 19502, <span class="ph" title="Заглушка: вулицю на сайті не знайдено">[вулиця]</span></div></div>
-          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><span class="contact-k">Телефон</span><span class="ph" title="Заглушка: даних немає">[телефон]</span></div></div>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><span class="contact-k">Адреса</span>м. Городище, вул. Володимира Мономаха, 3-А (3-й поверх), Черкаська обл., 19502</div></div>
+          <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><span class="contact-k">Телефон директора</span><a href="tel:+380677873810">+38 (067) 787 38 10</a><span class="contact-who">Жанна Іванівна Здоренко</span></div></div>
           <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div><span class="contact-k">Ел. пошта</span><span class="ph" title="Заглушка: даних немає">[e-mail]</span></div></div>
           <div class="contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-fb"/></svg><div><span class="contact-k">Соцмережі</span><a href="#">Facebook ліцею</a> <span class="ph" title="Заглушка: точної адреси сторінки немає">[посилання]</span></div></div>
         </address>
@@ -1312,59 +1348,71 @@ address{font-style:normal}
     { src: 'img/11_2026-IMG_20261113_104733.jpg', title: 'Шоу-конкурс «ОСКАР. Червона доріжка ліцею»', date: '16 листопада 2026', alt: 'Шоу-конкурс «ОСКАР. Червона доріжка ліцею»: фоє як зірковий променад' }
   ];
 
+  /* Квіз: кожна відповідь дає 1 бал одному з трьох напрямів:
+     stem — STEM, lang — мовно-літературний, soc — соціально-гуманітарний */
+  var CLUSTERS = ['stem', 'lang', 'soc'];
   var QUIZ = [
     { q: 'Що ти відкриєш першим у стрічці новин?', a: [
-      { t: 'Ціни, курси валют і нові бізнеси', e: 2, l: 0 },
-      { t: 'Гучні судові справи й нові закони', e: 0, l: 2 },
-      { t: 'Історичні розслідування', e: 0, l: 1 } ] },
+      { t: 'Новий гаджет, космос чи свіже відкриття вчених', k: 'stem' },
+      { t: 'Рецензію на книжку чи фільм або цікаве про мови', k: 'lang' },
+      { t: 'Як змінюються закони, ціни й життя громади', k: 'soc' } ] },
     { q: 'Яка задача тобі до смаку?', a: [
-      { t: 'Порахувати бюджет класної поїздки так, щоб вистачило на все', e: 2, l: 0 },
-      { t: 'Скласти правила, які всі вважатимуть чесними', e: 0, l: 2 } ] },
+      { t: 'Написати текст, який зачепить читачів', k: 'lang' },
+      { t: 'Скласти правила, які всі вважатимуть чесними', k: 'soc' },
+      { t: 'Розібратися, як працює механізм чи програма', k: 'stem' } ] },
     { q: 'Який предмет дається найлегше?', a: [
-      { t: 'Математика', e: 2, l: 0 },
-      { t: 'Історія', e: 0, l: 2 },
-      { t: 'Обидва — без проблем', e: 1, l: 1 } ] },
+      { t: 'Історія чи громадянська освіта', k: 'soc' },
+      { t: 'Математика, фізика чи інформатика', k: 'stem' },
+      { t: 'Українська, література чи іноземні мови', k: 'lang' } ] },
     { q: 'Ліцейний благодійний ярмарок. Твоя роль?', a: [
-      { t: 'Рахую виручку і ставлю ціни', e: 2, l: 0 },
-      { t: 'Домовляюся з учасниками й стежу, щоб усе було за правилами', e: 0, l: 2 },
-      { t: 'Придумую, як залучити більше людей', e: 1, l: 1 } ] },
+      { t: 'Рахую виручку й веду таблицю продажів', k: 'stem' },
+      { t: 'Домовляюся з учасниками й стежу, щоб усе було за правилами', k: 'soc' },
+      { t: 'Пишу оголошення й пости, щоб прийшло більше людей', k: 'lang' } ] },
     { q: 'Куди підеш після уроків?', a: [
-      { t: 'На бізнес-гру «Щурячі перегони»', e: 2, l: 0 },
-      { t: 'На засідання суду честі Ліцейної республіки', e: 0, l: 2 } ] },
+      { t: 'На eTwinning-проєкт — поспілкуватися англійською з однолітками з інших країн', k: 'lang' },
+      { t: 'На LEGO-робототехніку в STEM-кабінеті', k: 'stem' },
+      { t: 'На засідання суду честі Ліцейної республіки', k: 'soc' } ] },
     { q: 'Ким бачиш себе через десять років?', a: [
-      { t: 'Власна справа, фінанси чи аналітика', e: 2, l: 0 },
-      { t: 'Право, правоохоронна чи державна служба', e: 0, l: 2 },
-      { t: 'Ще не знаю — і це нормально', e: 0, l: 0 } ] }
+      { t: 'Юрист, історик, підприємець чи держслужбовець', k: 'soc' },
+      { t: 'Журналіст, перекладач, письменник чи вчитель мов', k: 'lang' },
+      { t: 'Інженер, програміст, лікар чи дослідник', k: 'stem' } ] }
   ];
 
   var RESULTS = {
-    econ: {
-      title: 'Економічний профіль',
-      lead: 'Тобі ближчі цифри, ринки й рішення, які можна порахувати.',
+    stem: {
+      title: 'STEM-напрям',
+      lead: 'Тобі ближчі формули, експерименти й технології — те, що можна виміряти, перевірити й зібрати.',
       list: [
-        ['Поглиблено', 'економіка й математика'],
-        ['Додатково', 'години української, англійської та ІТ'],
-        ['Поруч із тобою', 'Клуб фінансової грамотності, бізнес-ігри «Життєвий капітал» і «Щурячі перегони», Global Money Week, Шкільна академія підприємництва']
+        ['Приклади профілів', 'математичний, інформаційно-технологічний, природничий'],
+        ['Поруч із тобою', 'STEM-кабінети математики, фізики й біології, набори LEGO-робототехніки, олімпіади й МАН']
       ]
     },
-    law: {
-      title: 'Правовий профіль',
-      lead: 'Тобі ближчі аргументи, справедливість і уроки історії.',
+    lang: {
+      title: 'Мовно-літературний напрям',
+      lead: 'Тобі ближчі слова, тексти й живе спілкування — українською та іноземними мовами.',
       list: [
-        ['Поглиблено', 'історія й правознавство'],
-        ['Додатково', 'години української, англійської та ІТ'],
-        ['Поруч із тобою', 'Ліцейна республіка з конституцією й судом честі; профорієнтаційні зустрічі — як-от «Майбутнє у системі МВС та поліції»']
+        ['Приклади профілів', 'українська філологія, іноземні мови'],
+        ['Поруч із тобою', 'лінгафонний кабінет, eTwinning і міжнародні проєкти, Євроклуб, конкурс знавців української мови ім. П. Яцика']
       ]
     },
-    both: {
-      title: 'Тобі підходять обидва',
-      lead: 'Відповіді розділилися порівну. Порівняй профілі й приходь на День відкритих дверей.',
+    soc: {
+      title: 'Соціально-гуманітарний напрям',
+      lead: 'Тобі ближчі люди, суспільство, історія й аргументовані рішення.',
       list: [
-        ['Економічний', 'поглиблено економіка й математика'],
-        ['Правовий', 'поглиблено історія й правознавство'],
-        ['В обох', 'додаткові години української, англійської та ІТ']
+        ['Приклади профілів', 'історико-правничий, економічний'],
+        ['Поруч із тобою', 'Ліцейна республіка з конституцією й судом честі, Клуб фінансової грамотності, профорієнтаційні зустрічі']
       ]
+    },
+    mix: {
+      title: 'Тобі підходять кілька напрямів',
+      lead: 'Відповіді розділилися порівну. Порівняй напрями й приходь на День відкритих дверей.'
     }
+  };
+  var CLUSTER_NAME = { stem: 'STEM', lang: 'Мовно-літературний', soc: 'Соціально-гуманітарний' };
+  var CLUSTER_EXAMPLES = {
+    stem: 'приклади: математичний, інформаційно-технологічний, природничий',
+    lang: 'приклади: українська філологія, іноземні мови',
+    soc: 'приклади: історико-правничий, економічний'
   };
 
   /* ---------- Тост для незібраних сторінок ---------- */
@@ -1597,7 +1645,7 @@ address{font-style:normal}
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- Тест «Який профіль твій?» ---------- */
+  /* ---------- Квіз «Який напрям твій?» (STEM / мовно-літературний / соціально-гуманітарний) ---------- */
   var qForm = $('#q-form');
   if (qForm) {
     var qText = $('#q-text'), qOpts = $('#q-opts'), qHint = $('#q-hint'), qBack = $('#q-back'),
@@ -1666,21 +1714,26 @@ address{font-style:normal}
       }
     };
     var showResult = function () {
-      var e = 0, l = 0;
+      var score = { stem: 0, lang: 0, soc: 0 };
       answers.forEach(function (ai, qi) {
         if (ai === null) return;
-        e += QUIZ[qi].a[ai].e;
-        l += QUIZ[qi].a[ai].l;
+        score[QUIZ[qi].a[ai].k] += 1;
       });
-      var total = e + l;
-      var pe = total ? Math.round(e / total * 100) : 50;
-      var pl = 100 - pe;
-      var key = e > l ? 'econ' : (l > e ? 'law' : 'both');
+      var vals = CLUSTERS.map(function (c) { return score[c]; });
+      var best = Math.max.apply(null, vals);
+      var top = CLUSTERS.filter(function (c) { return score[c] === best; });
+      var key = top.length === 1 ? top[0] : 'mix';
       var r = RESULTS[key];
+      var rows = key === 'mix'
+        ? top.map(function (c) { return [CLUSTER_NAME[c], CLUSTER_EXAMPLES[c]]; })
+        : r.list;
+      var total = vals.reduce(function (s, v) { return s + v; }, 0);
+      /* Смуга — точні частки; підписи — округлені (рівні бали завжди мають рівні відсотки) */
+      var share = vals.map(function (v) { return total ? v / total * 100 : 100 / vals.length; });
       resTitle.textContent = r.title;
       resLead.textContent = r.lead;
       resList.textContent = '';
-      r.list.forEach(function (row) {
+      rows.forEach(function (row) {
         var li = d.createElement('li');
         var b = d.createElement('b');
         b.textContent = row[0];
@@ -1690,10 +1743,11 @@ address{font-style:normal}
         li.appendChild(s);
         resList.appendChild(li);
       });
-      $('#split-e').style.width = pe + '%';
-      $('#split-l').style.width = pl + '%';
-      $('#split-e-t').textContent = 'Економіка — ' + pe + '%';
-      $('#split-l-t').textContent = 'Право — ' + pl + '%';
+      CLUSTERS.forEach(function (c, i) {
+        var seg = c === 'stem' ? 's' : (c === 'lang' ? 'm' : 'g');
+        $('#split-' + seg).style.width = share[i] + '%';
+        $('#split-' + seg + '-t').textContent = CLUSTER_NAME[c] + ' — ' + Math.round(share[i]) + '%';
+      });
       qForm.hidden = true;
       qRes.hidden = false;
       qStep.textContent = 'Результат';
