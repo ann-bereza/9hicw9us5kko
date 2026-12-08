@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лого ліцею</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;src:url(fonts/sofia-sans-semi-condensed-cyrillic-600-normal.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;src:url(fonts/sofia-sans-semi-condensed-latin-600-normal.woff) format("woff");unicode-range:U+0000-00FF}
+:root{
+  color-scheme:light;
+  --bg:#f6f4ee;--surface:#fff;--ink:#161F36;--muted:#5b6170;--line:#e4dfd3;
+  --g:#11A673;--r:#E4484A;--n:#161F36;--dark:#0f3a33;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 16px 72px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;margin:56px 0 8px;font-weight:800}
+.lead{max-width:780px;color:var(--muted);margin:0;font-size:17px}
+.note{color:var(--muted);margin:0 0 18px;max-width:780px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:12px}
+a{color:#0b6b45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.hero .main{display:flex;align-items:center;justify-content:center;padding:32px}
+.hero .main img{width:100%;max-width:420px}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:14px}
+.step img{width:96px;height:96px;object-fit:contain;flex:none;border-radius:10px}
+.step b{display:block}
+.step span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.v{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.v img{width:100%;max-width:220px;aspect-ratio:1}
+.v.dark{background:var(--dark);border-color:var(--dark);color:#e4f3ec}
+.v.dark .sub,.v.dark a{color:#a9e0c6}
+.v b{font-size:15px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.dl{font-size:14px}
+
+.marks{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.marks{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px}
+.row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.header-demo{border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;background:#fff;margin-top:14px}
+.header-demo.dark{background:var(--dark);border-color:var(--dark)}
+.header-demo img{width:56px;height:56px;flex:none}
+.header-demo .nm{font-family:"Sofia Sans Semi Condensed",system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,26px);line-height:1.1;letter-spacing:.01em}
+.header-demo .ds{font-size:13px;color:var(--muted)}
+.header-demo.dark .nm{color:#fff}.header-demo.dark .ds{color:#a9cbbd}
+.tab-demo{display:inline-flex;align-items:center;gap:8px;background:#e9ecef;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13px;color:#333;margin-top:14px}
+.tab-demo img{width:16px;height:16px}
+
+ul.rules{margin:0;padding-left:20px;max-width:840px}
+ul.rules li{margin:6px 0}
+
+.swatches{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.swatches{grid-template-columns:1fr}}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw div{height:80px}
+.sw p{margin:0;padding:10px 14px;font-size:14px}
+.sw b{display:block}
+.sw code{display:block;color:var(--muted);margin:2px 0}
+
+.font-sample{font-family:"Sofia Sans Semi Condensed",system-ui,sans-serif;font-weight:600;font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:.03em}
+
+.files{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.files th,.files td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.files th{background:#efece3;font-weight:700}
+.files tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:840px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">Остаточна версія · 8 грудня 2026</span>
+  <h1>Лого Городищенського ліцею</h1>
+  <p class="lead">Основа — друге фото. Знак, кільце й написи перемальовано у вектор, шрифт той самий, що на фото (Sofia Sans Semi Condensed). Літери перетворено на фігури, тому лого виглядає однаково на будь-якому комп’ютері й у будь-якій програмі.</p>
+
+  <section class="hero">
+    <div class="card main"><img src="logo/logo.svg" alt="Лого Городищенського ліцею"></div>
+    <div class="card steps">
+      <div class="step"><img src="ref/logo-original-hq.jpg" alt=""><div><b>Було</b><span>старе лого з тінями й світінням</span></div></div>
+      <div class="step"><img src="ref/logo-ref-2.png" alt="" style="object-fit:cover"><div><b>Основа</b><span>друге фото: 553 px, розмите</span></div></div>
+      <div class="step"><img src="logo/logo.svg" alt=""><div><b>Стало</b><span>чіткий вектор, будь-який розмір</span></div></div>
+    </div>
+  </section>
+
+  <h2>Версії лого</h2>
+  <p class="note">Кожна версія є у двох форматах. SVG — для сайту, друку й макетів: його можна збільшувати без втрат. PNG — для документів, презентацій і соцмереж.</p>
+  <div class="grid">
+    <div class="card v"><img src="logo/logo.svg" alt=""><b>Основне</b><p class="sub">на білому й світлому тлі</p><span class="dl"><a href="logo/logo.svg" download>SVG</a> · <a href="logo/logo-1024.png" download>PNG 1024</a> · <a href="logo/logo-512.png" download>512</a> · <a href="logo/logo-256.png" download>256</a></span></div>
+    <div class="card v dark"><img src="logo/logo-dark-bg.svg" alt=""><b>Для темного тла</b><p class="sub">з білою облямівкою, як на фото</p><span class="dl"><a href="logo/logo-dark-bg.svg" download>SVG</a> · <a href="logo/logo-dark-bg-512.png" download>PNG 512</a></span></div>
+    <div class="card v"><img src="logo/logo-green.svg" alt=""><b>Одним кольором: зелений</b><p class="sub">друк в один колір, вишивка</p><span class="dl"><a href="logo/logo-green.svg" download>SVG</a> · <a href="logo/logo-green-1024.png" download>PNG 1024</a></span></div>
+    <div class="card v"><img src="logo/logo-navy.svg" alt=""><b>Одним кольором: темно-синій</b><p class="sub">бланки, печатки, гравіювання</p><span class="dl"><a href="logo/logo-navy.svg" download>SVG</a> · <a href="logo/logo-navy-1024.png" download>PNG 1024</a></span></div>
+  </div>
+
+  <h2>Знак і значок вкладки</h2>
+  <p class="note">У малих розмірах написи на кільці не прочитати. Тому є «знак»: кільце з малюнком, без тексту. А для вкладки браузера є ще простіший значок: лише троє ліцеїстів, щоб їх було видно навіть у 16 px.</p>
+  <div class="marks">
+    <div class="card">
+      <div class="row">
+        <figure><img src="logo/mark.svg" width="120" height="120" alt="">знак</figure>
+        <figure><img src="logo/mark.svg" width="64" height="64" alt="">64 px</figure>
+        <figure><img src="logo/mark.svg" width="40" height="40" alt="">40 px</figure>
+        <figure style="background:var(--dark);padding:10px;border-radius:10px;color:#a9cbbd"><img src="logo/mark-dark-bg.svg" width="64" height="64" alt="">на темному</figure>
+      </div>
+      <div class="header-demo"><img src="logo/mark.svg" alt=""><div><div class="nm">Городищенський ліцей</div><div class="ds">Городищенської міської ради Черкаської області</div></div></div>
+      <div class="header-demo dark"><img src="logo/mark-dark-bg.svg" alt=""><div><div class="nm">Городищенський ліцей</div><div class="ds">Городищенської міської ради Черкаської області</div></div></div>
+      <p class="sub" style="margin-top:10px">Так знак виглядатиме в шапці сайту: назва поруч звичайним текстом тим самим шрифтом.</p>
+    </div>
+    <div class="card">
+      <div class="row">
+        <figure><img src="logo/favicon.svg" width="120" height="120" alt="">значок</figure>
+        <figure><img src="logo/favicon-32.png" width="32" height="32" alt="">32 px</figure>
+        <figure><img src="logo/favicon-32.png" width="16" height="16" alt="">16 px</figure>
+      </div>
+      <div class="tab-demo"><img src="logo/favicon.svg" alt="">Городищенський ліцей</div>
+      <p class="sub" style="margin-top:10px">Вкладка браузера. Для телефонів, коли сайт додають на головний екран, є окремий значок 180×180 на білому тлі (<code>apple-touch-icon.png</code>).</p>
+    </div>
+  </div>
+
+  <h2>Як користуватися</h2>
+  <ul class="rules">
+    <li><b>Розмір.</b> Повне лого — від 128 px на екрані або від 3 см у друці. Менше — тільки знак.</li>
+    <li><b>Вільне місце.</b> Навколо лого щонайменше 1/10 його діаметра без тексту й інших картинок.</li>
+    <li><b>Не змінювати.</b> Не розтягувати, не обертати, не перефарбовувати, не міняти шрифт, не додавати тіней і обведень.</li>
+    <li><b>Тло.</b> На білому й світлому — основне. На темному або на фото — версія з білою облямівкою.</li>
+    <li><b>Один колір.</b> Для печаток, бланків, вишивки й гравіювання — зелена або темно-синя версія.</li>
+  </ul>
+
+  <h2>Кольори</h2>
+  <div class="swatches">
+    <div class="sw"><div style="background:var(--g)"></div><p><b>Зелений</b><code>HEX #11A673</code><code>RGB 17 166 115</code>кільце, бічні фігури, зірки</p></div>
+    <div class="sw"><div style="background:var(--r)"></div><p><b>Кораловий червоний</b><code>HEX #E4484A</code><code>RGB 228 72 74</code>центральна фігура, зірки, обкладинка</p></div>
+    <div class="sw"><div style="background:var(--n)"></div><p><b>Темно-синій</b><code>HEX #161F36</code><code>RGB 22 31 54</code>голови, шапочки, сторінки книжки</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">На новому сайті зараз інший зелений, трав’яний (<code>#1F8A3B</code>). Його варто підлаштувати під зелений лого.</p>
+
+  <h2>Шрифт</h2>
+  <div class="card">
+    <div class="font-sample">VIVAT ЛІЦЕЙ! Городищенський ліцей</div>
+    <p class="sub" style="margin-top:8px">Sofia Sans Semi Condensed, SemiBold (600). Вільний шрифт із ліцензією SIL Open Font License: його можна безкоштовно використовувати в лого, на сайті й у друці. Файли шрифту й текст ліцензії лежать у <code>brand_raw/fonts/</code>.</p>
+  </div>
+
+  <h2>Файли</h2>
+  <p class="note">Усе лежить у папці <code>brand/logo/</code>.</p>
+  <div class="tbl"><table class="files">
+    <tr><th>Файл</th><th>Що це</th><th>Де використовувати</th></tr>
+    <tr><td><code>logo.svg</code>, <code>logo-1024/512/256.png</code></td><td>основне лого</td><td>сайт, документи, презентації, друк</td></tr>
+    <tr><td><code>logo-dark-bg.svg</code>, <code>…-512.png</code></td><td>лого з білою облямівкою</td><td>темне тло, фото, футер сайту</td></tr>
+    <tr><td><code>logo-green.svg</code>, <code>logo-navy.svg</code> (+ PNG 1024)</td><td>лого одним кольором</td><td>печатки, бланки, вишивка, гравіювання</td></tr>
+    <tr><td><code>mark.svg</code>, <code>mark-512/256/128/64.png</code></td><td>знак без напису</td><td>шапка сайту, аватар у соцмережах, малі розміри</td></tr>
+    <tr><td><code>mark-dark-bg.svg</code>, <code>…-256.png</code></td><td>знак з білою облямівкою</td><td>темне тло</td></tr>
+    <tr><td><code>favicon.ico</code>, <code>favicon.svg</code>, <code>favicon-32.png</code></td><td>значок вкладки (16, 32, 48 px)</td><td>сайт: вкладка браузера, закладки</td></tr>
+    <tr><td><code>apple-touch-icon.png</code></td><td>значок 180×180 на білому</td><td>сайт: іконка на головному екрані телефона</td></tr>
+    <tr><td><code>emblem.svg</code></td><td>малюнок без кільця</td><td>заставки, грамоти, оформлення</td></tr>
+  </table></div>
+
+  <footer>Файли збирає скрипт <code>python -I brand/make_logo.py</code> з <code>brand_raw/logo-ref-2.png</code> і шрифту з <code>brand_raw/fonts/</code>. На сайт лого ще не поставлено. Це зробимо в шаблоні сайту: favicon, значок для телефона і знак у шапці замість теперішнього <code>logo-emblem.png</code>.</footer>
+</main>
+</body>
+</html>

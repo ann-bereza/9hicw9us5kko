@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Брендбук Городищенського ліцею — прототип</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Шрифт лого: локальні файли (SIL OFL), лише 600 */
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-semi-condensed-cyrillic-600-normal.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-semi-condensed-latin-600-normal.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
+
+/* ===== Токени: запропонована узгоджена палітра ===== */
+:root{
+  --logo-green:#11A673;--logo-coral:#E4484A;--logo-navy:#161F36;
+  --green:#0C7450;--green-hover:#095D40;--green-soft:#E8F7F2;--green-hl:#C6ECDF;--mint:#A0E3CC;--deep:#0A3828;--deep-2:#0E4733;
+  --coral:#BF3A3D;--coral-hover:#A32F32;--coral-soft:#FCE9E7;
+  --bg:#FAF8F3;--surface:#fff;--surface-2:#F3EFE5;--line:#E6E0D2;--line-strong:#D2C9B5;
+  --ink:#161F36;--ink-2:#2E3650;--muted:#555D6E;--focus:#2457D6;
+  --ph-bg:#FFF3CF;--ph-ink:#5F4300;--ph-line:#C9A646;
+  --shadow:0 1px 2px rgba(22,31,54,.05),0 12px 30px -18px rgba(22,31,54,.28);
+  --sofia:"Sofia Sans Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --sans:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --star:polygon(50% 0,63.6% 35.6%,100% 38.2%,72% 62.8%,81% 100%,50% 79.6%,19% 100%,28% 62.8%,0 38.2%,36.4% 35.6%);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;font-weight:500;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0}
+img{max-width:100%;display:block}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{color:var(--green-hover)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em;font-weight:600}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:76rem;margin-inline:auto;padding-inline:16px}
+@media (min-width:640px){.wrap{padding-inline:24px}}
+@media (min-width:1024px){.wrap{padding-inline:40px}}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}
+
+/* ===== Плашка прототипу й верхня панель ===== */
+.proto{background:var(--coral);color:#fff;font-size:.9rem;font-weight:600;line-height:1.45}
+.proto .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:10px}
+.proto-k{flex:none;padding:.15rem .6rem;border:2px solid currentColor;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.proto p{flex:1 1 20rem}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.top-brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--ink);text-decoration:none;border-radius:10px}
+.top-brand img{width:38px;height:38px}
+.top-brand b{font-family:var(--sofia);font-weight:600;font-size:1.2rem;line-height:1}
+.top-nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.top-nav::-webkit-scrollbar{display:none}
+.top-nav ol{display:flex;gap:2px;list-style:none;padding-right:2rem}
+.top-nav a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .7rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.top-nav a.is-on{background:var(--green-soft);color:var(--green)}
+.top-nav a span{font-size:.72rem;font-weight:800;color:var(--muted)}
+.top-nav a.is-on span{color:inherit}
+@media (max-width:520px){.top-brand b{display:none}}
+
+/* ===== Загальні блоки ===== */
+.sec{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:start;max-width:54rem;margin-bottom:clamp(24px,3.5vw,44px)}
+.sec-n{font-family:var(--sofia);font-weight:600;font-size:clamp(2.6rem,1.9rem + 2.4vw,4rem);line-height:.85;color:var(--green)}
+.sec-h h2{font-size:clamp(1.75rem,1.25rem + 2vw,2.7rem)}
+.sec-lead{grid-column:2;color:var(--ink-2);font-size:1.05rem;max-width:44rem}
+@media (max-width:560px){.sec-h{grid-template-columns:1fr}.sec-lead{grid-column:1}}
+.h3{font-size:1.2rem;margin:clamp(36px,5vw,56px) 0 .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.h3:first-child{margin-top:0}
+.note{color:var(--muted);max-width:46rem;margin-bottom:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr)}
+.g3{grid-template-columns:minmax(0,1fr)}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:400px){.g4{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:.78rem;height:.74rem;flex:none;background:var(--logo-coral);clip-path:var(--star)}
+.prop{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .7rem;border-radius:999px;border:1.5px dashed var(--coral);background:var(--coral-soft);color:var(--coral);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;vertical-align:middle;max-width:100%}
+.prop::before{content:"";width:.7rem;height:.67rem;flex:none;background:currentColor;clip-path:var(--star)}
+.propbox{border:2px dashed var(--coral);border-radius:24px;background:var(--surface);padding:clamp(18px,3vw,32px)}
+.propbox>.prop{margin-bottom:.8rem}
+.ph-x{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.86em;font-weight:600;line-height:1.35;padding:0 .35em;border-radius:6px;background:var(--ph-bg);color:var(--ph-ink);border:1px dashed var(--ph-line)}
+.ex{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;line-height:1.2;color:var(--muted);border:1px dashed var(--line-strong);border-radius:999px;padding:.15rem .55rem;white-space:nowrap;vertical-align:middle}
+.ex::before{content:"";width:.35rem;height:.35rem;border-radius:50%;background:currentColor;opacity:.6}
+.list{list-style:none;display:grid;gap:.55rem}
+.list li{position:relative;padding-left:1.5rem}
+.list li::before{content:"";position:absolute;left:0;top:.42em;width:.85rem;height:.81rem;background:var(--logo-green);clip-path:var(--star)}
+.list li:nth-child(even)::before{background:var(--logo-coral)}
+.yes,.no{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.yes{color:var(--green)}.no{color:var(--coral)}
+.yes::before,.no::before{display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;color:#fff;font-size:.8rem;letter-spacing:0;line-height:1}
+.yes::before{content:"✓";background:var(--green)}
+.no::before{content:"✕";background:var(--coral)}
+
+/* кнопки (як на сайті, у новій палітрі) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.65rem 1.2rem;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.95rem;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn .i{width:1.1em;height:1.1em}
+.btn-lg{min-height:3.25rem;padding:.8rem 1.45rem;font-size:1rem}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--green-hover);color:#fff}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-hover);color:#fff}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn.is-focus{outline:3px solid var(--focus);outline-offset:3px}
+.link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--green);font-weight:800;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.22em}
+.link:hover{text-decoration-color:currentColor}
+
+/* ===== Обкладинка ===== */
+.cover{position:relative;overflow:hidden;padding:clamp(36px,6vw,88px) 0 clamp(40px,6vw,80px)}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 18.5l3.7 9.2 9.9.7-7.6 6.4 2.4 9.6L32 39.1l-8.4 5.3 2.4-9.6-7.6-6.4 9.9-.7z' fill='%2311A673' fill-opacity='.10'/%3E%3C/svg%3E");background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 85% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 60% 75% at 85% 30%,#000 10%,transparent 70%)}
+.cover-grid{position:relative;display:grid;gap:32px;align-items:center}
+@media (min-width:900px){.cover-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
+.cover-stars{width:min(15rem,60%);height:auto;margin-bottom:1.2rem}
+.cover h1{font-family:var(--sofia);font-weight:600;font-size:clamp(2.6rem,1.5rem + 4.6vw,5.4rem);line-height:.98;letter-spacing:.005em;margin-top:.9rem}
+.cover h1 span{color:var(--green)}
+.cover-lead{max-width:36rem;margin-top:1.2rem;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:var(--ink-2)}
+.cover-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:1.4rem}
+.cover-meta li{list-style:none;display:inline-flex;align-items:center;min-height:2rem;padding:0 .8rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;font-weight:700}
+.cover-meta li.is-proto{background:var(--coral-soft);border:1.5px dashed var(--coral);color:var(--coral)}
+.cover-logo{justify-self:center;width:min(22rem,78vw)}
+.toc{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));margin-top:clamp(32px,5vw,56px);list-style:none}
+.toc a{display:flex;align-items:baseline;gap:.7rem;min-height:44px;padding:.8rem 1rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;transition:border-color .2s}
+.toc a:hover{border-color:var(--green);color:var(--ink)}
+.toc a span{font-family:var(--sofia);font-weight:600;font-size:1.3rem;color:var(--green);line-height:1}
+
+/* ===== 01 Хто ми ===== */
+.essence{font-family:var(--sofia);font-weight:600;font-size:clamp(1.6rem,1.15rem + 1.9vw,2.5rem);line-height:1.12;max-width:48rem}
+.essence em{font-style:normal;color:var(--green)}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;margin-top:28px}
+@media (min-width:720px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.facts b{display:block;font-family:var(--sofia);font-weight:600;font-size:2.1rem;line-height:1;color:var(--ink)}
+.facts span{display:block;margin-top:.35rem;font-size:.88rem;color:var(--muted);font-weight:600;line-height:1.4}
+.val{display:flex;flex-direction:column;gap:.5rem}
+.val-ico{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:14px;background:var(--green-soft);color:var(--green);margin-bottom:.3rem}
+.val:nth-child(even) .val-ico{background:var(--coral-soft);color:var(--coral)}
+.val h3{font-size:1.15rem}
+.val p{color:var(--ink-2);font-size:.95rem}
+.val small{color:var(--muted);font-size:.8rem;font-weight:600}
+.slogans{display:grid;gap:16px;margin-top:16px}
+@media (min-width:800px){.slogans{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.slogan{display:flex;flex-direction:column;gap:.6rem;justify-content:center;min-height:9rem;border-radius:22px;padding:clamp(18px,3vw,28px)}
+.slogan--deep{background:var(--deep);color:#fff}
+.slogan--soft{background:var(--green-soft)}
+.slogan b{font-family:var(--sofia);font-weight:600;font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);line-height:1.02;letter-spacing:.02em}
+.slogan span{font-size:.9rem;font-weight:600}
+.slogan--deep span{color:var(--mint)}
+.slogan--soft span{color:var(--muted)}
+.aud{display:grid;gap:10px;list-style:none}
+.aud li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.aud .val-ico{width:2.5rem;height:2.5rem;margin:0;grid-row:span 2;border-radius:12px}
+.aud b{font-size:1rem}
+.aud span{color:var(--ink-2);font-size:.92rem}
+
+/* ===== 02 Лого ===== */
+.lv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.lv img{width:100%;max-width:200px;aspect-ratio:1}
+.lv b{font-size:.98rem}
+.lv p{color:var(--muted);font-size:.88rem;font-weight:600}
+.lv--dark{background:var(--deep);border-color:var(--deep);color:#fff}
+.lv--dark p{color:var(--mint)}
+.files{font-size:.86rem;color:var(--muted);font-weight:600}
+.marks{display:grid;gap:16px}
+@media (min-width:860px){.marks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px}
+.row figure{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);font-weight:700}
+.row .on-dark{background:var(--deep);padding:10px;border-radius:12px;color:var(--mint)}
+.clear{display:grid;gap:16px;align-items:center}
+@media (min-width:820px){.clear{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.clear svg{width:100%;max-width:340px;height:auto;margin-inline:auto;display:block}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 26px}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;font-weight:700;text-align:center;color:var(--muted)}
+.sizes figure b{color:var(--ink);font-size:.9rem}
+.dont{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.dont{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dont figure{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.dont .stage{position:relative;aspect-ratio:1;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
+.dont .stage::after{content:"✕";position:absolute;top:6px;right:6px;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:.85rem;line-height:1}
+.dont .stage img{width:68%}
+.dont figcaption{font-size:.86rem;font-weight:700;line-height:1.35}
+.dont figcaption small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.d-stretch img{transform:scaleX(1.4) scaleY(.85)}
+.d-rotate img{transform:rotate(-20deg)}
+.d-recolor img{filter:hue-rotate(150deg) saturate(1.5)}
+.d-shadow img{filter:drop-shadow(0 0 6px #ffe36b) drop-shadow(5px 7px 4px rgba(0,0,0,.55))}
+.d-photo{background:url(brandbook-img/oskar.jpg) center/cover!important}
+.d-photo img{width:62%}
+.d-small img{width:30px!important}
+.d-crop img{width:120%!important;transform:translate(28%,22%)}
+.d-outline img{filter:drop-shadow(2px 0 0 #E4484A) drop-shadow(-2px 0 0 #E4484A) drop-shadow(0 2px 0 #E4484A) drop-shadow(0 -2px 0 #E4484A)}
+
+/* ===== 03 Кольори ===== */
+.sw-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.sw-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sw-grid--3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:560px){.sw-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-align:left;padding:0;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sw:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+.sw-c{height:88px;display:flex;align-items:flex-end;padding:8px 14px;font-size:1.6rem;font-weight:800;line-height:1}
+.sw-r{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.sw-b{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;font-size:.86rem;line-height:1.4}
+.sw-b b{font-size:.95rem}
+.sw-b code{color:var(--ink-2)}
+.sw-b em{font-style:normal;color:var(--muted);font-weight:600}
+.sw--big .sw-c{height:132px}
+.compare{display:grid;gap:16px}
+@media (min-width:900px){.compare{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
+.chip{flex:1 1 8rem;min-height:5.5rem;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.78rem;font-weight:700;line-height:1.3}
+.chip code{font-size:.78rem}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:16px;overflow:hidden;margin-top:.6rem}
+.scale div{min-height:6.5rem;padding:10px 8px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.72rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+@media (max-width:640px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.scale div{min-height:4.5rem}}
+.map{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:1rem}
+.map th,.map td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.map td:first-child{font-weight:700}
+.dot{display:inline-block;width:.85rem;height:.85rem;border-radius:4px;vertical-align:-.1em;margin-right:.35rem;border:1px solid rgba(0,0,0,.12)}
+@media (max-width:640px){
+  .map thead{display:none}
+  .map tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .map td{border:0;padding:.1rem 0}
+  .map td:first-child{grid-column:1/-1}
+  .map td:nth-child(2)::before{content:"Зараз: ";color:var(--muted);font-weight:600}
+  .map td:nth-child(3)::before{content:"Буде: ";color:var(--muted);font-weight:600}
+}
+.ratio{display:flex;height:2.6rem;border-radius:12px;overflow:hidden;margin-top:.6rem;font-size:.75rem;font-weight:800}
+.ratio div{display:flex;align-items:center;padding:0 .6rem;white-space:nowrap;overflow:hidden}
+.pairs{list-style:none;display:grid;gap:8px}
+.pair{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;grid-template-areas:"s d r" "s v v";gap:4px 14px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+@media (min-width:860px){.pair{grid-template-columns:3.6rem minmax(0,1fr) 6rem 15rem;grid-template-areas:"s d r v"}}
+.pair-s{grid-area:s;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:12px;font-weight:800;font-size:1.15rem;border:1px solid rgba(0,0,0,.08)}
+.pair-d{grid-area:d;min-width:0;line-height:1.35}
+.pair-d b{display:block;font-size:.95rem}
+.pair-d small{color:var(--muted);font-weight:600;font-size:.8rem}
+.pair-r{grid-area:r;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;text-align:right}
+.pair-v{grid-area:v;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+@media (min-width:860px){.pair-v{justify-content:flex-end}}
+.badge{display:inline-flex;align-items:center;min-height:1.6rem;padding:0 .6rem;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.badge--aaa{background:var(--green);color:#fff}
+.badge--aa{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.badge--large{background:var(--ph-bg);color:var(--ph-ink);border:1px solid var(--ph-line)}
+.badge--no{background:var(--coral-soft);color:var(--coral);border:1px solid var(--coral)}
+.themes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.th{border-radius:20px;padding:16px;background:var(--t-bg);color:var(--t-ink);border:var(--t-bw,1px) solid var(--t-line);display:flex;flex-direction:column;gap:10px}
+.th-h{display:flex;align-items:center;gap:8px;font-family:var(--sofia);font-weight:600;font-size:1.1rem}
+.th-h img{width:28px;height:28px}
+.th-k{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t-muted)}
+.th p{font-size:.88rem}
+.th .t-m{color:var(--t-muted)}
+.th .t-l{color:var(--t-green);font-weight:800;text-decoration:underline;text-underline-offset:.2em}
+.th-card{background:var(--t-surface);border:var(--t-bw,1px) solid var(--t-line);border-radius:14px;padding:10px 12px}
+.th-btns{display:flex;flex-wrap:wrap;gap:6px}
+.th-btns span{display:inline-flex;align-items:center;min-height:2.2rem;padding:0 .9rem;border-radius:999px;font-weight:800;font-size:.82rem;border:var(--t-bw,1px) solid transparent}
+.th-btns .t-p{background:var(--t-green);color:var(--t-on-green)}
+.th-btns .t-c{background:var(--t-coral);color:var(--t-on-coral)}
+.th code{font-size:.72rem;color:var(--t-muted)}
+
+/* ===== 04 Шрифти ===== */
+.fonts{display:grid;gap:16px}
+@media (min-width:900px){.fonts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.font-aa{font-size:clamp(4rem,3rem + 5vw,7rem);line-height:1;letter-spacing:-.02em}
+.f-sofia{font-family:var(--sofia);font-weight:600;letter-spacing:.01em}
+.f-man{font-family:var(--sans);font-weight:800}
+.alpha{margin-top:.8rem;font-size:1.05rem;line-height:1.5;overflow-wrap:anywhere;color:var(--ink-2)}
+.weights{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:.8rem;font-size:1.05rem}
+.font-meta{margin-top:1rem;display:grid;gap:.3rem;font-size:.9rem;color:var(--ink-2)}
+.font-meta b{color:var(--ink)}
+.scale-t{display:grid;gap:0;border-top:1px solid var(--line)}
+.ty{display:grid;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:820px){.ty{grid-template-columns:15rem minmax(0,1fr);align-items:baseline}}
+.ty-m{font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.45}
+.ty-m b{display:block;color:var(--ink);font-size:.92rem;font-weight:800}
+.ty-s{min-width:0;overflow-wrap:break-word}
+.t-display{font-family:var(--sofia);font-weight:600;font-size:clamp(2.3rem,1.6rem + 3vw,4rem);line-height:1;letter-spacing:.005em}
+.t-h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.6rem);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.t-h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.t-h3{font-size:1.2rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.t-lead{font-size:1.15rem;line-height:1.55;color:var(--ink-2);max-width:36em}
+.t-body{font-size:1rem;line-height:1.6;max-width:36em}
+.t-small{font-size:.82rem;line-height:1.45;color:var(--muted);font-weight:600}
+.t-num{font-family:var(--sofia);font-weight:600;font-size:clamp(2.6rem,2rem + 2.4vw,4rem);line-height:1;color:var(--green);display:flex;flex-wrap:wrap;gap:.2em .6em}
+.t-num small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:0}
+.typo{list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.typo li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:.9rem}
+.typo li b{display:block;font-size:1.25rem;margin-bottom:.15rem}
+
+/* ===== 05 Тон ===== */
+.princ h3{font-size:1.1rem;margin-top:.2rem}
+.princ p{color:var(--ink-2);font-size:.95rem;margin-top:.35rem}
+.princ .num{font-family:var(--sofia);font-weight:600;font-size:1.6rem;color:var(--green);line-height:1}
+.dd{display:grid;gap:10px}
+.dd-row{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:800px){.dd-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dd-c{border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:.35rem}
+.dd-c p{font-weight:600}
+.dd-y{background:var(--green-soft);border:1px solid var(--green-hl)}
+.dd-n{background:var(--surface);border:1px dashed var(--line-strong)}
+.dd-n p{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(191,58,61,.55);text-decoration-thickness:1.5px}
+.dd-why{grid-column:1/-1;font-size:.85rem;color:var(--muted);font-weight:600;margin:-2px 4px 8px}
+.words{width:100%;border-collapse:collapse;font-size:.92rem}
+.words th,.words td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.words th{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.words td:first-child{font-weight:800;color:var(--green)}
+.words td:nth-child(2){color:var(--muted)}
+@media (max-width:640px){
+  .words thead{display:none}
+  .words tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .words td{display:block;border:0;padding:.1rem 0}
+  .words td:nth-child(2)::before{content:"не: ";font-weight:700}
+}
+.ig-cap{font-size:.95rem;line-height:1.55;white-space:pre-line}
+
+/* ===== 06 Фото ===== */
+.photos{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.photo{margin:0;display:flex;flex-direction:column;gap:8px}
+.photo .ph{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--surface-2)}
+.photo .ph img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{font-size:.88rem;line-height:1.4}
+.photo figcaption b{display:block;font-size:.95rem}
+.photo figcaption span{color:var(--muted);font-weight:600}
+.crops{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.crops figure{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.crops .ph{border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.crops img{width:100%;height:100%;object-fit:cover}
+.ph-bad{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--surface-2)}
+.ph-bad img{width:100%;height:100%;object-fit:cover}
+.ph-bad::after{content:"✕";position:absolute;top:8px;right:8px;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:.85rem;line-height:1}
+.b-filter img{filter:saturate(2.4) contrast(1.35) hue-rotate(-12deg)}
+.b-stretch img{object-fit:fill;transform:scaleY(1.25)}
+.b-text .over{position:absolute;inset:22% 6% auto;color:#ff2;font:800 1.5rem/1.05 Impact,"Arial Black",sans-serif;text-transform:uppercase;text-align:center;text-shadow:0 0 3px #f00,2px 2px 0 #00f}
+.g-text{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.g-text img{width:100%;height:100%;object-fit:cover}
+.g-text .plate{position:absolute;left:10px;right:10px;bottom:10px;padding:.6rem .8rem;border-radius:12px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:800;line-height:1.3;font-size:.95rem}
+.g-text .plate small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+
+/* ===== 07 Елементи ===== */
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.demo-cap{font-size:.78rem;color:var(--muted);font-weight:700;margin-top:.5rem}
+.nc{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.nc-ph{aspect-ratio:16/10;overflow:hidden}
+.nc-ph img{width:100%;height:100%;object-fit:cover}
+.nc-b{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.15rem 1.25rem}
+.nc-meta{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.8rem;color:var(--muted);font-weight:600}
+.nc-cat{color:var(--green);font-weight:800}
+.nc-new{display:inline-flex;align-items:center;gap:.3rem;color:var(--coral);font-weight:800}
+.nc-new::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--logo-coral)}
+.nc h4{font-size:1.08rem;line-height:1.3;letter-spacing:-.01em}
+.nc p{font-size:.92rem;color:var(--ink-2)}
+.tile{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1rem 1.1rem;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.tile-ico{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-bottom:.45rem;border-radius:14px;background:var(--green-soft);color:var(--green)}
+.tile b{line-height:1.25}
+.tile span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.prof{padding:clamp(18px,2.4vw,26px);border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--green-soft),var(--surface) 60%)}
+.prof-ico{display:grid;place-items:center;width:3rem;height:3rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--green)}
+.prof-k{margin-top:1rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prof h4{font-size:1.7rem;margin-top:.15rem}
+.prof p{margin-top:.4rem;color:var(--ink-2);font-size:.95rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem;list-style:none}
+.pills li{padding:.35rem .8rem;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-weight:800;font-size:.85rem}
+.announce{background:var(--coral);color:#fff;border-radius:16px}
+.announce-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px}
+.announce-k{flex:none;padding:.15rem .6rem;border-radius:999px;border:2px solid currentColor;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.announce p{flex:1 1 16rem;font-weight:600;line-height:1.45}
+.announce a{color:#fff;font-weight:800;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:.45rem;min-height:2rem;padding:0 .8rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;font-weight:800}
+.status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--logo-green)}
+.icons{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none}
+.icons li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;overflow-wrap:anywhere;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.75rem;font-weight:700;color:var(--muted);text-align:center}
+.icons .i{width:28px;height:28px;color:var(--ink)}
+.ico-spec{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ico-big{width:120px;height:120px;border-radius:16px;background-color:var(--surface);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:5px 5px;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--ink)}
+.ico-big .i{width:120px;height:120px;stroke-width:1.8}
+.stars-demo{display:grid;gap:16px}
+@media (min-width:900px){.stars-demo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st-stage{display:grid;place-items:center;min-height:9rem;border-radius:16px;background:var(--surface-2);padding:16px;margin-bottom:.8rem}
+.st-stage--deep{background:var(--deep)}
+.st-stage--pattern{background-color:var(--green-soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 64 64'%3E%3Cpath d='M32 18.5l3.7 9.2 9.9.7-7.6 6.4 2.4 9.6L32 39.1l-8.4 5.3 2.4-9.6-7.6-6.4 9.9-.7z' fill='%2311A673' fill-opacity='.22'/%3E%3C/svg%3E");background-size:48px 48px}
+.st-arc{width:min(100%,16rem);height:auto}
+.divider{display:flex;align-items:center;gap:12px;width:100%;color:var(--logo-green)}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:var(--line-strong)}
+.divider svg{width:5.5rem;height:auto}
+.spark{display:flex;flex-direction:column;gap:10px}
+.spark .old::before{background:var(--coral);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+/* ===== 08 Застосування (макети масштабуються від ширини: cqw) ===== */
+.apps{display:grid;gap:20px}
+.app{display:flex;flex-direction:column;gap:10px;min-width:0}
+.app-cap{font-size:.88rem;line-height:1.45}
+.app-cap b{display:block;font-size:1rem}
+.app-cap span{color:var(--muted);font-weight:600}
+.pair-2{display:grid;gap:20px}
+@media (min-width:820px){.pair-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{box-shadow:0 1px 2px rgba(22,31,54,.08),0 18px 40px -22px rgba(22,31,54,.45);border:1px solid var(--line)}
+
+/* шапка сайту */
+.browser{border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);background:var(--bg);box-shadow:var(--shadow);container-type:inline-size}
+.b-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.b-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
+.b-url{margin-left:8px;flex:1;min-width:0;max-width:22rem;padding:.2rem .7rem;border-radius:999px;background:var(--surface);font-size:.75rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-ann{background:var(--coral);color:#fff;font-size:.82rem;font-weight:600;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.sh-ann b{font-weight:800}
+.sh-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sh-brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+.sh-brand img{width:46px;height:46px;flex:none}
+.sh-name{font-family:var(--sofia);font-weight:600;font-size:1.3rem;line-height:1}
+.sh-sub{display:block;font-size:.7rem;color:var(--muted);font-weight:600;margin-top:3px}
+.sh-nav{display:flex;gap:2px;list-style:none}
+.sh-nav li{padding:.5rem .6rem;border-radius:999px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.sh-nav li.is-on{background:var(--green-soft);color:var(--green)}
+.sh-ib{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
+.sh-burger{display:none}
+.sh-cta{min-height:40px;padding:.5rem 1rem;font-size:.88rem;white-space:nowrap}
+.sh-hero{padding:22px 16px 26px;display:grid;gap:18px;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.sh-hero h3{font-size:2.1rem;line-height:1.05;letter-spacing:-.035em;margin-top:.6rem}
+.sh-hero .hl{background:linear-gradient(transparent 60%,var(--green-hl) 60%,var(--green-hl) 92%,transparent 92%)}
+.sh-hero .hl--c{background:linear-gradient(transparent 60%,#F8D4CA 60%,#F8D4CA 92%,transparent 92%)}
+.sh-hero p{margin-top:.6rem;font-size:.92rem;color:var(--ink-2)}
+.sh-hero .demo-row{margin-top:.9rem}
+.sh-pic{aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative}
+.sh-pic img{width:100%;height:100%;object-fit:cover}
+.sh-pic span{position:absolute;left:8px;bottom:8px;padding:.25rem .65rem;border-radius:999px;background:rgba(255,255,255,.93);font-size:.72rem;font-weight:700}
+@container (max-width:900px){.sh-nav{display:none}.sh-burger{display:grid}}
+@container (max-width:620px){.sh-sub{display:none}.sh-hero{grid-template-columns:1fr}.sh-hero h3{font-size:1.75rem}.sh-pic{display:none}}
+@container (max-width:430px){.sh-cta{display:none}.sh-name{font-size:1.1rem}.sh-brand img{width:40px;height:40px}}
+
+/* Instagram */
+.ig-frame{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ig-top{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:.8rem;font-weight:800;color:#161F36}
+.ig-top img{width:30px;height:30px}
+.ig-top span{font-weight:600;color:var(--muted);margin-left:auto}
+.ig{position:relative;aspect-ratio:1;container-type:inline-size;overflow:hidden;color:#fff}
+.ig-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig--photo .ig-photo{inset:0 0 auto;height:62%}
+.ig-panel{position:absolute;inset:auto 0 0;height:38%;background:var(--deep);padding:4.5cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
+.ig-panel .ig-logo{top:-9cqw;left:auto;right:5cqw;width:17cqw}
+.ig-logo{position:absolute;top:4.5cqw;left:4.5cqw;width:15cqw}
+.ig-stars{position:absolute;top:5.5cqw;right:5cqw;width:26cqw;height:auto}
+.ig-k{display:inline-flex;align-self:flex-start;padding:.6cqw 2.2cqw;border-radius:99px;background:var(--logo-coral);font-size:3.1cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ig-t{font-family:var(--sofia);font-weight:600;font-size:9cqw;line-height:.95;letter-spacing:.01em}
+.ig-d{font-size:3.6cqw;font-weight:600;line-height:1.35;color:#e8f7f2}
+.ig--green{background:var(--logo-green);color:#161F36}
+.ig--green .ig-in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}
+.ig--green .ig-logo{position:static;width:17cqw}
+.ig--green .ig-stars{top:8cqw;right:7cqw;width:34cqw}
+.ig-big{font-family:var(--sofia);font-weight:600;font-size:15cqw;line-height:.9;margin-top:auto;letter-spacing:.005em}
+.ig-sub{font-size:4.4cqw;font-weight:700;line-height:1.3;margin-top:3cqw;max-width:80cqw}
+.ig-plate{display:inline-flex;align-items:center;gap:2cqw;align-self:flex-start;margin-top:5cqw;padding:2.4cqw 4cqw;border-radius:99px;background:#fff;color:#161F36;font-size:3.5cqw;font-weight:800;white-space:nowrap}
+.ig-plate svg{width:4.4cqw;height:4.4cqw}
+.ig-foot{padding:8px 12px 12px;font-size:.82rem;line-height:1.45;color:#161F36}
+.ig-foot b{font-weight:800}
+
+/* афіша A4 */
+.af{aspect-ratio:210/297;container-type:inline-size;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;color:#161F36}
+.af-top{display:flex;align-items:center;gap:3.5cqw;padding:4cqw 6cqw;background:var(--deep);color:#fff}
+.af-top img{width:12.5cqw}
+.af-name{font-family:var(--sofia);font-weight:600;font-size:6.4cqw;line-height:.95;letter-spacing:.02em}
+.af-name small{display:block;font-family:var(--sans);font-weight:600;font-size:2.4cqw;letter-spacing:0;color:var(--mint);margin-top:1.2cqw}
+.af-body{flex:1;display:flex;flex-direction:column;gap:1.9cqw;padding:4.5cqw 6cqw 4.5cqw}
+.af-stars{width:24cqw;height:auto}
+.af-k{font-size:2.6cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.af-h{font-family:var(--sofia);font-weight:600;font-size:8.8cqw;line-height:.95}
+.af-h span{color:var(--green)}
+.af-sub{font-size:3.3cqw;font-weight:600;line-height:1.35;color:var(--ink-2)}
+.af-list{list-style:none;display:grid;gap:1.1cqw;margin:.6cqw 0}
+.af-list li{display:flex;align-items:flex-start;gap:2cqw;font-size:2.85cqw;font-weight:700;line-height:1.3}
+.af-list svg{width:4.2cqw;height:4.2cqw;flex:none;padding:.7cqw;border-radius:50%;background:var(--logo-green);color:#fff;stroke-width:3}
+.af-row{display:flex;align-items:center;gap:2.5cqw}
+.af-od{flex:1;display:flex;align-items:center;gap:2cqw;padding:1.8cqw 2.6cqw;border-radius:3cqw;background:var(--green-soft);font-size:2.5cqw;font-weight:700;line-height:1.3}
+.af-od svg{width:4.6cqw;height:4.6cqw;color:var(--green)}
+.af-cta{flex:none;padding:2.4cqw 4cqw;border-radius:99px;background:var(--coral);color:#fff;font-size:3.1cqw;font-weight:800}
+.af-foot{display:flex;align-items:flex-end;gap:2.5cqw;margin-top:auto;padding-top:2.6cqw;border-top:.3cqw solid var(--line-strong)}
+.af-qr{display:grid;place-items:center;width:12.5cqw;aspect-ratio:1;flex:none;border:.35cqw dashed var(--line-strong);border-radius:2cqw;font-size:2cqw;font-weight:800;color:var(--muted);text-align:center;line-height:1.2}
+.af-contacts{margin-left:auto;text-align:right;font-size:2.4cqw;font-weight:600;line-height:1.45;color:var(--ink-2)}
+.af-contacts b{color:#161F36;font-weight:800;font-size:2.8cqw}
+.af-old{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--surface-2)}
+.af-old img{width:100%;height:100%;object-fit:contain}
+
+/* грамота A4 альбомна */
+.gr{position:relative;aspect-ratio:297/210;container-type:inline-size;background:#FFFDF8;color:#161F36;overflow:hidden}
+.gr::before{content:"";position:absolute;inset:2.6cqw;border:.55cqw solid var(--logo-green);border-radius:1.2cqw}
+.gr::after{content:"";position:absolute;inset:3.9cqw;border:.15cqw solid var(--deep);border-radius:.6cqw}
+.gr-corner{position:absolute;width:3.2cqw;height:auto;z-index:1;color:var(--logo-coral)}
+.gr-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.5cqw 11cqw 6cqw}
+.gr-in>img{width:11cqw}
+.gr-t{font-family:var(--sofia);font-weight:600;font-size:7.6cqw;line-height:1;letter-spacing:.14em;color:var(--deep);margin-top:1.6cqw;padding-left:.14em}
+.gr-l{font-size:1.75cqw;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:1.4cqw}
+.gr-name{font-family:var(--sofia);font-weight:600;font-size:4.2cqw;line-height:1.1;color:var(--green);margin-top:1.2cqw;padding:0 3cqw .6cqw;border-bottom:.15cqw solid var(--line-strong)}
+.gr-for{font-size:1.9cqw;font-weight:600;line-height:1.45;margin-top:1.6cqw;max-width:62cqw;color:var(--ink-2)}
+.gr-stars{width:16cqw;height:auto;margin-top:auto}
+.gr-sign{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:1.2cqw;font-size:1.55cqw;font-weight:600;color:var(--ink-2);text-align:left}
+.gr-sign span{display:block;width:20cqw;border-bottom:.12cqw solid #161F36;margin:2.4cqw 0 .6cqw}
+.gr-sign div:last-child{text-align:right}
+
+/* бланк листа A4 */
+.bl{aspect-ratio:210/297;container-type:inline-size;background:#fff;color:#161F36;display:flex;flex-direction:column;padding:7% 8% 6%}
+.bl-head{display:flex;align-items:center;gap:3.5cqw}
+.bl-head img{width:14cqw;flex:none}
+.bl-name{font-family:var(--sofia);font-weight:600;font-size:5.6cqw;line-height:1;letter-spacing:.01em}
+.bl-name small{display:block;font-family:var(--sans);font-weight:600;font-size:2.3cqw;letter-spacing:0;color:var(--muted);margin-top:1.1cqw;line-height:1.35}
+.bl-rule{display:flex;align-items:center;gap:1.5cqw;margin:3cqw 0 1.6cqw}
+.bl-rule svg{width:3cqw;height:auto;flex:none;color:var(--logo-coral)}
+.bl-rule::after{content:"";flex:1;height:.4cqw;background:var(--logo-green);border-radius:1cqw}
+.bl-req{font-size:1.85cqw;font-weight:600;line-height:1.5;color:var(--muted)}
+.bl-meta{display:flex;justify-content:space-between;gap:4cqw;margin-top:6cqw;font-size:2.1cqw;font-weight:600}
+.bl-to{align-self:flex-end;text-align:left;width:40cqw;margin-top:4cqw;font-size:2.2cqw;font-weight:700;line-height:1.45}
+.bl-subj{margin-top:5cqw;font-size:2.4cqw;font-weight:800}
+.bl-lines{display:grid;gap:2.1cqw;margin-top:3cqw}
+.bl-lines i{display:block;height:1.1cqw;border-radius:1cqw;background:#E9EBF0}
+.bl-lines i:nth-child(4n){width:72%}
+.bl-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;font-size:2.2cqw;font-weight:700}
+.bl-sign span{display:inline-block;width:20cqw;border-bottom:.15cqw solid #161F36;margin:0 3cqw}
+.bl-foot{display:flex;justify-content:space-between;align-items:center;gap:3cqw;margin-top:5cqw;padding-top:2cqw;border-top:.15cqw solid var(--line);font-size:1.7cqw;color:var(--muted);font-weight:600}
+.bl-foot svg{width:12cqw;height:auto;flex:none}
+
+/* бейджі */
+.badges{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.bd{width:calc((100% - 32px)/3);max-width:11rem;aspect-ratio:54/86;container-type:inline-size;background:#fff;border-radius:6%/3.77%;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;color:#161F36}
+.bd-slot{width:26cqw;height:4.6cqw;border-radius:99px;background:var(--line);margin-top:6cqw;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.bd img{width:38cqw;margin-top:8cqw}
+.bd-name{font-family:var(--sofia);font-weight:600;font-size:12cqw;line-height:1;margin-top:8cqw;padding:0 6cqw}
+.bd-role{font-size:6.2cqw;font-weight:700;color:var(--muted);margin-top:3.4cqw;padding:0 6cqw;line-height:1.3}
+.bd-stars{width:34cqw;height:auto;margin-top:auto}
+.bd-band{width:100%;margin-top:5cqw;padding:5cqw 4cqw;background:var(--green);color:#fff;font-family:var(--sofia);font-weight:600;font-size:7.4cqw;letter-spacing:.02em;line-height:1}
+.bd--c .bd-band{background:var(--coral)}
+.bd--n .bd-band{background:#161F36}
+
+/* підпис e-mail */
+.mail{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font-family:Arial,Helvetica,sans-serif;color:#161F36}
+.mail-h{padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--muted)}
+.mail-h b{color:#161F36}
+.mail-b{padding:16px 18px 20px;font-size:.92rem;line-height:1.55}
+.sig{margin-top:14px;border-collapse:collapse}
+.sig td{vertical-align:top;padding:0}
+.sig td:first-child{padding:2px 14px 0 0;border-right:2px solid #11A673}
+.sig td:last-child{padding-left:14px;font-size:.82rem;line-height:1.5;color:#555D6E}
+.sig img{width:56px;height:56px}
+.sig b{display:block;font-size:.98rem;color:#161F36}
+.sig .org{color:#0C7450;font-weight:700}
+.sig a{color:#0C7450}
+
+/* презентація 16:9 */
+.pr{position:relative;aspect-ratio:16/9;container-type:inline-size;background:var(--deep);color:#fff;overflow:hidden;border-radius:10px}
+.pr::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 18.5l3.7 9.2 9.9.7-7.6 6.4 2.4 9.6L32 39.1l-8.4 5.3 2.4-9.6-7.6-6.4 9.9-.7z' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E");background-size:6cqw 6cqw;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.pr-in{position:relative;height:100%;display:flex;flex-direction:column;padding:6cqw 7cqw 5cqw}
+.pr-logo{position:absolute;top:6cqw;right:7cqw;width:19cqw}
+.pr-stars{width:20cqw;height:auto}
+.pr-k{margin-top:4cqw;font-size:1.7cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.pr-t{font-family:var(--sofia);font-weight:600;font-size:6.2cqw;line-height:.98;margin-top:1.4cqw;max-width:62cqw;letter-spacing:.005em}
+.pr-s{font-size:2.1cqw;font-weight:600;line-height:1.4;margin-top:2cqw;max-width:56cqw;color:#DCEFE7}
+.pr-foot{display:flex;align-items:center;gap:2cqw;margin-top:auto;font-size:1.6cqw;font-weight:700;color:#DCEFE7}
+.pr-foot::before{content:"";width:8cqw;height:.6cqw;border-radius:1cqw;background:var(--logo-coral)}
+
+/* внутрішній слайд 16:9 */
+.stack{display:grid;gap:20px;align-content:start}
+.ps{position:relative;aspect-ratio:16/9;container-type:inline-size;background:var(--bg);color:#161F36;overflow:hidden;border-radius:10px}
+.ps-in{height:100%;display:flex;flex-direction:column;padding:5.5cqw 6.5cqw 4cqw}
+.ps-k{display:flex;align-items:center;gap:1.2cqw;font-size:1.7cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.ps-k::before{content:"";width:1.9cqw;height:1.8cqw;background:var(--logo-coral);clip-path:var(--star)}
+.ps-t{font-size:4.2cqw;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:1.2cqw}
+.ps-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-top:3.4cqw}
+.ps-col{background:#fff;border:.15cqw solid var(--line);border-radius:2cqw;padding:2.2cqw}
+.ps-col i{display:grid;place-items:center;width:5.4cqw;height:5.4cqw;border-radius:1.5cqw;background:var(--green-soft);color:var(--green)}
+.ps-col i svg{width:3cqw;height:3cqw}
+.ps-col b{display:block;font-size:2.1cqw;line-height:1.2;margin-top:1.4cqw}
+.ps-col span{display:block;font-size:1.55cqw;line-height:1.4;color:var(--muted);margin-top:.6cqw;font-weight:600}
+.ps-note{margin-top:2cqw;font-size:1.5cqw;color:var(--muted);font-weight:600}
+.ps-foot{display:flex;align-items:center;gap:1.4cqw;margin-top:auto;font-size:1.4cqw;color:var(--muted);font-weight:700}
+.ps-foot img{width:3.6cqw}
+.ps-foot span:last-child{margin-left:auto}
+
+/* ===== 09 Що затвердити ===== */
+.todo{list-style:none;display:grid;gap:10px;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 12px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.todo li::before{content:counter(t,decimal-leading-zero);grid-row:span 2;font-family:var(--sofia);font-weight:600;font-size:1.5rem;line-height:1.1;color:var(--green)}
+.todo b{font-size:.98rem}
+.todo span{color:var(--ink-2);font-size:.92rem}
+
+/* ===== Футер ===== */
+.foot{background:var(--deep);color:#EAF4EF;padding:clamp(40px,6vw,72px) 0 28px}
+.foot a{color:#fff}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16)}
+.foot-top img{width:64px;height:64px}
+.foot-top b{display:block;font-family:var(--sofia);font-weight:600;font-size:1.5rem;line-height:1}
+.foot-top span{color:var(--mint);font-size:.9rem;font-weight:600}
+.foot p{max-width:52rem;font-size:.92rem;color:#C9DDD4}
+.foot p+p{margin-top:.6rem}
+.foot code{color:#fff}
+.foot .proto-k{display:inline-block;margin-right:.4rem;color:#fff}
+
+.toast{position:fixed;left:50%;bottom:20px;z-index:50;max-width:calc(100vw - 32px);padding:.7rem 1.1rem;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- зірка з лого (п’ятикутна, середня) -->
+  <symbol id="star" viewBox="449 164 102 98"><path fill="currentColor" d="M500.0 164.9L513.7 199.0L550.4 201.5L522.2 225.1L531.2 260.8L500.0 241.2L468.8 260.8L477.8 225.1L449.6 201.5L486.3 199.0Z"/></symbol>
+  <!-- дуга з п’яти зірок, як у лого; кольори через --sg / --sc -->
+  <symbol id="stars" viewBox="222 161 556 184">
+    <path style="fill:var(--sg,#11A673)" d="M256.3 283.2L264.7 304.1L287.1 305.6L269.9 320.0L275.4 341.7L256.3 329.8L237.3 341.7L242.8 320.0L225.6 305.6L248.0 304.1Z"/>
+    <path style="fill:var(--sg,#11A673)" d="M743.7 283.2L752.0 304.1L774.4 305.6L757.2 320.0L762.7 341.7L743.7 329.8L724.6 341.7L730.1 320.0L712.9 305.6L735.3 304.1Z"/>
+    <path style="fill:var(--sc,#E4484A)" d="M363.4 211.2L374.6 239.1L404.6 241.2L381.5 260.4L388.9 289.6L363.4 273.6L338.0 289.6L345.3 260.4L322.2 241.2L352.2 239.1Z"/>
+    <path style="fill:var(--sc,#E4484A)" d="M636.6 211.2L647.8 239.1L677.8 241.2L654.7 260.4L662.0 289.6L636.6 273.6L611.1 289.6L618.5 260.4L595.4 241.2L625.4 239.1Z"/>
+    <path style="fill:var(--sg,#11A673)" d="M500.0 164.9L513.7 199.0L550.4 201.5L522.2 225.1L531.2 260.8L500.0 241.2L468.8 260.8L477.8 225.1L449.6 201.5L486.3 199.0Z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M15 4l3 3-3 3M18 7H6M9 20l-3-3 3-3M6 17h12"/></symbol>
+  <symbol id="i-diary" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11.5 11.5l2 2 3.5-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5M22 9v5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 3.5 4.5v14c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2v-14C16 4.5 13.5 5 12 6.5zM12 6.5v14"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></symbol>
+  <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.6 11.3 5 3h4l3 6.5L15 3h4l-3.6 8.3M12 13v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM16 9h4v9a2 2 0 0 1-4 0M7 9h6M7 13h6M7 16.5h3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.9A8.5 8.5 0 1 1 21 12z"/><path d="M12 15.5l-2.7-2.6a1.7 1.7 0 0 1 2.7-2 1.7 1.7 0 0 1 2.7 2z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+</svg>
+
+<div class="proto" role="note"><div class="wrap"><span class="proto-k">Прототип</span><p>Брендбук для обговорення, <strong>потребує затвердження</strong> ліцеєм. Пропозиції, які ще треба погодити, позначено <strong>«Пропозиція»</strong>.</p></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="#top" aria-label="Брендбук ліцею, на початок"><img src="logo/mark.svg" alt=""><b>Брендбук</b></a>
+    <nav class="top-nav" aria-label="Розділи брендбуку">
+      <ol>
+        <li><a href="#pro-nas"><span>01</span>Хто ми</a></li>
+        <li><a href="#logo"><span>02</span>Лого</a></li>
+        <li><a href="#kolory"><span>03</span>Кольори</a></li>
+        <li><a href="#shryfty"><span>04</span>Шрифти</a></li>
+        <li><a href="#ton"><span>05</span>Тон</a></li>
+        <li><a href="#foto"><span>06</span>Фото</a></li>
+        <li><a href="#elementy"><span>07</span>Елементи</a></li>
+        <li><a href="#makety"><span>08</span>Макети</a></li>
+        <li><a href="#zatverdyty"><span>09</span>Затвердити</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== Обкладинка ===== -->
+<section class="cover" aria-labelledby="cover-title">
+  <div class="wrap">
+    <div class="cover-grid">
+      <div>
+        <svg class="cover-stars" viewBox="0 0 556 184" aria-hidden="true" focusable="false"><use href="#stars"/></svg>
+        <p class="eyebrow">Брендбук · версія 0.1</p>
+        <h1 id="cover-title">Городищенський <span>ліцей</span></h1>
+        <p class="cover-lead">Як виглядає й говорить ліцей: лого, кольори, шрифти, тон, фото, елементи сайту й готові макети. Усе в одному місці, щоб сайт, Instagram, афіші й документи були впізнавані й однакові.</p>
+        <ul class="cover-meta">
+          <li class="is-proto">Прототип · потребує затвердження</li>
+          <li>8 грудня 2026</li>
+          <li>Лого затверджено 8.12</li>
+        </ul>
+      </div>
+      <img class="cover-logo" src="logo/logo.svg" alt="Лого Городищенського ліцею: зелене кільце з написами «VIVAT ЛІЦЕЙ!» і «Городищенський ліцей», троє ліцеїстів над книжкою та п’ять зірок">
+    </div>
+    <ol class="toc" aria-label="Зміст">
+      <li><a href="#pro-nas"><span>01</span>Хто ми й цінності</a></li>
+      <li><a href="#logo"><span>02</span>Лого</a></li>
+      <li><a href="#kolory"><span>03</span>Кольори</a></li>
+      <li><a href="#shryfty"><span>04</span>Шрифти</a></li>
+      <li><a href="#ton"><span>05</span>Тон голосу</a></li>
+      <li><a href="#foto"><span>06</span>Фотостиль</a></li>
+      <li><a href="#elementy"><span>07</span>Елементи</a></li>
+      <li><a href="#makety"><span>08</span>Застосування</a></li>
+      <li><a href="#zatverdyty"><span>09</span>Що затвердити</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 01 Хто ми ===== -->
+<section class="sec" id="pro-nas" aria-labelledby="h-pro">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">01</span><h2 id="h-pro">Хто ми й цінності</h2><p class="sec-lead">Городищенський ліцей Городищенської міської ради Черкаської області. Створений 2003 року. Зараз набір лише до 10 класу, а з 1 вересня 2027 року ліцей стає академічним: 10–12 класи.</p></header>
+
+    <p class="essence">Простір <em>сучасної профільної освіти</em>, де старшокласники обирають свій шлях і відповідають за свої рішення.</p>
+    <p class="note" style="margin-top:.8rem">Перша частина речення взята з афіші ліцею, друга — з місії: «компетентний випускник, що генерує ідеї, ухвалює нестандартні рішення й відповідає за них». <span class="prop">Пропозиція</span></p>
+
+    <ul class="facts" aria-label="Ліцей у цифрах">
+      <li><b>2003</b><span>рік заснування</span></li>
+      <li><b>10 клас</b><span>зараз набір лише до 10 класу</span></li>
+      <li><b>1.09.2027</b><span>ліцей стає академічним, 10–12 класи</span></li>
+      <li><b>112</b><span>учнів з трьох громад (2025/2026)</span></li>
+      <li><b>16</b><span>педагогів, 10 — вищої категорії</span></li>
+      <li><b>83</b><span>медалісти за історію ліцею</span></li>
+    </ul>
+
+    <h3 class="h3">Цінності <span class="prop">Пропозиція</span></h3>
+    <p class="note">П’ять слів зібрано з афіші «академічний ліцей», місії та переваг зі старого сайту. Їх треба погодити з ліцеєм.</p>
+    <div class="grid g3">
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span><h3>Вибір</h3><p>Профіль з урахуванням вподобань і спецкурси за власними інтересами.</p><small>З афіші: «Вибір профілю з урахуванням вподобань ліцеїстів»</small></article>
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg></span><h3>Повага й свобода</h3><p>Атмосфера поваги й академічної свободи. Малі класи, безпечний простір.</p><small>З афіші й розділу «Вступ»</small></article>
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg></span><h3>Відповідальність</h3><p>Генерувати ідеї, ухвалювати нестандартні рішення й відповідати за них.</p><small>З місії ліцею</small></article>
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Спільнота</h3><p>Ліцейна республіка, НТ «ТЕМП», літня школа «ЕРУДИТ», Євроклуб, ярмарки й традиції.</p><small>Учнівське самоврядування з конституцією і судом честі</small></article>
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></span><h3>Сучасність</h3><p>STEM-кабінети з 2017 року, е-щоденник «Мрія», проєкти eTwinning і Generation Global.</p><small>Учасник програми «Інноваційні школи Черкащини»</small></article>
+      <article class="card val"><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><h3>Що це означає для дизайну</h3><p>Справжні люди й події замість стокових фото, проста мова, чіткі дати. Яскраво, але без зайвого.</p><small>Далі в брендбуку — як саме</small></article>
+    </div>
+
+    <div class="slogans">
+      <div class="slogan slogan--deep"><b>VIVAT ЛІЦЕЙ!</b><span>Гасло з лого. Для свят, афіш, обкладинок і дописів.</span></div>
+      <div class="slogan slogan--soft"><b>Простір сучасної профільної освіти</b><span>Опис ліцею з афіші. Для сайту, афіш і презентацій.</span></div>
+    </div>
+
+    <h3 class="h3">Для кого ми говоримо</h3>
+    <ul class="aud">
+      <li><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span><b>Дев’ятикласники, які обирають ліцей</b><span>Що дає ліцей, які напрями, як подати заявку. Коротко, з прикладами й фото.</span></li>
+      <li><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><b>Батьки</b><span>Дати, документи, безпека, розклад, контакти. Без канцеляриту, з точними фактами.</span></li>
+      <li><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Ліцеїсти</b><span>Розклад, заміни, події, досягнення. Швидко знайти й поділитися.</span></li>
+      <li><span class="val-ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><b>Педагоги й громада</b><span>Новини, документи, публічна інформація. Офіційно, але по-людськи.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 02 Лого ===== -->
+<section class="sec" id="logo" aria-labelledby="h-logo">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">02</span><h2 id="h-logo">Лого</h2><p class="sec-lead">Лого затверджено 8 грудня 2026 року. Основа — друге фото: троє ліцеїстів над розгорнутою книжкою, п’ять зірок і кільце з написами. Детальніше про файли — на сторінці <a href="logo.html">«Лого ліцею»</a>.</p></header>
+
+    <h3 class="h3">Версії</h3>
+    <div class="grid g4">
+      <div class="card lv"><img src="logo/logo.svg" alt="Основне лого"><b>Основне</b><p>білий і світлий фон</p><span class="files">logo.svg · PNG 1024/512/256</span></div>
+      <div class="card lv lv--dark"><img src="logo/logo-dark-bg.svg" alt="Лого з білою облямівкою"><b>Для темного фону</b><p>з білою облямівкою</p><span class="files" style="color:#C9DDD4">logo-dark-bg.svg · PNG 512</span></div>
+      <div class="card lv"><img src="logo/logo-green.svg" alt="Лого одним зеленим кольором"><b>Один колір: зелений</b><p>друк в один колір, вишивка</p><span class="files">logo-green.svg · PNG 1024</span></div>
+      <div class="card lv"><img src="logo/logo-navy.svg" alt="Лого одним темно-синім кольором"><b>Один колір: темно-синій</b><p>бланки, печатки, гравіювання</p><span class="files">logo-navy.svg · PNG 1024</span></div>
+    </div>
+
+    <h3 class="h3">Знак, значок і малюнок</h3>
+    <div class="marks">
+      <div class="card">
+        <div class="row">
+          <figure><img src="logo/mark.svg" width="96" height="96" alt="Знак без напису">знак</figure>
+          <figure><img src="logo/mark.svg" width="48" height="48" alt="">48 px</figure>
+          <figure class="on-dark"><img src="logo/mark-dark-bg.svg" width="56" height="56" alt="Знак для темного фону">на темному</figure>
+        </div>
+        <p class="note" style="margin:.8rem 0 0">Кільце й малюнок без написів. Для шапки сайту, аватарки в соцмережах і всіх місць, де лого менше 128 px.</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <figure><img src="logo/favicon.svg" width="96" height="96" alt="Значок вкладки">значок</figure>
+          <figure><img src="logo/favicon-32.png" width="32" height="32" alt="">32 px</figure>
+          <figure><img src="logo/favicon-32.png" width="16" height="16" alt="">16 px</figure>
+          <figure><img src="logo/apple-touch-icon.png" width="60" height="60" alt="Значок для телефона" style="border-radius:14px;border:1px solid var(--line)">телефон</figure>
+        </div>
+        <p class="note" style="margin:.8rem 0 0">Спрощений значок: лише троє ліцеїстів. Для вкладки браузера й іконки сайту на телефоні.</p>
+      </div>
+      <div class="card">
+        <div class="row"><figure><img src="logo/emblem.svg" width="120" height="128" alt="Малюнок без кільця">малюнок без кільця</figure></div>
+        <p class="note" style="margin:.8rem 0 0">Для грамот, заставок і оформлення поруч із повним лого. Окремо замість лого не використовувати.</p>
+      </div>
+    </div>
+
+    <h3 class="h3">Вільне місце й мінімальний розмір</h3>
+    <div class="clear">
+      <div class="card">
+        <svg viewBox="0 0 140 140" role="img" aria-labelledby="clear-t">
+          <title id="clear-t">Схема вільного місця: навколо лого щонайменше x, де x — десята частина діаметра</title>
+          <rect x="1" y="1" width="138" height="138" rx="4" fill="#F3EFE5" stroke="#D2C9B5" stroke-dasharray="3 2"/>
+          <rect x="20" y="20" width="100" height="100" fill="#fff"/>
+          <image href="logo/logo.svg" x="20" y="20" width="100" height="100"/>
+          <g fill="#E4484A" fill-opacity=".22" stroke="#BF3A3D" stroke-width=".6">
+            <rect x="60" y="10" width="20" height="10"/><rect x="60" y="120" width="20" height="10"/>
+            <rect x="10" y="60" width="10" height="20"/><rect x="120" y="60" width="10" height="20"/>
+          </g>
+          <g font-family="Manrope,Arial,sans-serif" font-size="6.5" font-weight="800" fill="#BF3A3D" text-anchor="middle">
+            <text x="70" y="17.2">x</text><text x="70" y="127.6">x</text><text x="15" y="72.3">x</text><text x="125" y="72.3">x</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <ul class="list">
+          <li><b>Вільне місце</b> навколо лого — щонайменше <b>x = 1/10 діаметра</b>. Тут не має бути тексту, краю сторінки, інших знаків чи фото з дрібними деталями.</li>
+          <li><b>Повне лого</b> — від <b>128 px</b> на екрані або від <b>3 см</b> у друці. Менше — тільки знак.</li>
+          <li><b>Знак</b> — від 32 px, у друці від 1 см. <b>Значок вкладки</b> — 16–48 px.</li>
+          <li>На білому й світлому фоні — основна версія. На темному або на фото — версія з білою облямівкою.</li>
+        </ul>
+        <div class="sizes card" style="margin-top:16px">
+          <figure><img src="logo/logo.svg" width="128" height="128" alt=""><b>128 px</b>повне лого, мінімум</figure>
+          <figure><img src="logo/mark.svg" width="40" height="40" alt=""><b>40 px</b>знак</figure>
+          <figure><img src="logo/favicon.svg" width="16" height="16" alt=""><b>16 px</b>значок</figure>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h3">Чого не робити</h3>
+    <div class="dont">
+      <figure><div class="stage d-stretch"><img src="logo/logo.svg" alt=""></div><figcaption>Не розтягувати<small>пропорції завжди 1 : 1</small></figcaption></figure>
+      <figure><div class="stage d-rotate"><img src="logo/logo.svg" alt=""></div><figcaption>Не обертати<small>написи читаються рівно</small></figcaption></figure>
+      <figure><div class="stage d-recolor"><img src="logo/logo.svg" alt=""></div><figcaption>Не перефарбовувати<small>лише фірмові кольори</small></figcaption></figure>
+      <figure><div class="stage d-shadow"><img src="logo/logo.svg" alt=""></div><figcaption>Без тіней і світіння<small>як у старому лого</small></figcaption></figure>
+      <figure><div class="stage d-photo"><img src="logo/logo.svg" alt=""></div><figcaption>Не на строкате фото<small>беріть версію з облямівкою</small></figcaption></figure>
+      <figure><div class="stage d-small"><img src="logo/logo.svg" alt=""></div><figcaption>Не менше 128 px<small>менше — лише знак</small></figcaption></figure>
+      <figure><div class="stage d-crop"><img src="logo/logo.svg" alt=""></div><figcaption>Не обрізати краєм<small>кільце завжди ціле</small></figcaption></figure>
+      <figure><div class="stage d-outline"><img src="logo/logo.svg" alt=""></div><figcaption>Без обведень<small>і без рамок навколо кільця</small></figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:1rem">Також не міняти шрифт написів і не складати лого з частин. Для печатки чи вишивки є одноколірні версії.</p>
+  </div>
+</section>
+
+<!-- ===== 03 Кольори ===== -->
+<section class="sec" id="kolory" aria-labelledby="h-kol">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">03</span><h2 id="h-kol">Кольори</h2><p class="sec-lead">Три кольори лого — основа всього. Для тексту й кнопок потрібен темніший зелений: світлий зелений лого на білому читається погано. Натисніть на колір, щоб скопіювати код.</p></header>
+
+    <h3 class="h3">Фірмові кольори з лого</h3>
+    <div class="sw-grid sw-grid--3">
+      <button class="sw sw--big" type="button" data-hex="#11A673"><span class="sw-c" style="background:#11A673"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Зелений лого</b><code>#11A673 · RGB 17 166 115</code><em>фірмовий: лого, великі площі, зірки, графіка</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#11A673"></span></span></span></button>
+      <button class="sw sw--big" type="button" data-hex="#E4484A"><span class="sw-c" style="background:#E4484A"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Кораловий</b><code>#E4484A · RGB 228 72 74</code><em>акцент: зірки, позначки, смуги</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#E4484A"></span></span></span></button>
+      <button class="sw sw--big" type="button" data-hex="#161F36"><span class="sw-c" style="background:#161F36"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Темно-синій</b><code>#161F36 · RGB 22 31 54</code><em>текст, темні фони, одноколірне лого</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#161F36"></span></span></span></button>
+    </div>
+
+    <div class="propbox" style="margin-top:28px">
+      <span class="prop">Пропозиція · потребує затвердження</span>
+      <h3 style="font-size:1.35rem">Один зелений замість трьох</h3>
+      <p class="note" style="margin-top:.4rem">Зараз у проєкті три різні зелені, які між собою не пов’язані. Пропонуємо одну родину від зеленого лого: той самий відтінок, лише світліше або темніше.</p>
+      <div class="compare">
+        <div>
+          <b>Зараз</b>
+          <div class="chips">
+            <div class="chip" style="background:#11A673;color:#fff"><code>#11A673</code>лого</div>
+            <div class="chip" style="background:#1F8A3B;color:#fff"><code>#1F8A3B</code>сайт, --brand</div>
+            <div class="chip" style="background:#17663A;color:#fff"><code>#17663A</code>сайт, --green</div>
+          </div>
+          <p class="demo-cap">Зелений сайту трав’яний, а в лого він ближчий до смарагдового. Поруч вони виглядають як помилка.</p>
+        </div>
+        <div>
+          <b>Пропонуємо: одна зелена родина</b>
+          <div class="scale" role="list">
+            <div role="listitem" style="background:#E8F7F2;color:#161F36">#E8F7F2<br>м’який фон</div>
+            <div role="listitem" style="background:#C6ECDF;color:#161F36">#C6ECDF<br>виділення</div>
+            <div role="listitem" style="background:#A0E3CC;color:#161F36">#A0E3CC<br>м’ятний, на темному</div>
+            <div role="listitem" style="background:#11A673;color:#161F36"><b>#11A673</b>фірмовий</div>
+            <div role="listitem" style="background:#0C7450;color:#fff"><b>#0C7450</b>текст і кнопки</div>
+            <div role="listitem" style="background:#095D40;color:#fff">#095D40<br>наведення</div>
+            <div role="listitem" style="background:#0A3828;color:#fff">#0A3828<br>глибокий: футер</div>
+          </div>
+          <p class="demo-cap">#0C7450 на білому — <span data-cr="#0C7450/#FFFFFF"></span>, білий текст на ньому — <span data-cr="#FFFFFF/#0C7450"></span>. Це більше за потрібні 4,5:1 (WCAG AA).</p>
+        </div>
+      </div>
+      <table class="map">
+        <thead><tr><th>Токен сайту</th><th>Зараз</th><th>Пропонуємо</th></tr></thead>
+        <tbody>
+          <tr><td><code>--brand</code> (графіка, зірки)</td><td><i class="dot" style="background:#1F8A3B"></i>#1F8A3B</td><td><i class="dot" style="background:#11A673"></i>#11A673</td></tr>
+          <tr><td><code>--green</code> (текст, кнопки)</td><td><i class="dot" style="background:#17663A"></i>#17663A</td><td><i class="dot" style="background:#0C7450"></i>#0C7450</td></tr>
+          <tr><td><code>--green-hover</code></td><td><i class="dot" style="background:#10522D"></i>#10522D</td><td><i class="dot" style="background:#095D40"></i>#095D40</td></tr>
+          <tr><td><code>--green-soft</code></td><td><i class="dot" style="background:#E6EFE3"></i>#E6EFE3</td><td><i class="dot" style="background:#E8F7F2"></i>#E8F7F2</td></tr>
+          <tr><td><code>--deep</code> (футер)</td><td><i class="dot" style="background:#0F3A24"></i>#0F3A24</td><td><i class="dot" style="background:#0A3828"></i>#0A3828</td></tr>
+          <tr><td><code>--coral</code> (кнопка, оголошення)</td><td><i class="dot" style="background:#C8323A"></i>#C8323A</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D</td></tr>
+          <tr><td><code>--ink</code> (основний текст)</td><td><i class="dot" style="background:#1B1F1C"></i>#1B1F1C</td><td><i class="dot" style="background:#161F36"></i>#161F36 з лого</td></tr>
+          <tr><td><code>--muted</code> (другорядний текст)</td><td><i class="dot" style="background:#59615A"></i>#59615A</td><td><i class="dot" style="background:#555D6E"></i>#555D6E</td></tr>
+          <tr><td>Темна тема: <code>--green</code></td><td><i class="dot" style="background:#7DD69C"></i>#7DD69C</td><td><i class="dot" style="background:#5CD6AC"></i>#5CD6AC</td></tr>
+          <tr><td>Високий контраст: <code>--green</code></td><td><i class="dot" style="background:#0B4A24"></i>#0B4A24</td><td><i class="dot" style="background:#08533A"></i>#08533A</td></tr>
+        </tbody>
+      </table>
+      <p class="demo-cap">Після затвердження ці значення треба змінити в шаблоні сайту. Шаблон веде окремий чат, тут його не змінено.</p>
+    </div>
+
+    <h3 class="h3">Допоміжні кольори</h3>
+    <div class="sw-grid">
+      <button class="sw" type="button" data-hex="#0C7450"><span class="sw-c" style="background:#0C7450"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Зелений для тексту</b><code>#0C7450</code><em>посилання, кнопки, мітки</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#0C7450"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#0A3828"><span class="sw-c" style="background:#0A3828"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Глибокий зелений</b><code>#0A3828</code><em>футер, обкладинки, шапки афіш</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#0A3828"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#BF3A3D"><span class="sw-c" style="background:#BF3A3D"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Кораловий для тексту</b><code>#BF3A3D</code><em>оголошення, друга кнопка, «Нове»</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#BF3A3D"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#E8F7F2"><span class="sw-c" style="background:#E8F7F2"><span style="color:#0C7450" aria-hidden="true">Аа</span></span><span class="sw-b"><b>М’який зелений</b><code>#E8F7F2</code><em>плашки, іконки, активний пункт меню</em><span class="sw-r">текст #0C7450: <span data-cr="#0C7450/#E8F7F2"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#FCE9E7"><span class="sw-c" style="background:#FCE9E7"><span style="color:#BF3A3D" aria-hidden="true">Аа</span></span><span class="sw-b"><b>М’який кораловий</b><code>#FCE9E7</code><em>плашки-акценти, позначки</em><span class="sw-r">текст #BF3A3D: <span data-cr="#BF3A3D/#FCE9E7"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#FAF8F3"><span class="sw-c" style="background:#FAF8F3;border-bottom:1px solid var(--line)"><span style="color:#161F36" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Теплий фон</b><code>#FAF8F3</code><em>фон сторінок (як на сайті)</em><span class="sw-r">текст #161F36: <span data-cr="#161F36/#FAF8F3"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#F3EFE5"><span class="sw-c" style="background:#F3EFE5"><span style="color:#555D6E" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Пісочний</b><code>#F3EFE5</code><em>другий фон, смуги, таблиці</em><span class="sw-r">текст #555D6E: <span data-cr="#555D6E/#F3EFE5"></span></span></span></button>
+      <button class="sw" type="button" data-hex="#555D6E"><span class="sw-c" style="background:#555D6E"><span style="color:#FFFFFF" aria-hidden="true">Аа</span></span><span class="sw-b"><b>Сірий текст</b><code>#555D6E</code><em>підписи, дати, пояснення</em><span class="sw-r">білий текст: <span data-cr="#FFFFFF/#555D6E"></span></span></span></button>
+    </div>
+
+    <h3 class="h3">Пропорції</h3>
+    <p class="note">Більшу частину займають світлий фон і текст. Зелений працює як головний колір, кораловий трапляється рідко, тому його й помічають.</p>
+    <div class="ratio" aria-label="Приблизні пропорції кольорів">
+      <div style="flex:55;background:#FAF8F3;color:#161F36;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px">фон 55%</div>
+      <div style="flex:20;background:#161F36;color:#fff">текст 20%</div>
+      <div style="flex:17;background:#11A673;color:#161F36">зелений 17%</div>
+      <div style="flex:8;background:#E4484A"></div>
+    </div>
+    <p class="demo-cap">Фон 55% · текст 20% · зелений 17% · кораловий 8%</p>
+
+    <h3 class="h3">Пари з контрастом (WCAG 2.2)</h3>
+    <p class="note">Звичайний текст потребує щонайменше <b>4,5:1</b> (рівень AA). Великий текст (від 24 px або від 19 px жирним) і значки — <b>3:1</b>. Числа нижче рахує сама сторінка з кодів кольорів.</p>
+    <ul class="pairs" id="pairs">
+      <li class="pair" data-fg="#161F36" data-bg="#FAF8F3"><span class="pair-d"><b>Основний текст</b><small>темно-синій #161F36 на фоні #FAF8F3</small></span></li>
+      <li class="pair" data-fg="#555D6E" data-bg="#FAF8F3"><span class="pair-d"><b>Другорядний текст</b><small>#555D6E на фоні #FAF8F3</small></span></li>
+      <li class="pair" data-fg="#0C7450" data-bg="#FFFFFF"><span class="pair-d"><b>Посилання й мітки</b><small>#0C7450 на білому</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#0C7450"><span class="pair-d"><b>Головна кнопка «Подати заявку»</b><small>білий на #0C7450</small></span></li>
+      <li class="pair" data-fg="#0C7450" data-bg="#E8F7F2"><span class="pair-d"><b>Текст у м’якій зеленій плашці</b><small>#0C7450 на #E8F7F2</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#BF3A3D"><span class="pair-d"><b>Оголошення, коралова кнопка</b><small>білий на #BF3A3D</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#0A3828"><span class="pair-d"><b>Футер, обкладинки</b><small>білий на #0A3828</small></span></li>
+      <li class="pair" data-fg="#A0E3CC" data-bg="#0A3828"><span class="pair-d"><b>Заголовки на глибокому зеленому</b><small>м’ятний #A0E3CC на #0A3828</small></span></li>
+      <li class="pair" data-fg="#161F36" data-bg="#11A673"><span class="pair-d"><b>Текст на зеленому лого</b><small>темно-синій на #11A673 — для дописів і банерів</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#11A673"><span class="pair-d"><b>Білий на зеленому лого</b><small>лише великі заголовки, не дрібний текст</small></span></li>
+      <li class="pair" data-fg="#11A673" data-bg="#FFFFFF"><span class="pair-d"><b>Зелений лого на білому</b><small>лише графіка й великі цифри, не текст</small></span></li>
+      <li class="pair" data-fg="#E4484A" data-bg="#FFFFFF"><span class="pair-d"><b>Кораловий лого на білому</b><small>лише зірки й позначки, не текст</small></span></li>
+      <li class="pair" data-fg="#1F8A3B" data-bg="#FFFFFF"><span class="pair-d"><b>Зелений сайту зараз (--brand)</b><small>#1F8A3B на білому — для порівняння</small></span></li>
+    </ul>
+
+    <h3 class="h3">Світла й темна теми, високий контраст <span class="prop">Пропозиція</span></h3>
+    <p class="note">На сайті є перемикач теми й режим високого контрасту. Темну тему пропонуємо будувати на темно-синьому з лого. Можна й лишити теперішній темно-зелений фон.</p>
+    <div class="themes">
+      <div class="th" style="--t-bg:#FAF8F3;--t-surface:#fff;--t-ink:#161F36;--t-muted:#555D6E;--t-line:#E6E0D2;--t-green:#0C7450;--t-on-green:#fff;--t-coral:#BF3A3D;--t-on-coral:#fff">
+        <span class="th-k">Світла</span>
+        <span class="th-h"><img src="logo/mark.svg" alt="">Городищенський ліцей</span>
+        <p>Набір — до 10 класу. <span class="t-l">Умови вступу</span></p>
+        <div class="th-card"><p class="t-m">Сьогодні · 5 уроків</p></div>
+        <div class="th-btns"><span class="t-p">Подати заявку</span><span class="t-c">Квіз</span></div>
+        <code>фон #FAF8F3 · текст #161F36 · зелений #0C7450</code>
+      </div>
+      <div class="th" style="--t-bg:#11182A;--t-surface:#182238;--t-ink:#ECEFF4;--t-muted:#AEB6C6;--t-line:#2A3550;--t-green:#5CD6AC;--t-on-green:#062A1D;--t-coral:#FF8F86;--t-on-coral:#2B0905">
+        <span class="th-k">Темна</span>
+        <span class="th-h"><img src="logo/mark-dark-bg.svg" alt="">Городищенський ліцей</span>
+        <p>Набір — до 10 класу. <span class="t-l">Умови вступу</span></p>
+        <div class="th-card"><p class="t-m">Сьогодні · 5 уроків</p></div>
+        <div class="th-btns"><span class="t-p">Подати заявку</span><span class="t-c">Квіз</span></div>
+        <code>фон #11182A · текст #ECEFF4 · зелений #5CD6AC</code>
+      </div>
+      <div class="th" style="--t-bg:#fff;--t-surface:#fff;--t-ink:#000;--t-muted:#1F1F1F;--t-line:#000;--t-bw:2px;--t-green:#08533A;--t-on-green:#fff;--t-coral:#9E0F19;--t-on-coral:#fff">
+        <span class="th-k">Високий контраст</span>
+        <span class="th-h"><img src="logo/logo-navy.svg" alt="">Городищенський ліцей</span>
+        <p>Набір — до 10 класу. <span class="t-l">Умови вступу</span></p>
+        <div class="th-card"><p class="t-m">Сьогодні · 5 уроків</p></div>
+        <div class="th-btns"><span class="t-p">Подати заявку</span><span class="t-c">Квіз</span></div>
+        <code>усі пари від 7:1 (AAA), рамки 2 px</code>
+      </div>
+      <div class="th" style="--t-bg:#000;--t-surface:#000;--t-ink:#fff;--t-muted:#F0F0F0;--t-line:#fff;--t-bw:2px;--t-green:#9CF5B9;--t-on-green:#000;--t-coral:#FFB0A6;--t-on-coral:#000">
+        <span class="th-k">Високий контраст, темна</span>
+        <span class="th-h"><img src="logo/mark-dark-bg.svg" alt="">Городищенський ліцей</span>
+        <p>Набір — до 10 класу. <span class="t-l">Умови вступу</span></p>
+        <div class="th-card"><p class="t-m">Сьогодні · 5 уроків</p></div>
+        <div class="th-btns"><span class="t-p">Подати заявку</span><span class="t-c">Квіз</span></div>
+        <code>як зараз на сайті</code>
+      </div>
+    </div>
+    <ul class="pairs" style="margin-top:12px" aria-label="Контраст у темній темі й режимі високого контрасту">
+      <li class="pair" data-fg="#ECEFF4" data-bg="#11182A"><span class="pair-d"><b>Темна: текст</b><small>#ECEFF4 на #11182A</small></span></li>
+      <li class="pair" data-fg="#5CD6AC" data-bg="#11182A"><span class="pair-d"><b>Темна: посилання</b><small>#5CD6AC на #11182A</small></span></li>
+      <li class="pair" data-fg="#062A1D" data-bg="#5CD6AC"><span class="pair-d"><b>Темна: кнопка</b><small>#062A1D на #5CD6AC</small></span></li>
+      <li class="pair" data-fg="#08533A" data-bg="#FFFFFF"><span class="pair-d"><b>Високий контраст: зелений</b><small>#08533A на білому</small></span></li>
+    </ul>
+    <p class="note" style="margin-top:1rem">Для друку коди CMYK або Pantone підбирає друкарня за пробним відбитком. Їх ще не визначено.</p>
+  </div>
+</section>
+
+<!-- ===== 04 Шрифти ===== -->
+<section class="sec" id="shryfty" aria-labelledby="h-shr">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">04</span><h2 id="h-shr">Шрифти</h2><p class="sec-lead">Два шрифти, обидва вільні (SIL Open Font License). Sofia Sans Semi Condensed — шрифт лого, для коротких акцентних написів. Manrope — шрифт сайту, для всього іншого.</p></header>
+    <div class="fonts">
+      <div class="card">
+        <div class="font-aa f-sofia">Аа Ґґ</div>
+        <h3 style="margin-top:.6rem">Sofia Sans Semi Condensed</h3>
+        <p class="alpha f-sofia">АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ<br>абвгґдеєжзиіїйклмнопрстуфхцчшщьюя<br>0123456789 «» — ’ № !?</p>
+        <div class="font-meta"><span><b>Накреслення:</b> лише SemiBold 600</span><span><b>Де:</b> лого, гасла, заголовки афіш, обкладинки, великі цифри, назва в шапці</span><span><b>Файли:</b> <code>brand_raw/fonts/</code> (woff, кирилиця й латиниця) та ліцензія</span></div>
+      </div>
+      <div class="card">
+        <div class="font-aa f-man">Аа Ґґ</div>
+        <h3 style="margin-top:.6rem">Manrope</h3>
+        <p class="alpha">АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ<br>абвгґдеєжзиіїйклмнопрстуфхцчшщьюя<br>0123456789 «» — ’ № !?</p>
+        <div class="weights"><span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">SemiBold 600</span><span style="font-weight:700">Bold 700</span><span style="font-weight:800">ExtraBold 800</span></div>
+        <div class="font-meta"><span><b>Де:</b> сайт, заголовки й текст, кнопки, таблиці, презентації</span><span><b>Зараз:</b> підключено з Google Fonts. Локальні копії — разом із «власними шрифтами на сервері»</span><span><b>У Word і e-mail:</b> якщо Manrope не встановлено — Arial <span class="prop">Пропозиція</span></span></div>
+      </div>
+    </div>
+
+    <h3 class="h3">Ієрархія</h3>
+    <div class="scale-t">
+      <div class="ty"><div class="ty-m"><b>Дисплей</b>Sofia Sans 600 · 40–80 px · рядок 1,0<br>гасла, афіші, обкладинки</div><div class="ty-s t-display">Простір сучасної профільної освіти</div></div>
+      <div class="ty"><div class="ty-m"><b>Заголовок сторінки, H1</b>Manrope 800 · 36–70 px · рядок 1,05 · трекінг −3,5%</div><div class="ty-s t-h1">З 2027 року — академічний ліцей</div></div>
+      <div class="ty"><div class="ty-m"><b>Розділ, H2</b>Manrope 800 · 28–44 px · рядок 1,15</div><div class="ty-s t-h2">Вступ до 10 класу</div></div>
+      <div class="ty"><div class="ty-m"><b>Картка, H3</b>Manrope 800 · 18–20 px · рядок 1,3</div><div class="ty-s t-h3">Три групи профілів на вибір</div></div>
+      <div class="ty"><div class="ty-m"><b>Мітка над заголовком</b>Manrope 800 · 12–13 px · великі літери · трекінг 9% · зірка з лого</div><div class="ty-s"><span class="eyebrow">Вступ 2027</span></div></div>
+      <div class="ty"><div class="ty-m"><b>Вступний абзац</b>Manrope 500 · 18–20 px · рядок 1,55</div><div class="ty-s t-lead">Набір — до 10 класу. 1 вересня 2027 року ліцей відчиняє двері як простір сучасної профільної освіти.</div></div>
+      <div class="ty"><div class="ty-m"><b>Основний текст</b>Manrope 500 · 16 px · рядок 1,6 · до 70 знаків у рядку</div><div class="ty-s t-body">Конкретні профілі ще визначаємо. Вони будуть із трьох груп: STEM, мовно-літературної та соціально-гуманітарної. Перелік оголосимо на сайті й в Instagram.</div></div>
+      <div class="ty"><div class="ty-m"><b>Дрібний текст</b>Manrope 600 · 13–14 px · рядок 1,45</div><div class="ty-s t-small">Профорієнтація · 29 листопада 2026 · фото: архів ліцею</div></div>
+      <div class="ty"><div class="ty-m"><b>Великі цифри</b>Sofia Sans 600 · 40–64 px</div><div class="ty-s t-num"><span>112<small>учнів</small></span><span>16<small>педагогів</small></span><span>2027<small>академічний ліцей</small></span></div></div>
+    </div>
+
+    <h3 class="h3">Як писати</h3>
+    <ul class="typo">
+      <li><b>«ялинки»</b>Лапки — «так», усередині — „так“.</li>
+      <li><b>’ апостроф</b>Друкарський апостроф: п’ять, м’ятний, з’явитися.</li>
+      <li><b>— тире</b>У реченні — довге тире з пробілами: «Набір — до 10 класу».</li>
+      <li><b>08:30–09:15</b>Проміжки часу й дат — коротке тире без пробілів: 10–12 класи.</li>
+      <li><b>1 вересня 2027 року</b>У тексті дата словами. У таблицях — 01.09.2027.</li>
+      <li><b>+38 (067) 787 38 10</b>Телефон завжди в одному форматі, з кодом країни.</li>
+      <li><b>10-А, 11-Б</b>Класи — через дефіс, літера велика.</li>
+      <li><b>Не КАПСОМ</b>Великі літери лише для коротких міток і гасла «VIVAT ЛІЦЕЙ!».</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 05 Тон голосу ===== -->
+<section class="sec" id="ton" aria-labelledby="h-ton">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">05</span><h2 id="h-ton">Тон голосу</h2><p class="sec-lead">Ліцей говорить просто, тепло й чесно. Звертаємося на «ви», пишемо короткими реченнями, не вигадуємо фактів.</p></header>
+    <div class="grid g4">
+      <div class="card princ"><span class="num">1</span><h3>Просто</h3><p>Коротко й зрозуміло дев’ятикласнику й батькам. Без канцеляриту й складних зворотів.</p></div>
+      <div class="card princ"><span class="num">2</span><h3>Тепло й з повагою</h3><p>На «ви», привітно, без наказів. «Телефонуйте» замість «звертатися».</p></div>
+      <div class="card princ"><span class="num">3</span><h3>Чесно</h3><p>Чого ще немає, так і кажемо: «Дату оголосимо незабаром». Профілі — лише приклади, доки їх не визначено.</p></div>
+      <div class="card princ"><span class="num">4</span><h3>Конкретно</h3><p>Дата, час, місце, що взяти з собою, куди натиснути. Одна дія на кнопці.</p></div>
+    </div>
+
+    <h3 class="h3">Так і не так</h3>
+    <div class="dd">
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Подати заявку</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>Подати заяву</p></div></div>
+      <p class="dd-why">Заявку подають на сайті. Заява — це лише офіційний документ на ім’я директорки, який приносять до ліцею разом із документами.</p>
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Набір — до 10 класу. З 1 вересня 2027 року ліцей стає академічним: 10–12 класи.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>Оголошується набір учнів до 8–10 класів економічного та правового профілів.</p></div></div>
+      <p class="dd-why">Набір до 8 класу з 2026 року припинено. Економічного й правового профілів більше немає.</p>
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Профілі ще визначаємо. Вони будуть із трьох груп: STEM, мовно-літературної та соціально-гуманітарної.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>У ліцеї п’ять профілів: фізико-математичний, …</p></div></div>
+      <p class="dd-why">Конкретних профілів ще немає, тож показуємо лише групи й позначаємо приклади.</p>
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Дату дня відкритих дверей оголосимо незабаром.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>День відкритих дверей — 15 березня о 10:00.</p></div></div>
+      <p class="dd-why">Дати не вигадуємо. Модуль на сайті сам покаже дату, коли її впишуть в адмінці.</p>
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Маєте питання? Телефонуйте: +38 (067) 787 38 10.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>З усіх питань звертатися за телефоном 0677873810.</p></div></div>
+      <p class="dd-why">Звертаємося до людини й пишемо телефон в одному форматі.</p>
+      <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Ліцеїсти 11-А зібрали відпрацьовані батарейки на переробку. Ліцей у проєкті вже кілька років.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>Учні активно долучилися до проведення заходу з метою формування екологічної свідомості.</p></div></div>
+      <p class="dd-why">Хто, що зробив і навіщо — без загальних фраз. Імен учнів у дописах не пишемо.</p>
+    </div>
+
+    <h3 class="h3">Слова</h3>
+    <table class="words">
+      <thead><tr><th>Пишемо</th><th>Не пишемо</th><th>Чому</th></tr></thead>
+      <tbody>
+        <tr><td>Подати заявку</td><td>подати заяву</td><td>кнопка й форма на сайті</td></tr>
+        <tr><td>директорка</td><td>директор</td><td>так ліцей пише на сайті</td></tr>
+        <tr><td>ліцеїсти, ліцеїстки</td><td>школярі, діти</td><td>про старшокласників</td></tr>
+        <tr><td>академічний ліцей, 10–12 класи</td><td>економічний ліцей</td><td>стара назва, профілів більше немає</td></tr>
+        <tr><td>з 1 вересня 2027 року</td><td>з наступного навчального року</td><td>точна дата зрозуміліша</td></tr>
+        <tr><td>е-щоденник «Мрія»</td><td>електронний журнал</td><td>так називається державний сервіс</td></tr>
+        <tr><td>Дату оголосимо незабаром</td><td>вигадана дата</td><td>не обіцяємо того, чого немає</td></tr>
+      </tbody>
+    </table>
+
+    <div class="propbox" style="margin-top:24px">
+      <span class="prop">Пропозиція · затвердити</span>
+      <h3 style="font-size:1.2rem">«Ви» чи «ти»</h3>
+      <p class="note" style="margin-top:.4rem">Основне звертання — на «ви»: сайт, оголошення, листи, батьки. Але квіз уже звертається до вступника на «ти» («Який профіль твій?»), так само як і головний екран («з урахуванням твоїх вподобань»). Пропонуємо дозволити «ти» лише в квізі й дописах для учнів, а все інше писати на «ви».</p>
+    </div>
+
+    <h3 class="h3">Приклад допису в Instagram</h3>
+    <div class="grid g2">
+      <div class="card"><span class="yes">Так</span><p class="ig-cap" style="margin-top:.6rem">Ярмарок, що об’єднує 💚
+Два тижні, з 16 по 27 листопада, ліцейне самоврядування проводило благодійний ярмарок. Дякуємо всім, хто пік, купував і допомагав!
+
+#ГородищенськийЛіцей #VivatЛіцей</p></div>
+      <div class="card"><span class="no">Не так</span><p class="ig-cap" style="margin-top:.6rem;color:var(--muted)">‼️УВАГА‼️ВІДБУВСЯ БЛАГОДІЙНИЙ ЯРМАРОК🔥🔥🔥 УЧНІ АКТИВНО ДОЛУЧИЛИСЯ ДО ПРОВЕДЕННЯ ЗАХОДУ 👏👏👏🎉🎉
+#ярмарок #ліцей #учні #школа #благодійність #добро #україна</p></div>
+    </div>
+    <p class="note" style="margin-top:.8rem">Один-два емодзі, перше речення — суть. Два постійні хештеги <span class="prop">Пропозиція</span></p>
+  </div>
+</section>
+
+<!-- ===== 06 Фотостиль ===== -->
+<section class="sec" id="foto" aria-labelledby="h-foto">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">06</span><h2 id="h-foto">Фотостиль</h2><p class="sec-lead">Справжні люди й справжні події ліцею. Природне світло, живі емоції, без фільтрів і стокових картинок. Ліцей дозволив використовувати ці фото.</p></header>
+    <div class="photos">
+      <figure class="photo"><div class="ph"><img src="brandbook-img/yarmarok.jpg" alt="Ліцеїсти біля столів благодійного ярмарку" loading="lazy"></div><figcaption><b>Емоції й рух</b><span>Благодійний ярмарок, листопад 2026</span></figcaption></figure>
+      <figure class="photo"><div class="ph"><img src="brandbook-img/tradytsii.jpg" alt="Ліцеїстки з солом’яними іграшками під час подорожі" loading="lazy"></div><figcaption><b>Традиції й деталі</b><span>«Магія народних традицій», грудень 2026</span></figcaption></figure>
+      <figure class="photo"><div class="ph"><img src="brandbook-img/oskar.jpg" alt="Учасники шоу-конкурсу «ОСКАР» у костюмах у фоє" loading="lazy"></div><figcaption><b>Свята й самоврядування</b><span>Шоу-конкурс «ОСКАР», листопад 2026</span></figcaption></figure>
+      <figure class="photo"><div class="ph"><img src="brandbook-img/trening.jpg" alt="Ліцеїсти з аркушами під час тренінгу в класі" loading="lazy"></div><figcaption><b>Навчання й проєкти</b><span>Тренінг «Точка опори», 10-ті класи</span></figcaption></figure>
+      <figure class="photo"><div class="ph"><img src="brandbook-img/batareiky.jpg" alt="Ліцеїсти біля зібраних батарейок на подвір’ї" loading="lazy"></div><figcaption><b>Громада й екологія</b><span>Акція «Батарейки, здавайтеся!»</span></figcaption></figure>
+      <figure class="photo"><div class="ph"><img src="brandbook-img/pamiat.jpg" alt="Ліцеїсти біля пам’ятної композиції зі свічкою й колосками" loading="lazy"></div><figcaption><b>Пам’ятні дати — стримано</b><span>День пам’яті жертв голодоморів. Без яскравих рамок і емодзі</span></figcaption></figure>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:.7rem">Правила</h3>
+        <ul class="list">
+          <li>Фото з подій ліцею, а не з інтернету. Учні на фото — лише ті, кого ліцей дозволив публікувати.</li>
+          <li>У підписі — подія, клас і місяць. <b>Без прізвищ учнів.</b></li>
+          <li>Горизонт рівно, головне — в центрі або на третинах кадру. Не обрізати голови.</li>
+          <li>Без фільтрів, рамок і наліпок. Можна трохи підняти яскравість.</li>
+          <li>Текст — на плашці або на затемненні знизу, не на обличчях.</li>
+          <li>Формати: 4:3 і 16:10 для сайту, 1:1 і 4:5 для Instagram, 16:9 для презентацій.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:.7rem">Один кадр — різні формати</h3>
+        <div class="crops">
+          <figure><div class="ph" style="width:9rem;aspect-ratio:4/3"><img src="brandbook-img/andriia.jpg" alt="" loading="lazy"></div>4:3 · сайт</figure>
+          <figure><div class="ph" style="width:6.4rem;aspect-ratio:1"><img src="brandbook-img/andriia.jpg" alt="" loading="lazy" style="object-position:40% 50%"></div>1:1 · допис</figure>
+          <figure><div class="ph" style="width:5.4rem;aspect-ratio:4/5"><img src="brandbook-img/andriia.jpg" alt="" loading="lazy" style="object-position:45% 50%"></div>4:5 · допис</figure>
+          <figure><div class="ph" style="width:11rem;aspect-ratio:16/9"><img src="brandbook-img/andriia.jpg" alt="" loading="lazy"></div>16:9 · слайд</figure>
+        </div>
+        <p class="note" style="margin:.8rem 0 0">Свято Андрія Первозваного: групове фото добре ріжеться в будь-який формат, якщо люди стоять у центрі.</p>
+      </div>
+    </div>
+
+    <h3 class="h3">Текст на фото</h3>
+    <div class="grid g3">
+      <figure class="photo"><div class="g-text"><img src="brandbook-img/proforiientatsiia.jpg" alt="Профорієнтаційна зустріч в актовій залі" loading="lazy"><div class="plate">Майбутнє у системі МВС і поліції<small>Профорієнтація · 29 листопада</small></div></div><figcaption><span class="yes">Так</span> Текст на білій плашці, обличчя відкриті</figcaption></figure>
+      <figure class="photo"><div class="ph-bad b-text"><img src="brandbook-img/proforiientatsiia.jpg" alt="" loading="lazy"><div class="over" aria-hidden="true">Профорієнтація!!!</div></div><figcaption><span class="no">Не так</span> Яскравий текст із тінями просто на людях</figcaption></figure>
+      <figure class="photo"><div class="ph-bad b-filter"><img src="brandbook-img/yarmarok.jpg" alt="" loading="lazy"></div><figcaption><span class="no">Не так</span> Сильні фільтри й «кислотні» кольори</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 Елементи ===== -->
+<section class="sec" id="elementy" aria-labelledby="h-el">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">07</span><h2 id="h-el">Елементи</h2><p class="sec-lead">Кнопки, картки й піктограми взято з концепту сайту (<code>final-holovna.html</code>, <code>final-vstup-2027.html</code>) і перефарбовано в запропоновану палітру.</p></header>
+
+    <h3 class="h3">Кнопки</h3>
+    <div class="card">
+      <div class="demo-row">
+        <a class="btn btn-primary btn-lg" href="#elementy">Подати заявку <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-coral btn-lg" href="#elementy">Пройти квіз</a>
+        <a class="btn btn-ghost btn-lg" href="#elementy"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Розклад уроків</a>
+        <a class="link" href="#elementy">Що зміниться <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="demo-cap">Головна (зелена) · друга дія (коралова) · третя (контурна) · посилання</p>
+      <div class="demo-row" style="margin-top:16px">
+        <span class="btn btn-primary">Звичайна</span>
+        <span class="btn btn-primary is-hover">Наведення</span>
+        <span class="btn btn-primary is-focus">Фокус з клавіатури</span>
+      </div>
+      <ul class="list" style="margin-top:16px">
+        <li>Одна головна кнопка на екрані. На ній — дія дієсловом: «Подати заявку», «Пройти квіз».</li>
+        <li>Висота щонайменше 44 px, щоб легко натиснути пальцем. Кути повністю заокруглені.</li>
+        <li>Фокус з клавіатури — синя рамка 3 px (#2457D6). Її не прибирати.</li>
+      </ul>
+    </div>
+
+    <h3 class="h3">Картки й плашки</h3>
+    <div class="grid g3">
+      <article class="nc">
+        <div class="nc-ph"><img src="brandbook-img/trening.jpg" alt="Ліцеїсти під час тренінгу" loading="lazy"></div>
+        <div class="nc-b"><div class="nc-meta"><span class="nc-cat">Проєкти</span><span>22 листопада 2026</span><span class="nc-new">Нове</span></div><h4>Тренінг «Точка опори: гідність як простір безпеки»</h4><p>У межах проєкту «Стійкі вчителі — стійкі діти» для 10-х класів і педагогів.</p></div>
+      </article>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="tile"><span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><b>Розклад</b><span>Уроки й дзвінки для свого класу</span></div>
+        <div class="tile"><span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg></span><b>Заміни уроків</b><span>Що змінилося сьогодні</span></div>
+        <div class="demo-row"><span class="status">Набір до 10 класу</span><span class="ex">приклад</span><span class="ph-x">[дата]</span></div>
+      </div>
+      <article class="prof">
+        <span class="prof-ico"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></span>
+        <p class="prof-k">Група 01 · <span class="ex">приклад</span></p>
+        <h4>STEM</h4>
+        <p>Математика, природничі науки й технології — для тих, хто любить рахувати, досліджувати й конструювати.</p>
+        <ul class="pills"><li>[профіль 1]</li><li>[профіль 2]</li></ul>
+      </article>
+    </div>
+    <div class="announce" style="margin-top:16px"><div class="announce-in"><span class="announce-k">Оголошення</span><p><strong>1 вересня 2027 року</strong> наш заклад відчиняє двері як академічний ліцей — простір сучасної профільної освіти. Набір — до 10 класу.</p><a href="#elementy">Що зміниться →</a></div></div>
+    <p class="demo-cap">Новина · плитка швидкої дії · позначки «приклад» і <span class="ph-x">[заглушка]</span> · картка напряму · оголошення під шапкою (на сайті знімається з 1.09.2027 саме)</p>
+
+    <h3 class="h3">Піктограми</h3>
+    <div class="grid g2">
+      <ul class="icons" aria-label="Набір піктограм">
+        <li><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>розклад</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg>заміни</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-diary"/></svg>щоденник</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>вступ</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>спільнота</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg>STEM</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>мови</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg>суспільство</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-medal"/></svg>досягнення</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-news"/></svg>новини</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-care"/></svg>психолог</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>безпека</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>документи</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>телефон</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>адреса</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</li>
+      </ul>
+      <div class="card">
+        <div class="ico-spec">
+          <div class="ico-big"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div>
+          <ul class="list" style="flex:1 1 14rem">
+            <li>Лінійні, сітка 24×24, товщина лінії 1,8.</li>
+            <li>Кінці й кути заокруглені, без заливки.</li>
+            <li>Колір — як у тексту або зелений #0C7450. На плашці #E8F7F2 розміром 44 px.</li>
+            <li>Піктограма завжди поруч із підписом.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h3">Зірки з лого як графічний мотив</h3>
+    <p class="note">П’ять зірок над ліцеїстами — найпростіша частина лого, її легко впізнати. Зірки можна використовувати окремо: дугою, рядом, візерунком або маркером списку.</p>
+    <div class="stars-demo">
+      <div class="card"><div class="st-stage"><svg class="st-arc" viewBox="0 0 556 184" role="img" aria-label="Дуга з п’яти зірок"><use href="#stars"/></svg></div><b>Дуга</b><p class="demo-cap" style="margin-top:.2rem">Як у лого: зелена, коралова, велика зелена, коралова, зелена. Над заголовками афіш і обкладинок.</p></div>
+      <div class="card"><div class="st-stage st-stage--deep"><svg class="st-arc" viewBox="0 0 556 184" role="img" aria-label="Дуга з зірок на темному фоні" style="--sg:#A0E3CC;--sc:#E4484A"><use href="#stars"/></svg></div><b>На темному фоні</b><p class="demo-cap" style="margin-top:.2rem">Зелені зірки стають м’ятними (#A0E3CC), коралові лишаються.</p></div>
+      <div class="card"><div class="st-stage st-stage--pattern"></div><b>Візерунок</b><p class="demo-cap" style="margin-top:.2rem">Зелені зірки з прозорістю 10–20%. Фон для обкладинок, слайдів і шапок, але не під текстом.</p></div>
+      <div class="card"><div class="st-stage"><div class="divider"><svg viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg></div></div><b>Роздільник</b><p class="demo-cap" style="margin-top:.2rem">Між розділами грамоти, листа чи афіші.</p></div>
+      <div class="card"><div class="st-stage"><ul class="list" style="text-align:left"><li>Сучасне освітнє середовище</li><li>Вибір спецкурсів</li><li>Простір для талантів</li></ul></div><b>Маркер списку</b><p class="demo-cap" style="margin-top:.2rem">Зелені й коралові зірки по черзі.</p></div>
+      <div class="card spark">
+        <div class="st-stage" style="gap:10px"><span class="eyebrow">Вступ 2027</span><span class="eyebrow old">Вступ 2027</span></div>
+        <b>Мітка над заголовком <span class="prop">Пропозиція</span></b>
+        <p class="demo-cap" style="margin-top:0">Зверху — зірка з лого. Знизу — восьмикутна «іскра», як зараз на сайті. Пропонуємо замінити іскру на зірку.</p>
+      </div>
+    </div>
+    <ul class="list" style="margin-top:16px;max-width:48rem">
+      <li>Лише п’ятикутна зірка з лого. Інших зірок, іскор і сердечок не додавати.</li>
+      <li>Не більше п’яти зірок поруч. Не обертати й не розкидати хаотично.</li>
+      <li>Кольори зірок — тільки зелений, кораловий, м’ятний або білий.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 08 Застосування ===== -->
+<section class="sec" id="makety" aria-labelledby="h-mak">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">08</span><h2 id="h-mak">Застосування</h2><p class="sec-lead">Макети показують, як правила працюють разом. Імена, номери й дати в квадратних дужках — заглушки.</p></header>
+    <div class="apps">
+
+      <div class="app">
+        <div class="browser" role="img" aria-label="Макет шапки сайту з оголошенням, меню й кнопкою «Подати заявку»">
+          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">gorliceum.ck.ua</span></div>
+          <div class="sh-ann"><b>Оголошення</b><span>1 вересня 2027 року — академічний ліцей. Набір до 10 класу.</span></div>
+          <div class="sh-head">
+            <div class="sh-brand"><img src="logo/mark.svg" alt=""><div><span class="sh-name">Городищенський ліцей</span><span class="sh-sub">Ліцей Городищенської міської ради</span></div></div>
+            <ul class="sh-nav"><li>Про ліцей</li><li>Навчання</li><li class="is-on">Вступ</li><li>Життя ліцею</li><li>Підтримка</li></ul>
+            <span class="sh-ib"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span class="btn btn-primary sh-cta">Подати заявку</span>
+            <span class="sh-ib sh-burger"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></span>
+          </div>
+          <div class="sh-hero">
+            <div>
+              <span class="eyebrow">Ліцей Городищенської міської ради</span>
+              <h3>З 2027 року — <span class="hl">академічний</span> <span class="hl hl--c">ліцей</span></h3>
+              <p>Набір — до 10 класу. Три роки навчання, профіль з урахуванням вподобань і спецкурси за інтересами.</p>
+              <div class="demo-row"><span class="btn btn-primary">Вступ 2027 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="btn btn-ghost">Розклад уроків</span></div>
+            </div>
+            <div class="sh-pic"><img src="brandbook-img/yarmarok.jpg" alt="" loading="lazy"><span>Благодійний ярмарок · листопад</span></div>
+          </div>
+        </div>
+        <p class="app-cap"><b>Шапка сайту</b><span>Знак лого замість обрізаного старого банера, назва — шрифтом лого. Кнопка «Подати заявку» завжди праворуч. На телефоні меню ховається під кнопку. <span class="prop">Пропозиція</span></span></p>
+      </div>
+
+      <div class="pair-2">
+        <div class="app">
+          <div class="ig-frame">
+            <div class="ig-top"><img src="logo/mark.svg" alt="">lyceum.gorodysche<span>Городище</span></div>
+            <div class="ig ig--photo" role="img" aria-label="Макет допису з фото ярмарку й заголовком «Ярмарок, що об’єднує»">
+              <img class="ig-photo" src="brandbook-img/yarmarok.jpg" alt="" loading="lazy">
+              <div class="ig-panel">
+                <img class="ig-logo" src="logo/logo-dark-bg.svg" alt="">
+                <span class="ig-k">Життя ліцею</span>
+                <span class="ig-t">Ярмарок, що об’єднує</span>
+                <span class="ig-d">16–27 листопада · благодійний ярмарок ліцейного самоврядування</span>
+              </div>
+            </div>
+            <p class="ig-foot"><b>lyceum.gorodysche</b> Ярмарок, що об’єднує 💚 Дякуємо всім, хто пік, купував і допомагав!</p>
+          </div>
+          <p class="app-cap"><b>Допис в Instagram: фото</b><span>1080×1080. Фото зверху без тексту, щоб не закривати обличчя. Унизу плашка глибокого зеленого кольору із заголовком шрифтом лого, лого з облямівкою — на межі фото й плашки.</span></p>
+        </div>
+        <div class="app">
+          <div class="ig-frame">
+            <div class="ig-top"><img src="logo/mark.svg" alt="">lyceum.gorodysche<span>Городище</span></div>
+            <div class="ig ig--green" role="img" aria-label="Макет текстового допису «Набір до 10 класу» на зеленому фоні">
+              <div class="ig-in">
+                <img class="ig-logo" src="logo/logo-dark-bg.svg" alt="">
+                <svg class="ig-stars" viewBox="0 0 556 184" aria-hidden="true" style="--sg:#fff;--sc:#161F36"><use href="#stars"/></svg>
+                <span class="ig-big">Набір до 10&nbsp;класу</span>
+                <span class="ig-sub">З 1 вересня 2027 року — академічний ліцей, 10–12 класи</span>
+                <span class="ig-plate">Подати заявку — посилання в профілі <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </div>
+            </div>
+            <p class="ig-foot"><b>lyceum.gorodysche</b> Набір — до 10 класу. Профілі ще визначаємо, а напрям можна обрати вже зараз у квізі на сайті.</p>
+          </div>
+          <p class="app-cap"><b>Допис в Instagram: оголошення</b><span>Фон — зелений лого, текст темно-синій (<span data-cr="#161F36/#11A673"></span>). Білий тут лише на плашці.</span></p>
+        </div>
+      </div>
+
+      <div class="pair-2">
+        <div class="app">
+          <div class="af paper" role="img" aria-label="Макет афіші А4 «Академічний ліцей з 1 вересня 2027 року»">
+            <div class="af-top"><img src="logo/logo-dark-bg.svg" alt=""><div class="af-name">Городищенський ліцей<small>Ліцей Городищенської міської ради Черкаської області</small></div></div>
+            <div class="af-body">
+              <svg class="af-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg>
+              <span class="af-k">Вступ 2027 · набір до 10 класу</span>
+              <span class="af-h">З 1 вересня 2027 — <span>академічний ліцей</span></span>
+              <span class="af-sub">Простір сучасної профільної освіти. Три роки навчання: 10–12 класи.</span>
+              <ul class="af-list">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Вибір профілю з урахуванням вподобань ліцеїстів</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Поглиблене вивчення ключових предметів</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Вибір спецкурсів за власними інтересами</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Сучасне освітнє середовище</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Атмосфера поваги й академічної свободи</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Простір для розвитку талантів та активності</li>
+              </ul>
+              <div class="af-row"><span class="af-cta">Подати заявку</span><div class="af-od"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>День відкритих дверей: дату оголосимо незабаром</span></div></div>
+              <div class="af-foot">
+                <span class="af-qr">QR<br>сайт</span><span class="af-qr">QR<br>Instagram</span>
+                <span class="af-contacts"><b>+38 (067) 787 38 10</b><br>вул. Володимира Мономаха, 3-А, 3-й поверх<br>м. Городище</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-cap"><b>Афіша, А4</b><span>Той самий зміст, що на теперішній афіші. Шапка глибокого зеленого кольору, дуга зірок, одна коралова кнопка, QR-коди — заглушки.</span></p>
+        </div>
+        <div class="app">
+          <div class="af-old paper"><img src="brandbook-img/afisha.jpg" alt="Теперішня афіша ліцею «Академічний ліцей» з білим фоном, зеленими й кораловими плашками" loading="lazy"></div>
+          <p class="app-cap"><b>Для порівняння: теперішня афіша</b><span>Зміст той самий, але більше кольорів, рамок і розмірів шрифту. У новій версії лишилося два шрифти й три кольори.</span></p>
+        </div>
+      </div>
+
+      <div class="app">
+        <div class="gr paper" role="img" aria-label="Макет грамоти А4 альбомної з лого, зірками й заглушками для імені">
+          <svg class="gr-corner" style="top:4.6cqw;left:4.6cqw" viewBox="0 0 102 98" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="gr-corner" style="top:4.6cqw;right:4.6cqw" viewBox="0 0 102 98" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="gr-corner" style="bottom:4.6cqw;left:4.6cqw" viewBox="0 0 102 98" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="gr-corner" style="bottom:4.6cqw;right:4.6cqw" viewBox="0 0 102 98" aria-hidden="true"><use href="#star"/></svg>
+          <div class="gr-in">
+            <img src="logo/logo.svg" alt="">
+            <span class="gr-t">ГРАМОТА</span>
+            <span class="gr-l">нагороджується</span>
+            <span class="gr-name">[Ім’я та прізвище]</span>
+            <span class="gr-for">учениця (учень) [клас] Городищенського ліцею<br>за [досягнення: місце, конкурс або олімпіада, етап]</span>
+            <svg class="gr-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg>
+            <div class="gr-sign"><div>Директорка<span></span>[ініціали, прізвище]</div><div>м. Городище<br>[дата]</div></div>
+          </div>
+        </div>
+        <p class="app-cap"><b>Грамота, А4 альбомна</b><span>Повне лого вгорі, подвійна рамка зеленого й глибокого зеленого, зірки в кутах. Ім’я — шрифтом лого.</span></p>
+      </div>
+
+      <div class="pair-2">
+        <div class="app">
+          <div class="bl paper" role="img" aria-label="Макет бланка листа А4 з лого, реквізитами й заглушками">
+            <div class="bl-head"><img src="logo/logo.svg" alt=""><div class="bl-name">Городищенський ліцей<small>Городищенської міської ради Черкаської області</small></div></div>
+            <div class="bl-rule"><svg viewBox="0 0 102 98" aria-hidden="true"><use href="#star"/></svg></div>
+            <div class="bl-req">вул. Володимира Мономаха, 3-А, м. Городище, Черкаська обл., 19502<br>+38 (067) 787 38 10 · gorodische_liceu@ukr.net · gorliceum.ck.ua<br>Код ЄДРПОУ [заглушка]</div>
+            <div class="bl-meta"><span>№ ______ від ________</span><span>На № ______ від ________</span></div>
+            <div class="bl-to">[Посада адресата]<br>[Назва установи]<br>[Ініціали, прізвище]</div>
+            <div class="bl-subj">Про [тема листа]</div>
+            <div class="bl-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="bl-sign"><span style="width:auto;border:0;margin:0">Директорка</span><span></span><span style="width:auto;border:0;margin:0">[ініціали, прізвище]</span></div>
+            <div class="bl-foot"><span>Городищенський ліцей · з 2003 року</span><svg viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg></div>
+          </div>
+          <p class="app-cap"><b>Бланк листа, А4</b><span>Знак і назва ліворуч, зелена лінія з кораловою зіркою, реквізити дрібним сірим. Текст листа — Manrope або Arial 12 pt.</span></p>
+        </div>
+        <div class="stack">
+          <div class="app">
+            <div class="badges paper" style="padding:24px 12px;border-radius:22px;background:var(--surface-2)">
+              <div class="bd paper" role="img" aria-label="Макет бейджа педагога"><span class="bd-slot"></span><img src="logo/mark.svg" alt=""><span class="bd-name">[Ім’я]<br>[Прізвище]</span><span class="bd-role">[посада, предмет]</span><svg class="bd-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg><span class="bd-band">Педагог</span></div>
+              <div class="bd bd--c paper" role="img" aria-label="Макет бейджа гостя"><span class="bd-slot"></span><img src="logo/mark.svg" alt=""><span class="bd-name">[Ім’я]<br>[Прізвище]</span><span class="bd-role">День відкритих дверей</span><svg class="bd-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg><span class="bd-band">Гість</span></div>
+              <div class="bd bd--n paper" role="img" aria-label="Макет бейджа учнівського самоврядування"><span class="bd-slot"></span><img src="logo/mark.svg" alt=""><span class="bd-name">[Ім’я]<br>[Прізвище]</span><span class="bd-role">Ліцейна республіка</span><svg class="bd-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg><span class="bd-band">Самоврядування</span></div>
+            </div>
+            <p class="app-cap"><b>Бейджі, 54×86 мм</b><span>Колір смуги показує роль: зелений — педагоги, кораловий — гості, темно-синій — самоврядування.</span></p>
+          </div>
+          <div class="app">
+            <div class="mail" role="img" aria-label="Макет листа з підписом ліцею">
+              <div class="mail-h"><b>Тема:</b> Документи для вступу до 10 класу<br><b>Від:</b> [Ім’я Прізвище] &lt;gorodische_liceu@ukr.net&gt;</div>
+              <div class="mail-b">
+                Добрий день!<br>Надсилаємо перелік документів для вступу до 10 класу. Якщо будуть питання, телефонуйте.<br><br>З повагою,
+                <table class="sig" role="presentation"><tr>
+                  <td><img src="logo/mark-128.png" width="56" height="56" alt="Лого ліцею"></td>
+                  <td><b>[Ім’я Прізвище]</b>[посада]<br><span class="org">Городищенський ліцей</span><br>+38 (067) 787 38 10 · <a href="#makety">gorliceum.ck.ua</a><br>Instagram: lyceum.gorodysche</td>
+                </tr></table>
+              </div>
+            </div>
+            <p class="app-cap"><b>Підпис e-mail</b><span>Знак PNG 128 px, показаний у 56 px (поштові програми не показують SVG). Шрифт Arial, бо листи не завантажують інших шрифтів. Без цитат і банерів.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pair-2">
+        <div class="app">
+          <div class="pr paper" role="img" aria-label="Макет обкладинки презентації «Академічний ліцей з 2027 року: що зміниться»">
+            <div class="pr-in">
+              <img class="pr-logo" src="logo/logo-dark-bg.svg" alt="">
+              <svg class="pr-stars" viewBox="0 0 556 184" aria-hidden="true" style="--sg:#A0E3CC"><use href="#stars"/></svg>
+              <span class="pr-k">Батьківські збори · [дата]</span>
+              <span class="pr-t">Академічний ліцей з 2027 року: що зміниться</span>
+              <span class="pr-s">Набір до 10 класу, три групи профілів, спецкурси за інтересами</span>
+              <span class="pr-foot">Городищенський ліцей · gorliceum.ck.ua</span>
+            </div>
+          </div>
+          <p class="app-cap"><b>Обкладинка презентації, 16:9</b><span>Глибокий зелений фон із ледь помітним візерунком зірок, лого з облямівкою, заголовок шрифтом лого. Слайди далі — на світлому фоні.</span></p>
+        </div>
+        <div class="app">
+          <div class="ps paper" role="img" aria-label="Макет внутрішнього слайда «Профілі з трьох груп на вибір»">
+            <div class="ps-in">
+              <span class="ps-k">Що зміниться</span>
+              <span class="ps-t">Профілі з трьох груп на вибір</span>
+              <div class="ps-cols">
+                <div class="ps-col"><i><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></i><b>STEM</b><span>Математика, природничі науки й технології</span></div>
+                <div class="ps-col"><i><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></i><b>Мовно-літературна</b><span>Українська та іноземні мови, література</span></div>
+                <div class="ps-col"><i><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg></i><b>Соціально-гуманітарна</b><span>Історія, право, економіка й суспільство</span></div>
+              </div>
+              <span class="ps-note">Конкретні профілі ще визначаємо — це приклад групування.</span>
+              <div class="ps-foot"><img src="logo/mark.svg" alt=""><span>Городищенський ліцей</span><span>2</span></div>
+            </div>
+          </div>
+          <p class="app-cap"><b>Слайд усередині, 16:9</b><span>Світлий фон, заголовок Manrope, мітка із зіркою, знак лого й номер сторінки внизу.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 Що затвердити ===== -->
+<section class="sec" id="zatverdyty" aria-labelledby="h-zat">
+  <div class="wrap">
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">09</span><h2 id="h-zat">Що затвердити</h2><p class="sec-lead">Брендбук — прототип. Ось рішення, які треба ухвалити разом із ліцеєм. Лого вже затверджено.</p></header>
+    <ol class="todo">
+      <li><b>Зелена палітра</b><span>Зелений лого #11A673 — фірмовий, #0C7450 — для тексту й кнопок, #0A3828 — для футера й обкладинок. Замість теперішніх #1F8A3B і #17663A.</span></li>
+      <li><b>Колір тексту</b><span>Темно-синій з лого #161F36 замість майже чорного #1B1F1C.</span></li>
+      <li><b>Темна тема</b><span>На темно-синьому (#11182A) чи лишити темно-зелену, як зараз.</span></li>
+      <li><b>Шапка сайту</b><span>Знак лого й назва шрифтом лого замість обрізаного старого банера.</span></li>
+      <li><b>Зірка з лого в мітках</b><span>Замість восьмикутної «іскри» над заголовками.</span></li>
+      <li><b>«Ви» і «ти»</b><span>«Ви» скрізь, «ти» — лише в квізі й дописах для учнів.</span></li>
+      <li><b>Цінності й опис</b><span>П’ять цінностей і речення «простір сучасної профільної освіти, де старшокласники обирають свій шлях…».</span></li>
+      <li><b>Хештеги</b><span>#ГородищенськийЛіцей і #VivatЛіцей як постійні.</span></li>
+      <li><b>Шрифт для документів</b><span>Manrope (треба встановити на комп’ютери) або Arial.</span></li>
+      <li><b>Друк</b><span>Кольори CMYK і Pantone — з друкарнею за пробним відбитком.</span></li>
+    </ol>
+    <p class="note" style="margin-top:1rem">Після затвердження нові кольори й шрифти треба внести в шаблон сайту (<code>joomla-local/src/tpl_gorliceum</code>). Це робить чат, який веде шаблон. У цьому прототипі шаблон не змінено.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 0.1 · 8 грудня 2026</span></div></div>
+    <p><span class="proto-k">Прототип</span>Потребує затвердження ліцеєм. Це не офіційний документ ліцею.</p>
+    <p>Джерела: <code>brand/logo.html</code> і файли <code>brand/logo/</code>, концепт сайту (<code>final-holovna.html</code>, <code>final-vstup-2027.html</code>), факти з <code>CONTENT.md</code>. Фото — з подій ліцею, використано з його дозволу, імен учнів немає. Легкі копії фото робить <code>python -I brand/make_brandbook_img.py</code>.</p>
+    <p>Шрифти: Sofia Sans Semi Condensed (локально, <code>brand_raw/fonts/</code>) і Manrope (Google Fonts), обидва SIL Open Font License.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Контраст за WCAG 2.x
+  function lin(c){c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+  function lum(h){h=h.replace('#','');return 0.2126*lin(parseInt(h.substr(0,2),16))+0.7152*lin(parseInt(h.substr(2,2),16))+0.0722*lin(parseInt(h.substr(4,2),16))}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+  function fmt(r){return (Math.floor(r*100)/100).toFixed(2).replace('.',',')+':1'}
+
+  document.querySelectorAll('[data-cr]').forEach(function(el){
+    var p=el.getAttribute('data-cr').split('/');el.textContent=fmt(ratio(p[0],p[1]));
+  });
+
+  document.querySelectorAll('.pair').forEach(function(li){
+    var fg=li.dataset.fg,bg=li.dataset.bg,r=ratio(fg,bg);
+    var s=document.createElement('span');s.className='pair-s';s.style.color=fg;s.style.background=bg;s.textContent='Аа';s.setAttribute('aria-hidden','true');
+    var rr=document.createElement('span');rr.className='pair-r';rr.textContent=fmt(r);
+    var v=document.createElement('span');v.className='pair-v';
+    function b(cls,t){var e=document.createElement('span');e.className='badge '+cls;e.textContent=t;v.appendChild(e)}
+    if(r>=7){b('badge--aaa','AAA: будь-який текст')}
+    else if(r>=4.5){b('badge--aa','AA: будь-який текст')}
+    else if(r>=3){b('badge--large','Лише великий текст і значки')}
+    else{b('badge--no','Не для тексту')}
+    li.insertBefore(s,li.firstChild);li.appendChild(rr);li.appendChild(v);
+  });
+
+  // Копіювати код кольору
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('is-on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('is-on')},1800)}
+  document.querySelectorAll('.sw[data-hex]').forEach(function(btn){
+    var hex=btn.dataset.hex;btn.setAttribute('aria-label',btn.querySelector('b').textContent+', '+hex+'. Скопіювати код');
+    btn.addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(hex).then(function(){say('Скопійовано '+hex)},function(){say(hex)})}else{say(hex)}
+    });
+  });
+
+  // Підсвічування розділу в меню
+  var links=[].slice.call(document.querySelectorAll('.top-nav a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('is-on',on);if(on){a.setAttribute('aria-current','true');var n=a.closest('.top-nav'),nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<nr.left||ar.right>nr.right-24){n.scrollBy({left:ar.left-nr.left-12})}}else{a.removeAttribute('aria-current')}})}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
