@@ -134,6 +134,15 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin
 .m1 .nowcard em{font-style:normal;display:block;opacity:.85}
 .m1 .nowcard b{display:block;font-size:13px}
 .final .m2 .row{bottom:14px}
+/* brandbook link */
+.bb{margin-top:20px;display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 22px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s}
+.bb:hover{transform:translateY(-2px)}
+.bb img{width:64px;height:64px;flex:none}
+.bb .t{flex:1 1 300px;display:grid;gap:4px}
+.bb .tag{font-size:13px;font-weight:700;color:var(--green-ink);text-transform:uppercase;letter-spacing:.06em}
+.bb b{font-size:19px;letter-spacing:-.01em}
+.bb .t span:last-child{color:var(--ink-2)}
+.bb .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid var(--green);color:var(--green-ink);font-weight:700;padding:0 18px}
 
 /* recommendation */
 .reco{margin-top:24px;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 25%,transparent);border-radius:22px;padding:22px 24px;display:grid;gap:10px}
@@ -271,6 +280,15 @@ footer p{margin:4px 0;max-width:80ch}
         </div>
       </a>
     </div>
+    <a class="bb" href="brand/brandbook.html">
+      <img src="brand/logo/mark.svg" alt="" width="64" height="64">
+      <span class="t">
+        <span class="tag">Брендбук · прототип</span>
+        <b>Лого, кольори, шрифти й готові макети</b>
+        <span>Як ліцей виглядає на сайті, в Instagram, на афішах і в документах. Потребує затвердження ліцеєм.</span>
+      </span>
+      <span class="go">Відкрити брендбук <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 </section>
 
