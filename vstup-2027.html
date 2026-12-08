@@ -794,6 +794,7 @@ html.hc .split-l{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,tra
 .res-list b{padding-top:.15rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .res-note{margin-top:1rem;padding:.75rem .9rem;border-radius:14px;background:var(--surface-2);font-size:.9rem;font-weight:600}
 html.hc .res-note{border:2px solid var(--ink)}
+.res-close{margin-top:.75rem;padding-left:.8rem;border-left:3px solid var(--coral);font-size:.95rem;font-weight:600;color:var(--ink-2)}
 
 /* why the lyceum */
 .v-adv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -1074,7 +1075,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
         <svg class="i i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
         <svg class="i i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
       </button>
-      <a class="btn btn-coral header-cta" href="#zaiava">Подати заяву</a>
+      <a class="btn btn-coral header-cta" href="#zaiava">Подати заявку</a>
       <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Меню">
         <svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
       </button>
@@ -1103,7 +1104,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
       <a href="#contacts">Контакти</a>
     </div>
     <div class="sheet-foot">
-      <a class="btn btn-coral btn-lg btn-block" href="#zaiava">Подати заяву</a>
+      <a class="btn btn-coral btn-lg btn-block" href="#zaiava">Подати заявку</a>
       <button class="switch theme-toggle" type="button" aria-pressed="false"><span class="switch-track" aria-hidden="true"></span>Темна тема</button>
     </div>
   </div>
@@ -1148,7 +1149,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
           <h1 class="hero-title" id="hero-title">Вступ <span class="hl hl--coral">2027</span> — до <span class="hl">академічного ліцею</span></h1>
           <p class="hero-lead">Набір — до <b>10 класу</b>, після 9-го. 1 вересня 2027 року ліцей відчиняє двері як <b>академічний ліцей</b> — простір сучасної профільної освіти: три роки навчання, профіль з урахуванням твоїх вподобань і спецкурси за власними інтересами.</p>
           <div class="hero-cta">
-            <a class="btn btn-coral btn-lg" href="#zaiava">Подати заяву <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-coral btn-lg" href="#zaiava">Подати заявку <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost btn-lg" href="#kviz">Пройти квіз</a>
           </div>
         </div>
@@ -1171,7 +1172,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
           <li><a class="chip" href="#yak-vstupyty">Як вступити</a></li>
           <li><a class="chip" href="#dokumenty">Документи</a></li>
           <li><a class="chip" href="#faq">Питання</a></li>
-          <li><a class="chip" href="#zaiava">Заява</a></li>
+          <li><a class="chip" href="#zaiava">Заявка</a></li>
         </ul>
       </nav>
     </div>
@@ -1316,11 +1317,11 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
         <div class="sec-head">
           <p class="eyebrow">Квіз</p>
           <h2 id="kviz-title">Який профіль твій?</h2>
-          <p class="sec-lead">Шість питань — і стане зрозуміліше, яка група профілів тобі ближча: STEM, мовно-літературна чи соціально-гуманітарна.</p>
+          <p class="sec-lead">Десять питань — про уроки, вільний час, роботу в команді й мрії. Так точніше видно, яка група профілів тобі ближча: STEM, мовно-літературна чи соціально-гуманітарна.</p>
         </div>
         <ul class="tick-list">
           <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Без оцінок і без правильних відповідей</span></li>
-          <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>3 варіанти відповіді на кожне питання</span></li>
+          <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>3 варіанти відповіді на кожне питання, близько 3 хвилин</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Результат: одна з трьох груп профілів або кілька</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Напрям одразу підставиться у форму заявки</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Відповіді ніде не зберігаються</span></li>
@@ -1329,8 +1330,8 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
 
       <div class="card quiz" id="quiz">
         <div class="quiz-top">
-          <p class="quiz-step" id="q-step">Питання 1 / 6</p>
-          <div class="progress quiz-bar" id="q-bar" role="progressbar" aria-label="Прогрес квізу" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Відповідей: 0 з 6"><span id="q-fill"></span></div>
+          <p class="quiz-step" id="q-step">Питання 1 / 10</p>
+          <div class="progress quiz-bar" id="q-bar" role="progressbar" aria-label="Прогрес квізу" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="Відповідей: 0 з 10"><span id="q-fill"></span></div>
         </div>
         <form class="q-form" id="q-form" novalidate>
           <h3 class="q-text" id="q-text" tabindex="-1">Що ти відкриєш першим у стрічці новин?</h3>
@@ -1348,10 +1349,11 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
           <p class="res-lead" id="res-lead"></p>
           <div class="split" aria-hidden="true"><span class="split-e" id="split-s" style="width:34%"></span><span class="split-m" id="split-m" style="width:33%"></span><span class="split-l" id="split-h" style="width:33%"></span></div>
           <p class="split-legend"><span id="split-s-t">STEM — 34%</span><span id="split-m-t">Мови — 33%</span><span id="split-h-t">Суспільство — 33%</span></p>
+          <p class="res-close" id="res-close" hidden></p>
           <ul class="res-list" id="res-list"></ul>
           <p class="res-note">Набір — до 10 класу. Квіз — лише орієнтир: остаточний вибір за тобою, а 10 клас — адаптаційний, щоб спробувати різне.</p>
           <div class="btn-row">
-            <button class="btn btn-coral" id="q-apply" type="button">Подати заяву <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn-coral" id="q-apply" type="button">Подати заявку <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
             <button class="btn btn-ghost" id="q-restart" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Пройти ще раз</button>
           </div>
         </div>
@@ -1441,7 +1443,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
           <a class="link" href="#kviz">До квізу <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="v-step">
-          <h3>Подати заяву</h3>
+          <h3>Подати заявку</h3>
           <p>Заяву на ім’я директорки подає один із батьків (законних представників). Попередню заявку можна залишити просто на цій сторінці.</p>
           <p class="when"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Коли: <span class="ph-x" title="Заглушка: дату не оголошено">[дата]</span> — <span class="ph-x" title="Заглушка: дату не оголошено">[дата]</span></p>
           <a class="link" href="#zaiava">Залишити заявку <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
@@ -1557,12 +1559,12 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
     </div>
   </section>
 
-  <!-- 8. Заява -->
+  <!-- 8. Заявка -->
   <section class="section v-apply" id="zaiava" aria-labelledby="zaiava-title">
     <div class="wrap apply-grid">
       <div class="apply-copy">
-        <p class="eyebrow">Заява</p>
-        <h2 class="apply-title" id="zaiava-title" tabindex="-1">Подати заяву</h2>
+        <p class="eyebrow">Заявка</p>
+        <h2 class="apply-title" id="zaiava-title" tabindex="-1">Подати заявку</h2>
         <p class="apply-lead">Попередня заявка — щоб ліцей зв’язався з вами щодо вступу. Офіційну заяву подають у ліцеї разом із документами.</p>
         <ul class="tick-list">
           <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Лише контакт одного з батьків — без даних дитини</span></li>
@@ -1771,7 +1773,7 @@ const IA = [
     { t: 'Як вступити', d: 'Кроки вступу й День відкритих дверей', href: '#yak-vstupyty', kw: 'вступ прийом набір кроки день відкритих дверей екскурсія 10 клас після 9 класу' },
     { t: 'Умови і документи', d: 'Хто може вступити і що підготувати', href: '#dokumenty', kw: 'вступ прийом документи умови перелік' },
     { t: 'Питання й відповіді', d: 'Найчастіші запитання вступників і батьків', href: '#faq', kw: 'faq запитання питання відповіді' },
-    { t: 'Подати заяву', d: 'Заява на вступ до ліцею', href: '#zaiava', kw: 'заява подати вступ реєстрація форма' }
+    { t: 'Подати заявку', d: 'Заявка на вступ до ліцею', href: '#zaiava', kw: 'заявка заява подати вступ реєстрація форма' }
   ] },
   { id: 'life', title: 'Життя ліцею', href: 'index.html#news', lead: 'Новини, проєкти, самоврядування й спільноти.', links: [
     { t: 'Новини', d: 'Події, свята й конкурси', href: 'index.html#news', kw: 'новини події заходи' },
@@ -2320,33 +2322,55 @@ const curAcc = D.getElementById('ab-admission');
 if (curAcc) curAcc.parentNode.classList.add('is-current');
 
 /* ---------- Quiz data ---------- */
-/* every answer gives points to one group: s = STEM, m = мовно-літературні, h = соціально-гуманітарні */
+/* 10 questions, each from a different angle: interests, school subjects, tasks, homework, arguing, teamwork,
+   clubs, free-time reading, projects, career. Every answer gives 2 points to one group:
+   s = STEM, m = мовно-літературні, h = соціально-гуманітарні. Max per group: 20 points.
+   The answer order changes from question to question and is balanced: each letter (А, Б, В) leads to every
+   group 3 or 4 times, so clicking the same letter every time gives an almost even split, not one group. */
 const QUIZ = [
   { q: 'Що ти відкриєш першим у стрічці новин?', a: [
     { t: 'Нові відкриття науки й технологій', s: 2, m: 0, h: 0 },
     { t: 'Відгук на книжку чи фільм або цікавий факт про мови', s: 0, m: 2, h: 0 },
     { t: 'Новини про суспільство, історію чи нові закони', s: 0, m: 0, h: 2 } ] },
+  { q: 'Який предмет дається тобі найлегше?', a: [
+    { t: 'Українська, література чи іноземна мова', s: 0, m: 2, h: 0 },
+    { t: 'Історія, географія чи правознавство', s: 0, m: 0, h: 2 },
+    { t: 'Математика, фізика чи інформатика', s: 2, m: 0, h: 0 } ] },
   { q: 'Яка задача тобі до смаку?', a: [
     { t: 'Розібратися, як працює механізм чи програма', s: 2, m: 0, h: 0 },
-    { t: 'Написати текст, який читатимуть із задоволенням', s: 0, m: 2, h: 0 },
-    { t: 'Скласти правила, які всі вважатимуть чесними', s: 0, m: 0, h: 2 } ] },
-  { q: 'Який предмет дається найлегше?', a: [
-    { t: 'Математика, фізика чи інформатика', s: 2, m: 0, h: 0 },
-    { t: 'Українська, література чи іноземна мова', s: 0, m: 2, h: 0 },
-    { t: 'Історія, географія чи правознавство', s: 0, m: 0, h: 2 } ] },
+    { t: 'Скласти правила, які всі вважатимуть чесними', s: 0, m: 0, h: 2 },
+    { t: 'Написати текст, який читатимуть із задоволенням', s: 0, m: 2, h: 0 } ] },
+  { q: 'Яке домашнє завдання ти зробиш навіть без оцінки?', a: [
+    { t: 'Підготувати доповідь про історичну подію чи суперечливе питання', s: 0, m: 0, h: 2 },
+    { t: 'Розв’язати складну задачу чи провести дослід удома', s: 2, m: 0, h: 0 },
+    { t: 'Написати есе або перекласти улюблену пісню', s: 0, m: 2, h: 0 } ] },
+  { q: 'Ви з другом сперечаєтеся. Як ти його переконаєш?', a: [
+    { t: 'Знайду влучні слова й яскраве порівняння', s: 0, m: 2, h: 0 },
+    { t: 'Покажу цифри, факти й перевірені дані', s: 2, m: 0, h: 0 },
+    { t: 'Нагадаю правила, закони чи історичні приклади', s: 0, m: 0, h: 2 } ] },
   { q: 'Ліцейний благодійний ярмарок. Твоя роль?', a: [
     { t: 'Рахую виручку й веду таблицю продажів', s: 2, m: 0, h: 0 },
     { t: 'Пишу оголошення й веду сторінку ярмарку', s: 0, m: 2, h: 0 },
     { t: 'Домовляюся з учасниками й стежу, щоб усе було за правилами', s: 0, m: 0, h: 2 } ] },
   { q: 'Куди підеш після уроків?', a: [
-    { t: 'На LEGO-робототехніку або в STEM-кабінет', s: 2, m: 0, h: 0 },
+    { t: 'На засідання суду честі Ліцейної республіки', s: 0, m: 0, h: 2 },
     { t: 'У Євроклуб або на проєкт eTwinning з однолітками з інших країн', s: 0, m: 2, h: 0 },
-    { t: 'На засідання суду честі Ліцейної республіки', s: 0, m: 0, h: 2 } ] },
+    { t: 'На LEGO-робототехніку або в STEM-кабінет', s: 2, m: 0, h: 0 } ] },
+  { q: 'Що обереш на вихідні?', a: [
+    { t: 'Роман, вірші або серіал мовою оригіналу', s: 0, m: 2, h: 0 },
+    { t: 'Документальний фільм про історію, економіку чи політику', s: 0, m: 0, h: 2 },
+    { t: 'Науково-популярне відео про космос, тіло людини чи штучний інтелект', s: 2, m: 0, h: 0 } ] },
+  { q: 'Ліцей готує проєкт на конкурс. За що візьмешся?', a: [
+    { t: 'Проведу опитування й підготую пропозиції для громади', s: 0, m: 0, h: 2 },
+    { t: 'Зберу модель, прилад чи застосунок', s: 2, m: 0, h: 0 },
+    { t: 'Напишу сценарій і тексти, перекладу листи партнерам', s: 0, m: 2, h: 0 } ] },
   { q: 'Ким бачиш себе через десять років?', a: [
     { t: 'Інженер, програміст, лікар чи науковець', s: 2, m: 0, h: 0 },
     { t: 'Журналіст, перекладач, письменник чи вчитель мов', s: 0, m: 2, h: 0 },
     { t: 'Юрист, економіст, державний службовець чи громадський діяч', s: 0, m: 0, h: 2 } ] }
 ];
+/* groups named in the "almost equal" note of the result */
+const GROUP_NAME = { stem: 'STEM', lang: 'мовно-літературні профілі', soc: 'соціально-гуманітарні профілі' };
 const RESULTS = {
   stem: { title: 'STEM-профілі', lead: 'Тобі ближчі цифри, досліди й технології.', list: [
     ['Можливі профілі', 'математичний, інформаційно-технологічний, природничий (приклади)'],
@@ -2470,7 +2494,7 @@ $('#form-again').addEventListener('click', () => {
 /* ---------- Quiz «Який профіль твій?» ---------- */
 const qForm = $('#q-form'), qText = $('#q-text'), qOpts = $('#q-opts'), qHint = $('#q-hint'), qBack = $('#q-back');
 const qNextLabel = $('#q-next-label'), qStep = $('#q-step'), qBar = $('#q-bar'), qFill = $('#q-fill');
-const qRes = $('#q-result'), resTitle = $('#res-title'), resLead = $('#res-lead'), resList = $('#res-list');
+const qRes = $('#q-result'), resTitle = $('#res-title'), resLead = $('#res-lead'), resList = $('#res-list'), resClose = $('#res-close');
 const KEYS = ['А', 'Б', 'В'];
 let qi = 0, lastResult = 'mix';
 const answers = QUIZ.map(() => null);
@@ -2478,6 +2502,7 @@ const answers = QUIZ.map(() => null);
 function setBar() {
   const n = answers.filter(a => a !== null).length;
   qFill.style.width = (n / QUIZ.length * 100) + '%';
+  qBar.setAttribute('aria-valuemax', String(QUIZ.length));
   qBar.setAttribute('aria-valuenow', String(n));
   qBar.setAttribute('aria-valuetext', 'Відповідей: ' + n + ' з ' + QUIZ.length);
 }
@@ -2514,6 +2539,20 @@ function showResult() {
   const r = RESULTS[lastResult];
   resTitle.textContent = r.title;
   resLead.textContent = r.lead;
+  /* a clear leader, but the next group is only one answer (2 points) behind; or a tie: name the tied groups */
+  const pct = { stem: ps, lang: pm, soc: ph };
+  const ranked = [['stem', s], ['lang', m], ['soc', h]].sort((x, y) => y[1] - x[1]);
+  const near = ranked.slice(1).filter(g => top - g[1] <= 2);
+  const named = g => GROUP_NAME[g[0]] + ' (' + pct[g[0]] + '%)';
+  let close = '';
+  if (lastResult === 'mix' && leaders.length === 2) {
+    close = 'Порівну: ' + GROUP_NAME[leaders[0][0]] + ' і ' + GROUP_NAME[leaders[1][0]] + ' — по ' + pct[leaders[0][0]] + '%.';
+  } else if (lastResult !== 'mix' && near.length) {
+    close = 'Майже нарівні — ' + near.map(named).join(' і ') + ': лише на одну відповідь менше. Варто придивитися до '
+      + (near.length === 1 ? 'обох напрямів.' : 'всіх трьох напрямів.');
+  }
+  resClose.textContent = close;
+  resClose.hidden = close === '';
   resList.innerHTML = r.list.map(row => `<li><b>${esc(row[0])}</b><span>${esc(row[1])}</span></li>`).join('');
   $('#split-s').style.width = ps + '%';
   $('#split-m').style.width = pm + '%';
