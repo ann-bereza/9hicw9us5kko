@@ -16,12 +16,14 @@
 function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(p&&p.classList)p.classList.add('is-fallback');img.style.display='none';}
 </script>
 <style>
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;font-display:swap;src:url(brand/fonts/sofia-sans-semi-condensed-cyrillic-600-normal.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;font-display:swap;src:url(brand/fonts/sofia-sans-semi-condensed-latin-600-normal.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
 /* ===== Tokens ===== */
 :root{
   --bg:#faf8f3;--surface:#fff;--surface-2:#f3efe5;--band:#f2eee4;
   --ink:#161f36;--ink-2:#2e3650;--muted:#555d6e;--line:#e6e0d2;--line-strong:#d2c9b5;
   --green:#0c7450;--green-hover:#095d40;--on-green:#fff;--green-soft:#e8f7f2;--green-hl:#c6ecdf;--brand:#11a673;
-  --coral:#c8323a;--coral-hover:#a9262e;--on-coral:#fff;--coral-soft:#fbe8e3;--coral-ink:#a8242c;--coral-hl:#f8d4ca;
+  --coral:#bf3a3d;--coral-hover:#a32f32;--on-coral:#fff;--coral-soft:#fce9e7;--coral-ink:#a8242c;--coral-hl:#f8d4ca;
   --sand:#f4ebd8;--law-ink:#7f5310;
   --focus:#2457d6;
   --ph-bg:#fff3cf;--ph-ink:#5f4300;--ph-line:#c9a646;
@@ -169,7 +171,7 @@ html.hc .btn-primary,html.hc .btn-coral{border-color:var(--ink)}
 .logo-mono::after{content:"";position:absolute;top:8%;right:8%;width:26%;height:26%;background:#d9363e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .logo.is-fallback .logo-mono{display:grid}
 .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.12}
-.brand-name{font-weight:800;font-size:min(1.05rem,4.3vw);letter-spacing:-.015em}
+.brand-name{font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:min(1.3rem,4.9vw);line-height:1.05;letter-spacing:.005em}
 .brand-sub{font-size:.74rem;color:var(--muted);font-weight:600;margin-top:3px;white-space:nowrap}
 @media (max-width:479px){.brand-sub{display:none}}
 .header-actions{display:flex;align-items:center;gap:8px;flex:none}
