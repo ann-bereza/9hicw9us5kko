@@ -26,6 +26,7 @@
   --sofia:"Sofia Sans Semi Condensed","Arial Narrow",system-ui,sans-serif;
   --sans:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --star:polygon(50% 0,63.6% 35.6%,100% 38.2%,72% 62.8%,81% 100%,50% 79.6%,19% 100%,28% 62.8%,0 38.2%,36.4% 35.6%);
+  --spark:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -87,7 +88,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 @media (min-width:1024px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:400px){.g4{grid-template-columns:minmax(0,1fr)}}
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
-.eyebrow::before{content:"";width:.78rem;height:.74rem;flex:none;background:var(--logo-coral);clip-path:var(--star)}
+.eyebrow::before{content:"";width:.72rem;height:.72rem;flex:none;background:var(--logo-coral);clip-path:var(--spark)}
 .prop{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .7rem;border-radius:999px;border:1.5px dashed var(--coral);background:var(--coral-soft);color:var(--coral);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;vertical-align:middle;max-width:100%}
 .prop::before{content:"";width:.7rem;height:.67rem;flex:none;background:currentColor;clip-path:var(--star)}
 .propbox{border:2px dashed var(--coral);border-radius:24px;background:var(--surface);padding:clamp(18px,3vw,32px)}
@@ -244,6 +245,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
   .map td:nth-child(3)::before{content:"Пропонуємо: ";color:var(--muted);font-weight:600}
   .map.done td:nth-child(2)::before{content:"Було: "}
   .map.done td:nth-child(3)::before{content:"Тепер: "}
+  .map.next td:nth-child(3)::before{content:"Буде: "}
 }
 .ratio{display:flex;height:2.6rem;border-radius:12px;overflow:hidden;margin-top:.6rem;font-size:.75rem;font-weight:800}
 .ratio div{display:flex;align-items:center;padding:0 .6rem;white-space:nowrap;overflow:hidden}
@@ -404,7 +406,6 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .divider::before,.divider::after{content:"";flex:1;height:2px;background:var(--line-strong)}
 .divider svg{width:5.5rem;height:auto}
 .spark{display:flex;flex-direction:column;gap:10px}
-.spark .old::before{background:var(--coral);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 
 /* ===== 08 Застосування (макети масштабуються від ширини: cqw) ===== */
 .apps{display:grid;gap:20px}
@@ -579,7 +580,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .ps{position:relative;aspect-ratio:16/9;container-type:inline-size;background:var(--bg);color:#161F36;overflow:hidden;border-radius:10px}
 .ps-in{height:100%;display:flex;flex-direction:column;padding:5.5cqw 6.5cqw 4cqw}
 .ps-k{display:flex;align-items:center;gap:1.2cqw;font-size:1.7cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
-.ps-k::before{content:"";width:1.9cqw;height:1.8cqw;background:var(--logo-coral);clip-path:var(--star)}
+.ps-k::before{content:"";width:1.8cqw;height:1.8cqw;background:var(--logo-coral);clip-path:var(--spark)}
 .ps-t{font-size:4.2cqw;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:1.2cqw}
 .ps-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-top:3.4cqw}
 .ps-col{background:#fff;border:.15cqw solid var(--line);border-radius:2cqw;padding:2.2cqw}
@@ -656,7 +657,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
 </svg>
 
-<div class="proto" role="note"><div class="wrap"><span class="proto-k">Прототип</span><p>Брендбук для обговорення, <strong>потребує затвердження</strong> ліцеєм. Пропозиції, які ще треба погодити, позначено <strong>«Пропозиція»</strong>, а те, що вже є на сайті, — <strong>«Уже на сайті»</strong>.</p></div></div>
+<div class="proto" role="note"><div class="wrap"><span class="proto-k">Прототип</span><p>Брендбук для обговорення, <strong>потребує затвердження</strong> ліцеєм. Пропозиції, які ще треба погодити, позначено <strong>«Пропозиція»</strong>, те, що вже є на сайті, — <strong>«Уже на сайті»</strong>, а ухвалене — <strong>«Вирішено»</strong>.</p></div></div>
 
 <header class="top">
   <div class="wrap">
@@ -891,17 +892,26 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
         </tbody>
       </table>
 
-      <p class="map-h"><span class="prop">Пропозиція</span><b>Ще не на сайті</b></p>
+      <p class="map-h"><span class="prop done">Вирішено 9.12</span><b>Темно-синій текст і темна тема — ще не на сайті</b></p>
+      <table class="map next">
+        <thead><tr><th>Токен сайту</th><th>Зараз</th><th>Буде</th></tr></thead>
+        <tbody>
+          <tr><td><code>--ink</code> (основний текст)</td><td><i class="dot" style="background:#1B1F1C"></i>#1B1F1C</td><td><i class="dot" style="background:#161F36"></i>#161F36 з лого</td></tr>
+          <tr><td><code>--muted</code> (сірий текст)</td><td><i class="dot" style="background:#59615A"></i>#59615A</td><td><i class="dot" style="background:#555D6E"></i>#555D6E</td></tr>
+          <tr><td>Темна тема: фон</td><td><i class="dot" style="background:#0F1411"></i>#0F1411 темно-зелений</td><td><i class="dot" style="background:#11182A"></i>#11182A темно-синій</td></tr>
+          <tr><td>Темна тема: картки</td><td><i class="dot" style="background:#161D18"></i>#161D18</td><td><i class="dot" style="background:#182238"></i>#182238</td></tr>
+          <tr><td>Темна тема: сірий текст</td><td><i class="dot" style="background:#A3ADA5"></i>#A3ADA5</td><td><i class="dot" style="background:#AEB6C6"></i>#AEB6C6</td></tr>
+        </tbody>
+      </table>
+      <p class="demo-cap">Лінії й м’які плашки теж стають синюватими, а футер і смуги з цифрами в темній темі лишаються глибоко-зеленими. У шаблон ці кольори внесе чат, який веде шаблон.</p>
+
+      <p class="map-h"><span class="prop">Пропозиція</span><b>Ще не вирішено</b></p>
       <table class="map">
         <thead><tr><th>Токен сайту</th><th>Зараз</th><th>Пропонуємо</th></tr></thead>
         <tbody>
-          <tr><td><code>--ink</code> (основний текст)</td><td><i class="dot" style="background:#1B1F1C"></i>#1B1F1C</td><td><i class="dot" style="background:#161F36"></i>#161F36 з лого</td></tr>
-          <tr><td><code>--muted</code> (другорядний текст)</td><td><i class="dot" style="background:#59615A"></i>#59615A</td><td><i class="dot" style="background:#555D6E"></i>#555D6E</td></tr>
           <tr><td><code>--coral</code> (кнопка, оголошення)</td><td><i class="dot" style="background:#C8323A"></i>#C8323A</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D</td></tr>
-          <tr><td>Темна тема: фон</td><td><i class="dot" style="background:#0F1411"></i>#0F1411 темно-зелений</td><td><i class="dot" style="background:#11182A"></i>#11182A темно-синій</td></tr>
         </tbody>
       </table>
-      <p class="demo-cap">Ці кольори шаблон змінить лише після затвердження. Шаблон веде окремий чат.</p>
     </div>
 
     <h3 class="h3">Допоміжні кольори</h3>
@@ -944,8 +954,8 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <li class="pair" data-fg="#1F8A3B" data-bg="#FFFFFF"><span class="pair-d"><b>Колишній зелений сайту (--brand до 8.12)</b><small>#1F8A3B на білому — для порівняння</small></span></li>
     </ul>
 
-    <h3 class="h3">Світла й темна теми, високий контраст <span class="prop">Пропозиція</span></h3>
-    <p class="note">На сайті є перемикач теми й режим високого контрасту. Зелені кольори всіх чотирьох варіантів уже на сайті. Пропозиція тут — темно-синій текст у світлій темі, а темну тему будувати на темно-синьому з лого. Можна й лишити теперішній темно-зелений фон #0F1411.</p>
+    <h3 class="h3">Світла й темна теми, високий контраст <span class="prop done">Вирішено 9.12</span></h3>
+    <p class="note">На сайті є перемикач теми й режим високого контрасту. Зелені кольори всіх чотирьох варіантів уже на сайті. 9 грудня вирішено: у світлій темі текст темно-синій з лого, а темна тема стоїть на темно-синьому тлі #11182A замість темно-зеленого #0F1411. У шаблон ці два рішення ще не внесено.</p>
     <div class="themes">
       <div class="th" style="--t-bg:#FAF8F3;--t-surface:#fff;--t-ink:#161F36;--t-muted:#555D6E;--t-line:#E6E0D2;--t-green:#0C7450;--t-on-green:#fff;--t-coral:#BF3A3D;--t-on-coral:#fff">
         <span class="th-k">Світла</span>
@@ -986,7 +996,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <li class="pair" data-fg="#062A1D" data-bg="#5CD6AC"><span class="pair-d"><b>Темна: кнопка</b><small>#062A1D на #5CD6AC</small></span></li>
       <li class="pair" data-fg="#08533A" data-bg="#FFFFFF"><span class="pair-d"><b>Високий контраст: зелений</b><small>#08533A на білому</small></span></li>
     </ul>
-    <p class="note" style="margin-top:1rem">Для друку коди CMYK або Pantone підбирає друкарня за пробним відбитком. Їх ще не визначено.</p>
+    <p class="note" style="margin-top:1rem">Для друку коди CMYK і Pantone підбираємо з друкарнею за пробним відбитком (вирішено 9.12). Самих кодів ще немає.</p>
   </div>
 </section>
 
@@ -1016,7 +1026,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <div class="ty"><div class="ty-m"><b>Заголовок сторінки, H1</b>Manrope 800 · 36–70 px · рядок 1,05 · трекінг −3,5%</div><div class="ty-s t-h1">З 2027 року — академічний ліцей</div></div>
       <div class="ty"><div class="ty-m"><b>Розділ, H2</b>Manrope 800 · 28–44 px · рядок 1,15</div><div class="ty-s t-h2">Вступ до 10 класу</div></div>
       <div class="ty"><div class="ty-m"><b>Картка, H3</b>Manrope 800 · 18–20 px · рядок 1,3</div><div class="ty-s t-h3">Три групи профілів на вибір</div></div>
-      <div class="ty"><div class="ty-m"><b>Мітка над заголовком</b>Manrope 800 · 12–13 px · великі літери · трекінг 9% · зірка з лого</div><div class="ty-s"><span class="eyebrow">Вступ 2027</span></div></div>
+      <div class="ty"><div class="ty-m"><b>Мітка над заголовком</b>Manrope 800 · 12–13 px · великі літери · трекінг 9% · «іскра»</div><div class="ty-s"><span class="eyebrow">Вступ 2027</span></div></div>
       <div class="ty"><div class="ty-m"><b>Вступний абзац</b>Manrope 500 · 18–20 px · рядок 1,55</div><div class="ty-s t-lead">Набір — до 10 класу. 1 вересня 2027 року ліцей відчиняє двері як простір сучасної профільної освіти.</div></div>
       <div class="ty"><div class="ty-m"><b>Основний текст</b>Manrope 500 · 16 px · рядок 1,6 · до 70 знаків у рядку</div><div class="ty-s t-body">Конкретні профілі ще визначаємо. Вони будуть із трьох груп: STEM, мовно-літературної та соціально-гуманітарної. Перелік оголосимо на сайті й в Instagram.</div></div>
       <div class="ty"><div class="ty-m"><b>Дрібний текст</b>Manrope 600 · 13–14 px · рядок 1,45</div><div class="ty-s t-small">Профорієнтація · 29 листопада 2026 · фото: архів ліцею</div></div>
@@ -1078,10 +1088,10 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       </tbody>
     </table>
 
-    <div class="propbox" style="margin-top:24px">
-      <span class="prop">Пропозиція · затвердити</span>
+    <div class="propbox done" style="margin-top:24px">
+      <span class="prop done">Вирішено 9.12</span>
       <h3 style="font-size:1.2rem">«Ви» чи «ти»</h3>
-      <p class="note" style="margin-top:.4rem">Основне звертання — на «ви»: сайт, оголошення, листи, батьки. Але квіз уже звертається до вступника на «ти» («Який профіль твій?»), так само як і головний екран («з урахуванням твоїх вподобань»). Пропонуємо дозволити «ти» лише в квізі й дописах для учнів, а все інше писати на «ви».</p>
+      <p class="note" style="margin-top:.4rem">Основне звертання — на «ви»: сайт, оголошення, листи, батьки. Але квіз уже звертається до вступника на «ти» («Який профіль твій?»), так само як і головний екран («з урахуванням твоїх вподобань»). Тому «ти» — лише в квізі й дописах для учнів, а все інше пишемо на «ви».</p>
     </div>
 
     <h3 class="h3">Приклад допису в Instagram</h3>
@@ -1093,7 +1103,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <div class="card"><span class="no">Не так</span><p class="ig-cap" style="margin-top:.6rem;color:var(--muted)">‼️УВАГА‼️ВІДБУВСЯ БЛАГОДІЙНИЙ ЯРМАРОК🔥🔥🔥 УЧНІ АКТИВНО ДОЛУЧИЛИСЯ ДО ПРОВЕДЕННЯ ЗАХОДУ 👏👏👏🎉🎉
 #ярмарок #ліцей #учні #школа #благодійність #добро #україна</p></div>
     </div>
-    <p class="note" style="margin-top:.8rem">Один-два емодзі, перше речення — суть. Два постійні хештеги <span class="prop">Пропозиція</span></p>
+    <p class="note" style="margin-top:.8rem">Один-два емодзі, перше речення — суть. Два постійні хештеги <span class="prop done">Вирішено 9.12</span></p>
   </div>
 </section>
 
@@ -1233,13 +1243,13 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <div class="card"><div class="st-stage"><div class="divider"><svg viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg></div></div><b>Роздільник</b><p class="demo-cap" style="margin-top:.2rem">Між розділами грамоти, листа чи афіші.</p></div>
       <div class="card"><div class="st-stage"><ul class="list" style="text-align:left"><li>Сучасне освітнє середовище</li><li>Вибір спецкурсів</li><li>Простір для талантів</li></ul></div><b>Маркер списку</b><p class="demo-cap" style="margin-top:.2rem">Зелені й коралові зірки по черзі.</p></div>
       <div class="card spark">
-        <div class="st-stage" style="gap:10px"><span class="eyebrow">Вступ 2027</span><span class="eyebrow old">Вступ 2027</span></div>
-        <b>Мітка над заголовком <span class="prop">Пропозиція</span></b>
-        <p class="demo-cap" style="margin-top:0">Зверху — зірка з лого. Знизу — восьмикутна «іскра», як зараз на сайті. Пропонуємо замінити іскру на зірку.</p>
+        <div class="st-stage" style="gap:10px"><span class="eyebrow">Вступ 2027</span></div>
+        <b>Мітка над заголовком <span class="prop done">Вирішено 9.12</span></b>
+        <p class="demo-cap" style="margin-top:0">Восьмикутна «іскра», як на сайті. Її лишаємо, а зірка з лого — для дуг, списків і візерунків.</p>
       </div>
     </div>
     <ul class="list" style="margin-top:16px;max-width:48rem">
-      <li>Лише п’ятикутна зірка з лого. Інших зірок, іскор і сердечок не додавати.</li>
+      <li>П’ятикутна зірка з лого — для дуг, списків і візерунків, «іскра» — лише в мітках над заголовками. Інших зірок і сердечок не додавати.</li>
       <li>Не більше п’яти зірок поруч. Не обертати й не розкидати хаотично.</li>
       <li>Кольори зірок — тільки зелений, кораловий, м’ятний або білий.</li>
     </ul>
@@ -1440,27 +1450,27 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 <!-- ===== 09 Що затвердити ===== -->
 <section class="sec" id="zatverdyty" aria-labelledby="h-zat">
   <div class="wrap">
-    <header class="sec-h"><span class="sec-n" aria-hidden="true">09</span><h2 id="h-zat">Що затвердити</h2><p class="sec-lead">Брендбук — прототип. Ось рішення, які треба ухвалити разом із ліцеєм. Лого вже затверджено. Те, що вже стоїть на сайті, позначено «Уже на сайті»: його лишається тільки погодити.</p></header>
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">09</span><h2 id="h-zat">Що затвердити</h2><p class="sec-lead">Брендбук — прототип. Ось рішення, які треба ухвалити разом із ліцеєм. Лого вже затверджено. Те, що вже стоїть на сайті, позначено «Уже на сайті»: його лишається тільки погодити. Ухвалене позначено «Вирішено».</p></header>
     <ol class="todo">
       <li><b>Зелена палітра <span class="prop done">Уже на сайті</span></b><span>Зелений лого #11A673 — фірмовий, #0C7450 — для тексту й кнопок, #0A3828 — для футера й обкладинок. З 8 грудня стоїть у шаблоні сайту й на концептових сторінках замість #1F8A3B і #17663A.</span></li>
-      <li><b>Колір тексту</b><span>Темно-синій з лого #161F36 замість майже чорного #1B1F1C.</span></li>
-      <li><b>Темна тема</b><span>Тло темно-синє (#11182A) чи лишити темно-зелене #0F1411, як зараз. Новий зелений #5CD6AC у темній темі вже на сайті.</span></li>
+      <li><b>Колір тексту <span class="prop done">Вирішено 9.12</span></b><span>Темно-синій з лого #161F36 замість майже чорного #1B1F1C, сірий — #555D6E. У шаблон ще не внесено.</span></li>
+      <li><b>Темна тема <span class="prop done">Вирішено 9.12</span></b><span>Тло темно-синє #11182A замість темно-зеленого #0F1411. Новий зелений #5CD6AC уже на сайті, а синє тло в шаблон ще не внесено.</span></li>
       <li><b>Шапка сайту <span class="prop done">Знак — уже на сайті</span></b><span>Знак лого вже замінив обрізаний старий банер. Лишається вирішити, чи писати назву ліцею шрифтом лого: для цього шрифт треба покласти на сервер.</span></li>
-      <li><b>Зірка з лого в мітках</b><span>Замість восьмикутної «іскри» над заголовками.</span></li>
-      <li><b>«Ви» і «ти»</b><span>«Ви» скрізь, «ти» — лише в квізі й дописах для учнів.</span></li>
+      <li><b>Мітки над заголовками <span class="prop done">Вирішено 9.12</span></b><span>Лишаємо восьмикутну «іскру», як на сайті. Зірка з лого — для дуг, списків і візерунків.</span></li>
+      <li><b>«Ви» і «ти» <span class="prop done">Вирішено 9.12</span></b><span>«Ви» скрізь, «ти» — лише в квізі й дописах для учнів.</span></li>
       <li><b>Цінності й опис</b><span>П’ять цінностей і речення «простір сучасної профільної освіти, де старшокласники обирають свій шлях…».</span></li>
-      <li><b>Хештеги</b><span>#ГородищенськийЛіцей і #VivatЛіцей як постійні.</span></li>
+      <li><b>Хештеги <span class="prop done">Вирішено 9.12</span></b><span>#ГородищенськийЛіцей і #VivatЛіцей — постійні.</span></li>
       <li><b>Шрифт для документів</b><span>Manrope (треба встановити на комп’ютери) або Arial.</span></li>
-      <li><b>Друк</b><span>Кольори CMYK і Pantone — з друкарнею за пробним відбитком.</span></li>
+      <li><b>Друк <span class="prop done">Вирішено 9.12</span></b><span>Кольори CMYK і Pantone підбираємо з друкарнею за пробним відбитком. Самих кодів ще немає.</span></li>
     </ol>
-    <p class="note" style="margin-top:1rem">Після затвердження нові кольори й шрифти треба внести в шаблон сайту (<code>joomla-local/src/tpl_gorliceum</code>). Це робить чат, який веде шаблон. Зелену палітру й знак лого там уже змінено 8 грудня. Решту — після затвердження.</p>
+    <p class="note" style="margin-top:1rem">Після затвердження нові кольори й шрифти треба внести в шаблон сайту (<code>joomla-local/src/tpl_gorliceum</code>). Це робить чат, який веде шаблон. Зелену палітру й знак лого там уже змінено 8 грудня. Темно-синій текст і темну тему вирішено 9 грудня, їх ще треба внести. Решту — після затвердження.</p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 0.1 · 8 грудня 2026</span></div></div>
+    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 0.2 · 9 грудня 2026</span></div></div>
     <p><span class="proto-k">Прототип</span>Потребує затвердження ліцеєм. Це не офіційний документ ліцею.</p>
     <p>Джерела: <code>brand/logo.html</code> і файли <code>brand/logo/</code>, концепт сайту (<code>final-holovna.html</code>, <code>final-vstup-2027.html</code>), факти з <code>CONTENT.md</code>. Фото — з подій ліцею, використано з його дозволу, імен учнів немає. Легкі копії фото робить <code>python -I brand/make_brandbook_img.py</code>.</p>
     <p>Шрифти: Sofia Sans Semi Condensed (локально, <code>brand_raw/fonts/</code>) і Manrope (Google Fonts), обидва SIL Open Font License.</p>
