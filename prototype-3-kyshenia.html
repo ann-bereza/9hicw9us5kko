@@ -5,8 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сьогодні · Городищенський ліцей — Ліцей у кишені</title>
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Прототип 3 редизайну сайту Городищенського ліцею: персональний розклад, «Зараз / Далі», заміни, новини й календар подій. Набір — до 10 класу, з 1 вересня 2027 року — академічний ліцей.">
-<meta name="theme-color" content="#1f8a3b">
+<meta name="theme-color" content="#1f8864">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ліцей">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +40,7 @@ window.__glLogoFail = function (img) {
 :root{
   --bg:#eef2f7; --bg2:#e3e9f1; --card:#fff; --ink:#132033; --ink2:#3a485c; --muted:#5b687b;
   --line:#d9e1eb; --line2:#edf1f6; --field:#8593a5;
-  --g:#1f8a3b; --g-d:#166b2e; --g-dd:#0e4d20; --g-t:#e4f3e8; --g-t2:#cfe9d6;
+  --g:#1f8864; --g-d:#16694d; --g-dd:#0e4c37; --g-t:#e3f3ed; --g-t2:#cee8df;
   --a:#d97706; --a-d:#7a4a00; --a-t:#fff3dc; --a-b:#e0a93b;
   --r:#d9363e; --r-d:#b3242c; --r-t:#fdeced;
   --v:#4453c4; --v-d:#2f3a9a; --v-t:#ebeefc;
@@ -78,7 +79,7 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 .proto-pill{position:fixed;z-index:60;top:13px;right:12px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;background:#17212f;color:#fff;font-size:11.5px;font-weight:500;text-decoration:none;box-shadow:0 4px 14px rgba(19,32,51,.22);white-space:nowrap}
 .proto-pill::after{content:"";position:absolute;inset:-5px -3px}
 .proto-pill:hover{background:#0b121c}
-.pp-dot{width:8px;height:8px;border-radius:50%;background:#5fd07a;flex:none}
+.pp-dot{width:8px;height:8px;border-radius:50%;background:#58cea6;flex:none}
 @media (max-width:389px){.proto-pill .pp-long{display:none}}
 @media (min-width:1024px){.proto-pill{top:auto;bottom:20px;right:20px;height:40px;font-size:13px;padding:0 16px}}
 
@@ -88,7 +89,7 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px;border-radius:12px}
 .logo{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px var(--line);overflow:hidden}
 /* Логотип на сайті — банер 620×149 з емблемою ліворуч: показуємо лише круглу емблему */
-.logo img{width:100%;height:100%;object-fit:cover;object-position:1.2% 50%;clip-path:circle(44.5% at 50% 49.7%)}
+.logo img{width:100%;height:100%;object-fit:contain}  /* the mark from brand/logo/ (8.12); the white circle around it is .logo */
 .logo-sm{width:36px;height:36px}
 .logo-fb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#d9363e 0 9%,transparent 10%),var(--g);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em}
 .brand-t{display:flex;flex-direction:column;line-height:1.15}
@@ -113,7 +114,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .side-nav a[aria-current="page"]{background:var(--g-t);color:var(--g-dd)}
 .side-box{background:var(--bg);border-radius:16px;padding:14px;display:grid;gap:14px}
 .side-h,.mini-l{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.side-cta{margin-top:auto;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(140deg,#1c7f36,#0e4d20);color:#fff;text-decoration:none}
+.side-cta{margin-top:auto;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(140deg,#1c7d5c,#0e4c37);color:#fff;text-decoration:none}
 .side-cta b{display:block;font-weight:600}
 .side-cta span{font-size:13px}
 .side-cta .ic{margin-left:auto}
@@ -194,7 +195,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 /* картка «Зараз / Далі» */
 .live{position:relative;overflow:hidden;padding:18px;border:0;transition:background .3s,color .3s}
 .live::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
-.live.t-now{background:linear-gradient(140deg,#1f8a3b 0%,#14662b 100%);color:#fff}
+.live.t-now{background:linear-gradient(140deg,#1f8864 0%,#146449 100%);color:#fff}
 .live.t-soon{background:linear-gradient(140deg,#ffd47e 0%,#ffb53d 100%);color:#2b1c00}
 .live.t-hol{background:linear-gradient(140deg,#4453c4 0%,#2c3690 100%);color:#fff}
 .live.t-idle{background:#fff;color:var(--ink)}
@@ -286,7 +287,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .sem{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
 .sem-top{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;margin-bottom:8px}
 .bar{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--g),#4fae55)}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--g),#4eab8b)}
 .sem p{font-size:13px;color:var(--muted);margin-top:6px}
 /* уроки */
 .lessons{display:grid;gap:2px}
@@ -313,7 +314,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .brk.is-now::before{border-top-color:var(--a)}
 .lessons.compact .lesson{min-height:46px;padding:6px 10px}
 .lessons.compact .l-bar{height:22px}
-.c-lang{background:#7c4dcc}.c-math{background:#2563eb}.c-sci{background:#0d9488}.c-hum{background:#c2410c}.c-eco{background:#1f8a3b}.c-it{background:#0891b2}.c-art{background:#db2777}.c-pe{background:#dc2626}
+.c-lang{background:#7c4dcc}.c-math{background:#2563eb}.c-sci{background:#0d9488}.c-hum{background:#c2410c}.c-eco{background:#1f8864}.c-it{background:#0891b2}.c-art{background:#db2777}.c-pe{background:#dc2626}
 /* заміни */
 .subs-when{font-size:14px;color:var(--ink2);margin:-4px 0 10px}
 .subs-list{display:grid;gap:8px;margin-bottom:12px}
@@ -385,7 +386,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
   .thumb{width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
   .nbody{padding:14px 16px 16px}
 }
-.img-fb{width:100%;height:100%;min-height:96px;display:grid;place-items:center;background:radial-gradient(120% 90% at 85% 10%,rgba(190,225,90,.55) 0%,transparent 55%),linear-gradient(140deg,#1f8a3b 0%,#0e4d20 100%);color:#fff;font-weight:700;font-size:22px;letter-spacing:.06em;position:relative}
+.img-fb{width:100%;height:100%;min-height:96px;display:grid;place-items:center;background:radial-gradient(120% 90% at 85% 10%,rgba(190,225,90,.55) 0%,transparent 55%),linear-gradient(140deg,#1f8864 0%,#0e4c37 100%);color:#fff;font-weight:700;font-size:22px;letter-spacing:.06em;position:relative}
 .img-fb::after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;background:#d9363e;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .news-tools{display:grid;gap:12px;margin-bottom:14px}
 .search{position:relative}
@@ -501,7 +502,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .avatar{width:48px;height:48px;border-radius:16px;background:var(--g-t);color:var(--g-d);display:grid;place-items:center;flex:none}
 .prof h2{font-size:16px;font-weight:600}
 .prof p{font-size:14.5px;color:var(--ink2)}
-.cta{background:linear-gradient(140deg,#1c7f36 0%,#13652a 55%,#0e4d20 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:22px 20px}
+.cta{background:linear-gradient(140deg,#1c7d5c 0%,#136348 55%,#0e4c37 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:22px 20px}
 .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
 .cta::before{width:240px;height:240px;right:-80px;top:-110px}
 .cta::after{width:140px;height:140px;right:40px;bottom:-90px}
@@ -510,7 +511,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .cta p{position:relative;max-width:520px}
 .cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative}
 .btn-light{background:#fff;color:var(--g-dd)}
-.btn-light:hover{background:#eaf6ee}
+.btn-light:hover{background:#eaf6f2}
 .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 .btn-line:hover{background:rgba(255,255,255,.1)}
 .cta :focus-visible{outline-color:#fff}
@@ -599,7 +600,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 /* ---------- тости ---------- */
 .toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));z-index:600;display:flex;flex-direction:column;gap:8px;width:min(calc(100vw - 32px),420px);pointer-events:none}
 .toast{background:#17212f;color:#fff;padding:12px 16px;border-radius:14px;font-size:14.5px;box-shadow:0 10px 30px rgba(13,21,33,.3);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:flex-start}
-.toast .ic{width:20px;height:20px;color:#7fdc95;margin-top:1px}
+.toast .ic{width:20px;height:20px;color:#79dab9;margin-top:1px}
 .toast.in{opacity:1;transform:none}
 @media (min-width:1024px){.toasts{bottom:28px;left:calc(50% + var(--side-w) / 2)}}
 
@@ -610,13 +611,13 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
   body{background:#fff!important;color:#000;font-size:11pt}
   .app,.proto-pill,.toasts,.modal,.skip,.sprite,noscript{display:none!important}
   #printSheet{display:block!important}
-  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f8a3b;padding-bottom:6px;margin-bottom:10px}
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f8864;padding-bottom:6px;margin-bottom:10px}
   .ps-school{font-size:10pt;color:#333}
   .ps-title{font-size:18pt;font-weight:700;margin:0}
   .ps-meta{font-size:9.5pt;color:#333;text-align:right}
   .ps-table{width:100%;border-collapse:collapse;font-size:10.5pt}
   .ps-table th,.ps-table td{border:1px solid #9aa3ad;padding:5px 7px;text-align:left;vertical-align:top}
-  .ps-table thead th{background:#e6f3ea!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-table thead th{background:#e5f3ee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ps-time{white-space:nowrap;color:#333}
   .ps-g{display:block}
   .ps-foot{font-size:9pt;color:#444;margin-top:8px}
@@ -689,7 +690,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
   <!-- Мобільна шапка -->
   <header class="appbar" id="appbar">
     <a class="brand" href="#sohodni" data-nav-home>
-      <span class="logo logo-sm"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="32" height="32" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+      <span class="logo logo-sm"><img src="brand/logo/mark.svg" alt="Логотип Городищенського ліцею" width="32" height="32" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
       <span class="brand-t"><b>Городищенський</b><span>ліцей</span></span>
     </a>
   </header>
@@ -698,7 +699,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
   <header class="sidebar" aria-label="Бічна панель">
     <div class="side-wrap">
       <a class="brand" href="#sohodni" data-nav-home>
-        <span class="logo"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="40" height="40" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+        <span class="logo"><img src="brand/logo/mark.svg" alt="Логотип Городищенського ліцею" width="40" height="40" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
         <span class="brand-t"><b>Городищенський ліцей</b><span>Ліцей у кишені</span></span>
       </a>
       <nav class="side-nav" aria-label="Основна навігація">
@@ -1129,7 +1130,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
     <div class="sheet-handle" aria-hidden="true"></div>
     <button type="button" class="icon-btn sheet-x" data-close aria-label="Закрити"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="ob-top" id="obTop">
-      <span class="logo"><img src="img/logo.png" alt="" width="48" height="48" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
+      <span class="logo"><img src="brand/logo/mark.svg" alt="" width="48" height="48" referrerpolicy="no-referrer" onerror="window.__glLogoFail&&window.__glLogoFail(this)"></span>
       <span class="brand-t"><b>Городищенський ліцей</b><span>Ліцей у кишені</span></span>
     </div>
     <h2 id="setupTitle" tabindex="-1" data-autofocus>Вітаємо в «Ліцеї в кишені»</h2>

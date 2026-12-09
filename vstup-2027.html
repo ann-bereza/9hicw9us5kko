@@ -7,7 +7,7 @@
 <meta name="description" content="Вступ 2027 до Городищенського ліцею: набір до 10 класу, з 1 вересня 2027 року — академічний ліцей (10–12 класи), квіз «Який профіль твій?», кроки вступу, документи й заявка.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317663a'/%3E%3Cpath d='M16 7l2.4 5 5.5.8-4 3.9.9 5.4L16 19.6l-4.8 2.5.9-5.4-4-3.9 5.5-.8z' fill='%23d9363e'/%3E%3C/svg%3E">
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -19,15 +19,15 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
 /* ===== Tokens ===== */
 :root{
   --bg:#faf8f3;--surface:#fff;--surface-2:#f3efe5;--band:#f2eee4;
-  --ink:#1b1f1c;--ink-2:#323a34;--muted:#59615a;--line:#e6e0d2;--line-strong:#d2c9b5;
-  --green:#17663a;--green-hover:#10522d;--on-green:#fff;--green-soft:#e6efe3;--green-hl:#cde5c6;--brand:#1f8a3b;
+  --ink:#161f36;--ink-2:#2e3650;--muted:#555d6e;--line:#e6e0d2;--line-strong:#d2c9b5;
+  --green:#0c7450;--green-hover:#095d40;--on-green:#fff;--green-soft:#e8f7f2;--green-hl:#c6ecdf;--brand:#11a673;
   --coral:#c8323a;--coral-hover:#a9262e;--on-coral:#fff;--coral-soft:#fbe8e3;--coral-ink:#a8242c;--coral-hl:#f8d4ca;
   --sand:#f4ebd8;--law-ink:#7f5310;
   --focus:#2457d6;
   --ph-bg:#fff3cf;--ph-ink:#5f4300;--ph-line:#c9a646;
-  --deep:#0f3a24;--deep-2:#134a2e;--on-deep:#eef4ee;--on-deep-muted:#b9cdbd;--deep-accent:#a6e3bb;--deep-line:rgba(238,244,238,.16);
-  --cap-bg:rgba(255,255,255,.93);--cap-ink:#1b1f1c;
-  --dot:rgba(23,102,58,.15);--glow-g:rgba(31,138,59,.10);--glow-c:rgba(217,54,62,.07);
+  --deep:#0a3828;--deep-2:#0e4733;--on-deep:#eef4ee;--on-deep-muted:#b8ccc5;--deep-accent:#a0e3cc;--deep-line:rgba(238,244,238,.16);
+  --cap-bg:rgba(255,255,255,.93);--cap-ink:#161f36;
+  --dot:rgba(12,116,80,.15);--glow-g:rgba(17,166,115,.10);--glow-c:rgba(217,54,62,.07);
   --backdrop:rgba(16,22,18,.45);
   --shadow:0 1px 2px rgba(30,40,30,.05),0 10px 28px -16px rgba(30,40,30,.22);
   --shadow-lg:0 2px 6px rgba(30,40,30,.06),0 28px 60px -24px rgba(30,40,30,.32);
@@ -35,16 +35,16 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0f1411;--surface:#161d18;--surface-2:#1c2520;--band:#131a15;
-  --ink:#ecefe9;--ink-2:#d5dbd4;--muted:#a3ada5;--line:#27312a;--line-strong:#3a463d;
-  --green:#7dd69c;--green-hover:#98e2b2;--on-green:#08200f;--green-soft:#1a2e21;--green-hl:#245236;--brand:#4cc073;
-  --coral:#ff8f80;--coral-hover:#ffaa9e;--on-coral:#2b0905;--coral-soft:#3a1d19;--coral-ink:#ffb3a8;--coral-hl:#5a2a23;
-  --sand:#262217;--law-ink:#e9c47e;
+  --bg:#11182a;--surface:#182238;--surface-2:#1e2942;--band:#141c30;
+  --ink:#eceff4;--ink-2:#d3d8e2;--muted:#aeb6c6;--line:#2a3550;--line-strong:#3b4766;
+  --green:#5cd6ac;--green-hover:#94e1c7;--on-green:#062a1d;--green-soft:#1a2f3a;--green-hl:#24474a;--brand:#47be95;
+  --coral:#ff8f80;--coral-hover:#ffaa9e;--on-coral:#2b0905;--coral-soft:#2e2634;--coral-ink:#ffb3a8;--coral-hl:#4a2a36;
+  --sand:#252638;--law-ink:#e9c47e;
   --focus:#8fb4ff;
   --ph-bg:#3a3010;--ph-ink:#ffdf8a;--ph-line:#8a7124;
-  --deep:#0b2918;--deep-2:#0f331f;--on-deep:#eef4ee;--on-deep-muted:#b3c8b8;--deep-accent:#a6e3bb;
-  --cap-bg:rgba(15,20,17,.86);--cap-ink:#ecefe9;
-  --dot:rgba(125,214,156,.10);--glow-g:rgba(76,192,115,.10);--glow-c:rgba(255,143,128,.06);
+  --deep:#0b291e;--deep-2:#0f3326;--on-deep:#eef4ee;--on-deep-muted:#b2c7c0;--deep-accent:#a0e3cc;
+  --cap-bg:rgba(17,24,42,.86);--cap-ink:#eceff4;
+  --dot:rgba(92,214,172,.10);--glow-g:rgba(71,190,149,.10);--glow-c:rgba(255,143,128,.06);
   --backdrop:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -16px rgba(0,0,0,.6);
   --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 28px 60px -24px rgba(0,0,0,.75);
@@ -52,16 +52,16 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1411;--surface:#161d18;--surface-2:#1c2520;--band:#131a15;
-    --ink:#ecefe9;--ink-2:#d5dbd4;--muted:#a3ada5;--line:#27312a;--line-strong:#3a463d;
-    --green:#7dd69c;--green-hover:#98e2b2;--on-green:#08200f;--green-soft:#1a2e21;--green-hl:#245236;--brand:#4cc073;
-    --coral:#ff8f80;--coral-hover:#ffaa9e;--on-coral:#2b0905;--coral-soft:#3a1d19;--coral-ink:#ffb3a8;--coral-hl:#5a2a23;
-    --sand:#262217;--law-ink:#e9c47e;
+    --bg:#11182a;--surface:#182238;--surface-2:#1e2942;--band:#141c30;
+    --ink:#eceff4;--ink-2:#d3d8e2;--muted:#aeb6c6;--line:#2a3550;--line-strong:#3b4766;
+    --green:#5cd6ac;--green-hover:#94e1c7;--on-green:#062a1d;--green-soft:#1a2f3a;--green-hl:#24474a;--brand:#47be95;
+    --coral:#ff8f80;--coral-hover:#ffaa9e;--on-coral:#2b0905;--coral-soft:#2e2634;--coral-ink:#ffb3a8;--coral-hl:#4a2a36;
+    --sand:#252638;--law-ink:#e9c47e;
     --focus:#8fb4ff;
     --ph-bg:#3a3010;--ph-ink:#ffdf8a;--ph-line:#8a7124;
-    --deep:#0b2918;--deep-2:#0f331f;--on-deep:#eef4ee;--on-deep-muted:#b3c8b8;--deep-accent:#a6e3bb;
-    --cap-bg:rgba(15,20,17,.86);--cap-ink:#ecefe9;
-    --dot:rgba(125,214,156,.10);--glow-g:rgba(76,192,115,.10);--glow-c:rgba(255,143,128,.06);
+    --deep:#0b291e;--deep-2:#0f3326;--on-deep:#eef4ee;--on-deep-muted:#b2c7c0;--deep-accent:#a0e3cc;
+    --cap-bg:rgba(17,24,42,.86);--cap-ink:#eceff4;
+    --dot:rgba(92,214,172,.10);--glow-g:rgba(71,190,149,.10);--glow-c:rgba(255,143,128,.06);
     --backdrop:rgba(0,0,0,.6);
     --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -16px rgba(0,0,0,.6);
     --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 28px 60px -24px rgba(0,0,0,.75);
@@ -71,7 +71,7 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
 /* High contrast (light) */
 html.hc{
   --bg:#fff;--surface:#fff;--surface-2:#fff;--band:#fff;--ink:#000;--ink-2:#000;--muted:#1f1f1f;--line:#000;--line-strong:#000;
-  --green:#0b4a24;--green-hover:#073a1b;--on-green:#fff;--green-soft:#fff;--green-hl:#ffe46b;--brand:#0b4a24;
+  --green:#08533a;--green-hover:#073928;--on-green:#fff;--green-soft:#fff;--green-hl:#ffe46b;--brand:#08533a;
   --coral:#9e0f19;--coral-hover:#7d0a13;--on-coral:#fff;--coral-soft:#fff;--coral-ink:#9e0f19;--coral-hl:#ffe46b;
   --sand:#fff;--law-ink:#5a3a00;--focus:#0033cc;--ph-bg:#fff;--ph-ink:#000;--ph-line:#000;
   --deep:#000;--deep-2:#000;--on-deep:#fff;--on-deep-muted:#fff;--deep-accent:#fff;--deep-line:#fff;
@@ -80,14 +80,14 @@ html.hc{
 }
 html.hc[data-theme="dark"]{
   --bg:#000;--surface:#000;--surface-2:#000;--band:#000;--ink:#fff;--ink-2:#fff;--muted:#f0f0f0;--line:#fff;--line-strong:#fff;
-  --green:#9cf5b9;--green-hover:#c4ffd6;--on-green:#000;--green-soft:#000;--green-hl:#5c4f00;--brand:#9cf5b9;
+  --green:#94f4d3;--green-hover:#bcffe8;--on-green:#000;--green-soft:#000;--green-hl:#5c4f00;--brand:#94f4d3;
   --coral:#ffb0a6;--coral-hover:#ffd0c9;--on-coral:#000;--coral-soft:#000;--coral-ink:#ffb0a6;--coral-hl:#5c4f00;
   --sand:#000;--law-ink:#ffd98a;--focus:#ffd400;--ph-bg:#000;--ph-ink:#fff;--ph-line:#fff;--cap-bg:#000;--cap-ink:#fff;
 }
 @media (prefers-color-scheme:dark){
   html.hc:not([data-theme="light"]){
     --bg:#000;--surface:#000;--surface-2:#000;--band:#000;--ink:#fff;--ink-2:#fff;--muted:#f0f0f0;--line:#fff;--line-strong:#fff;
-    --green:#9cf5b9;--green-hover:#c4ffd6;--on-green:#000;--green-soft:#000;--green-hl:#5c4f00;--brand:#9cf5b9;
+    --green:#94f4d3;--green-hover:#bcffe8;--on-green:#000;--green-soft:#000;--green-hl:#5c4f00;--brand:#94f4d3;
     --coral:#ffb0a6;--coral-hover:#ffd0c9;--on-coral:#000;--coral-soft:#000;--coral-ink:#ffb0a6;--coral-hl:#5c4f00;
     --sand:#000;--law-ink:#ffd98a;--focus:#ffd400;--ph-bg:#000;--ph-ink:#fff;--ph-line:#fff;--cap-bg:#000;--cap-ink:#fff;
   }
@@ -160,9 +160,12 @@ html.hc .btn-primary,html.hc .btn-coral{border-color:var(--ink)}
 .brand{display:flex;align-items:center;gap:.7rem;min-width:0;flex:0 1 auto;margin-right:auto;border-radius:12px;padding:4px 0}
 .logo{position:relative;width:min(2.75rem,11vw);height:min(2.75rem,11vw);flex:none;transition:width .22s,height .22s}
 .is-scrolled .logo{width:min(2.3rem,10vw);height:min(2.3rem,10vw)}
-/* source is a 620×149 banner: crop to the round emblem on its left */
-.logo img{width:100%;height:100%;object-fit:cover;object-position:1.2% 50%;clip-path:circle(44.5% at 50% 49.7%)}
-.logo-mono{display:none;position:absolute;inset:0;border-radius:50%;background:#17663a;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:-.02em;place-items:center}
+/* the mark from brand/logo/ (8.12), a whole circle: no crop. On dark backgrounds (dark theme,
+   the footer) it gets a white rim, like brand/logo/mark-dark-bg.svg */
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+:root[data-theme="dark"] .logo img,.site-footer .logo img{background:#fff;padding:4%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo img{background:#fff;padding:4%}}
+.logo-mono{display:none;position:absolute;inset:0;border-radius:50%;background:#0c7450;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:-.02em;place-items:center}
 .logo-mono::after{content:"";position:absolute;top:8%;right:8%;width:26%;height:26%;background:#d9363e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .logo.is-fallback .logo-mono{display:grid}
 .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.12}
@@ -303,7 +306,7 @@ html.hc .mega-side{border-color:var(--ink)}
 /* photo blocks + fallback */
 .ph{position:relative;display:block;overflow:hidden;border-radius:20px;background:var(--surface-2);margin:0}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.is-fallback{background:radial-gradient(120% 80% at 100% 0%,rgba(217,54,62,.38),transparent 55%),linear-gradient(135deg,#1f8a3b 0%,#17663a 45%,#0f3a24 100%)}
+.ph.is-fallback{background:radial-gradient(120% 80% at 100% 0%,rgba(217,54,62,.38),transparent 55%),linear-gradient(135deg,#11a673 0%,#0c7450 45%,#0a3828 100%)}
 .ph.is-fallback::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 16l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L28 32.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1.3'/%3E%3C/svg%3E");background-size:56px 56px}
 .ph.is-fallback::after{content:attr(data-label);position:absolute;left:14px;top:12px;right:14px;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 .ph figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);width:max-content;padding:.3rem .75rem;border-radius:999px;background:var(--cap-bg);color:var(--cap-ink);font-size:.78rem;font-weight:700;line-height:1.35;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
@@ -562,7 +565,7 @@ html.hc .nc-title a{text-decoration:underline}
 /* ===== Numbers ===== */
 .numbers{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);--focus:#9cc0ff}
 html.hc .numbers{--focus:#ffd400}
-.numbers::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40rem 22rem at 100% 0%,rgba(217,54,62,.18),transparent 60%),radial-gradient(36rem 24rem at 0% 100%,rgba(76,192,115,.16),transparent 60%)}
+.numbers::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40rem 22rem at 100% 0%,rgba(217,54,62,.18),transparent 60%),radial-gradient(36rem 24rem at 0% 100%,rgba(71,190,149,.16),transparent 60%)}
 html.hc .numbers::before{display:none}
 .numbers .wrap{position:relative}
 .numbers .eyebrow{color:var(--deep-accent)}
@@ -856,7 +859,7 @@ html.hc .club-n{border:2px solid var(--ink)}
 .order-note{max-width:62rem;margin-top:1rem;font-size:.85rem;color:var(--muted)}
 .open-day{position:relative;overflow:hidden;display:grid;gap:20px;margin-top:clamp(28px,4vw,44px);padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--deep);color:var(--on-deep);--focus:#9cc0ff}
 html.hc .open-day{--focus:#ffd400;border:2px solid var(--ink)}
-.open-day::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(30rem 18rem at 100% 0%,rgba(217,54,62,.24),transparent 60%),radial-gradient(26rem 18rem at 0% 100%,rgba(76,192,115,.18),transparent 60%)}
+.open-day::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(30rem 18rem at 100% 0%,rgba(217,54,62,.24),transparent 60%),radial-gradient(26rem 18rem at 0% 100%,rgba(71,190,149,.18),transparent 60%)}
 html.hc .open-day::before{display:none}
 .open-day>*{position:relative}
 @media (min-width:900px){.open-day{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px}}
@@ -1060,7 +1063,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
 <header class="site-header" id="top">
   <div class="wrap header-bar">
     <a class="brand" href="index.html">
-      <span class="logo"><img src="img/logo.png" alt="Логотип ліцею" width="48" height="48" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono" aria-hidden="true">ГЛ</span></span>
+      <span class="logo"><img src="brand/logo/mark.svg" alt="Логотип ліцею" width="48" height="48" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono" aria-hidden="true">ГЛ</span></span>
       <span class="brand-text"><span class="brand-name">Городищенський ліцей</span><span class="brand-sub">Черкащина · з 2003 року</span></span>
     </a>
     <nav class="main-nav" aria-label="Основна навігація">
@@ -1087,7 +1090,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
   <div class="sheet-inner">
     <div class="sheet-head">
       <span class="brand" aria-hidden="true">
-        <span class="logo"><img src="img/logo.png" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono">ГЛ</span></span>
+        <span class="logo"><img src="brand/logo/mark.svg" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono">ГЛ</span></span>
         <span class="brand-text"><span class="brand-name">Городищенський ліцей</span></span>
       </span>
       <button class="icon-btn sheet-close" type="button" aria-label="Закрити меню"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
@@ -1147,7 +1150,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
         <div class="hero-copy">
           <p class="eyebrow">Для дев’ятикласників і їхніх батьків</p>
           <h1 class="hero-title" id="hero-title">Вступ <span class="hl hl--coral">2027</span> — до <span class="hl">академічного ліцею</span></h1>
-          <p class="hero-lead">Набір — до <b>10 класу</b>, після 9-го. 1 вересня 2027 року ліцей відчиняє двері як <b>академічний ліцей</b> — простір сучасної профільної освіти: три роки навчання, профіль з урахуванням твоїх вподобань і спецкурси за власними інтересами.</p>
+          <p class="hero-lead">Набір — до <b>10 класу</b>, після 9-го. 1 вересня 2027 року ліцей відчиняє двері як <b>академічний ліцей</b> — простір сучасної профільної освіти: три роки навчання, профіль з урахуванням ваших вподобань і спецкурси за власними інтересами.</p>
           <div class="hero-cta">
             <a class="btn btn-coral btn-lg" href="#zaiava">Подати заявку <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost btn-lg" href="#kviz">Пройти квіз</a>
@@ -1197,7 +1200,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
           </ul>
           <h3>Хто може вступити</h3>
           <p>Набір — до 10 класу, після 9-го. Набір до 8 класу з 2026 року припинено. Конкурс — лише якщо заяв більше, ніж місць; умови оприлюднимо заздалегідь.</p>
-          <h3>Чому Городищенський ліцей — твій найкращий вибір</h3>
+          <h3>Чому Городищенський ліцей — ваш найкращий вибір</h3>
           <ul class="checks">
             <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Вибір профілю з урахуванням вподобань ліцеїстів</span></li>
             <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Поглиблене вивчення ключових предметів</span></li>
@@ -1223,8 +1226,8 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Профілі з 2027 року</p>
-        <h2 id="profili-title">Три роки — і твій вибір</h2>
-        <p class="sec-lead">Спершу адаптаційний рік, щоб спробувати різне, далі — поглиблено те, що цікавить саме тебе.</p>
+        <h2 id="profili-title">Три роки — і ваш вибір</h2>
+        <p class="sec-lead">Спершу адаптаційний рік, щоб спробувати різне, далі — поглиблено те, що цікавить саме вас.</p>
       </div>
       <ol class="path" role="list">
         <li><span class="path-k">10 клас</span><span class="path-t">Адаптаційний рік</span><span class="path-d">Спільна база для всіх, курси на вибір і консультації — щоб остаточно обрати профіль.</span></li>
@@ -1641,7 +1644,7 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
 <footer class="site-footer">
   <div class="wrap">
     <div class="f-brand">
-      <span class="logo"><img src="img/logo.png" alt="Логотип ліцею" width="52" height="52" loading="lazy" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono" aria-hidden="true">ГЛ</span></span>
+      <span class="logo"><img src="brand/logo/mark.svg" alt="Логотип ліцею" width="52" height="52" loading="lazy" referrerpolicy="no-referrer" onerror="glImgFail(this)"><span class="logo-mono" aria-hidden="true">ГЛ</span></span>
       <div>
         <p class="f-brand-name">Городищенський ліцей</p>
         <p class="f-brand-full">Городищенської міської ради Черкаської області · раніше — Городищенський економічний ліцей</p>

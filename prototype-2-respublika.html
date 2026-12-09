@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Городищенський ліцей — Прототип 2 · Ліцейна республіка</title>
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Концепт головної сторінки Городищенського ліцею: набір до 10 класу, з 1 вересня 2027 року — академічний ліцей з профільним навчанням у 10–12 класах. Новини, спільноти, досягнення.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c0e0a">
@@ -52,7 +53,7 @@ function logoFail(img) {
   --max:1320px;
   --hdr:64px;
   --ease:cubic-bezier(.2,.75,.15,1);
-  --green:#1f8a3b;
+  --green:#1f8864;
   --red-fill:#d9363e;
   --star:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
 }
@@ -129,7 +130,7 @@ html[data-theme="light"] .btn--accent{border-color:var(--on-accent)}
 .media{position:relative;display:block;overflow:hidden;background:
   radial-gradient(120% 90% at 12% 8%,rgba(200,245,60,.55),transparent 55%),
   radial-gradient(90% 80% at 92% 96%,rgba(217,54,62,.62),transparent 60%),
-  linear-gradient(135deg,#1f8a3b 0%,#0c0e0a 78%)}
+  linear-gradient(135deg,#1f8864 0%,#0c0e0a 78%)}
 .media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .media.is-fallback::after{content:"ГЛ";position:absolute;left:16px;bottom:12px;font-family:var(--font-d);font-weight:900;font-size:clamp(1.4rem,3vw,2.4rem);letter-spacing:-.03em;color:rgba(241,243,232,.9)}
 .media.is-fallback::before{content:"";position:absolute;right:16px;top:16px;width:22px;height:22px;background:#d9363e;clip-path:var(--star)}
@@ -140,7 +141,9 @@ html[data-theme="light"] .btn--accent{border-color:var(--on-accent)}
 .hdr-in{display:flex;align-items:center;gap:12px;height:var(--hdr)}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;text-decoration:none;flex:none}
 .brand-mark{width:44px;height:44px;flex:none;display:grid;place-items:center}
-.brand-mark img{width:44px;height:44px;object-fit:cover;object-position:1.2% 50%;clip-path:circle(44.5% at 50% 49.7%)}
+/* the mark from brand/logo/ (8.12): whole circle, white rim on the dark theme */
+.brand-mark img{width:44px;height:44px;object-fit:contain;border-radius:50%}
+html[data-theme="dark"] .brand-mark img{background:#fff;padding:2px}
 .brand-name{font-family:var(--font-d);font-weight:700;font-size:.7rem;line-height:1.2;letter-spacing:.02em;text-transform:uppercase}
 .mono{position:relative;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:.85rem;letter-spacing:-.02em}
 .mono::after{content:"";position:absolute;top:0;right:0;width:13px;height:13px;background:var(--red-fill);clip-path:var(--star)}
@@ -528,7 +531,7 @@ html[data-theme="light"] .opt-input:checked + .opt-box{border-color:var(--on-acc
 .lb-media{display:grid;place-items:center;min-height:0;transition:opacity .25s}
 .lb-media.is-loading{opacity:.35}
 .lb-media img{max-width:100%;max-height:calc(100vh - 190px);width:auto;height:auto;object-fit:contain;border-radius:4px}
-.lb-media.is-fallback{position:relative;align-self:center;justify-self:center;width:min(100%,900px);aspect-ratio:16/10;border-radius:4px;background:radial-gradient(120% 90% at 12% 8%,rgba(200,245,60,.55),transparent 55%),radial-gradient(90% 80% at 92% 96%,rgba(217,54,62,.62),transparent 60%),linear-gradient(135deg,#1f8a3b 0%,#0c0e0a 78%)}
+.lb-media.is-fallback{position:relative;align-self:center;justify-self:center;width:min(100%,900px);aspect-ratio:16/10;border-radius:4px;background:radial-gradient(120% 90% at 12% 8%,rgba(200,245,60,.55),transparent 55%),radial-gradient(90% 80% at 92% 96%,rgba(217,54,62,.62),transparent 60%),linear-gradient(135deg,#1f8864 0%,#0c0e0a 78%)}
 .lb-media.is-fallback::after{content:"Фото тимчасово недоступне";position:absolute;left:20px;bottom:16px;font-weight:800;color:#f1f3e8}
 .lb-cap{margin:0 auto;max-width:62ch;text-align:center;font-weight:700}
 .lb-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px}
@@ -619,7 +622,7 @@ address{font-style:normal}
 <header class="hdr" id="top">
   <div class="wrap hdr-in">
     <a class="brand" href="#top" aria-label="Городищенський ліцей — на початок сторінки">
-      <span class="brand-mark"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
+      <span class="brand-mark"><img src="brand/logo/mark.svg" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
       <span class="brand-name">Городищенський<br>ліцей</span>
     </a>
 
@@ -725,7 +728,7 @@ address{font-style:normal}
   <div class="wrap">
     <div class="menu-top">
       <a class="brand" href="#top" aria-label="Городищенський ліцей — на початок сторінки">
-        <span class="brand-mark"><img src="img/logo.png" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
+        <span class="brand-mark"><img src="brand/logo/mark.svg" alt="Логотип Городищенського ліцею" width="44" height="44" onerror="logoFail(this)"></span>
         <span class="brand-name">Городищенський<br>ліцей</span>
       </a>
       <button class="icon-btn" id="menu-close" type="button" aria-label="Закрити меню">

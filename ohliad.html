@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Редизайн сайту ліцею</title>
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Аудит сайту Городищенського ліцею і три інтерактивні прототипи нового дизайну.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,20 +13,20 @@
 <style>
 :root{
   --bg:#f6f4ee; --surface:#ffffff; --surface-2:#efece4; --ink:#16181d; --ink-2:#4a4f59; --ink-3:#6b707a;
-  --line:#e2ddd2; --green:#1f7a3d; --green-ink:#14582b; --green-soft:#e3f1e6; --red:#c8323a; --red-soft:#fbe7e7;
+  --line:#e2ddd2; --green:#1f785a; --green-ink:#145740; --green-soft:#e2f1ec; --red:#c8323a; --red-soft:#fbe7e7;
   --amber:#a86400; --amber-soft:#fdf0d8; --blue:#2856c7; --blue-soft:#e6ecfb;
   --radius:18px; --shadow:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.05);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#121417; --surface:#1a1d22; --surface-2:#22262c; --ink:#eef0f3; --ink-2:#b9bec8; --ink-3:#8d939e;
-    --line:#2d323a; --green:#5cc47c; --green-ink:#8fe0a6; --green-soft:#1d3226; --red:#ff7a7f; --red-soft:#3a2023;
+    --line:#2d323a; --green:#57c29e; --green-ink:#8adfc2; --green-soft:#1d322b; --red:#ff7a7f; --red-soft:#3a2023;
     --amber:#f0b45a; --amber-soft:#3a2d17; --blue:#8aa8ff; --blue-soft:#1f2740; --shadow:none;
   }
 }
 :root[data-theme="dark"]{
   --bg:#121417; --surface:#1a1d22; --surface-2:#22262c; --ink:#eef0f3; --ink-2:#b9bec8; --ink-3:#8d939e;
-  --line:#2d323a; --green:#5cc47c; --green-ink:#8fe0a6; --green-soft:#1d3226; --red:#ff7a7f; --red-soft:#3a2023;
+  --line:#2d323a; --green:#57c29e; --green-ink:#8adfc2; --green-soft:#1d322b; --red:#ff7a7f; --red-soft:#3a2023;
   --amber:#f0b45a; --amber-soft:#3a2d17; --blue:#8aa8ff; --blue-soft:#1f2740; --shadow:none;
 }
 *{box-sizing:border-box}
@@ -88,13 +89,13 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin
 /* mini previews (pure CSS sketches of each direction) */
 .m1{background:#faf8f3;font-family:Manrope,sans-serif;color:#16181d;padding:14px}
 .m1 .bar{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800}
-.m1 .bar i{width:16px;height:16px;border-radius:50%;background:#1f7a3d}
-.m1 .bar s{margin-left:auto;text-decoration:none;background:#1f7a3d;color:#fff;border-radius:6px;padding:3px 7px;font-weight:700}
+.m1 .bar i{width:16px;height:16px;border-radius:50%;background:#1f785a}
+.m1 .bar s{margin-left:auto;text-decoration:none;background:#1f785a;color:#fff;border-radius:6px;padding:3px 7px;font-weight:700}
 .m1 .h{font-size:19px;font-weight:800;line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em;max-width:12ch}
 .m1 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .m1 .tiles span{height:30px;border-radius:9px;background:#fff;border:1px solid #e6e1d6;font-size:9px;font-weight:700;display:flex;align-items:center;padding:0 7px}
-.m1 .tiles span:first-child{background:#e3f1e6;border-color:#cfe6d5;color:#14582b}
-.m1 .photo{position:absolute;right:14px;top:44px;width:38%;height:76px;border-radius:12px;background:linear-gradient(135deg,#2c8a4b,#8fc79c)}
+.m1 .tiles span:first-child{background:#e2f1ec;border-color:#cee5dd;color:#145740}
+.m1 .photo{position:absolute;right:14px;top:44px;width:38%;height:76px;border-radius:12px;background:linear-gradient(135deg,#2b8869,#8cc6b2)}
 .m2{background:#0f1012;color:#f3f3f0;font-family:Unbounded,sans-serif;padding:14px}
 .m2 .h{font-size:23px;line-height:1;font-weight:700;letter-spacing:-.02em;margin-top:18px}
 .m2 .h em{font-style:normal;color:#d4f53c}
@@ -107,13 +108,13 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin
 .m3{background:#eef2f7;font-family:Rubik,sans-serif;color:#1a2433;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
 .m3 .card{background:#fff;border-radius:12px;padding:9px;font-size:9px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .m3 .now{grid-column:1/-1;display:flex;align-items:center;gap:10px}
-.m3 .ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(#1f8a3b 0 64%,#dfe6ee 0);display:grid;place-items:center;flex:none}
+.m3 .ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(#1f8864 0 64%,#dfe6ee 0);display:grid;place-items:center;flex:none}
 .m3 .ring::after{content:"";width:28px;height:28px;border-radius:50%;background:#fff}
 .m3 .now b{display:block;font-size:12px}
-.m3 .pill{display:inline-block;background:#e3f4e8;color:#16733a;border-radius:999px;padding:1px 6px;font-weight:600}
+.m3 .pill{display:inline-block;background:#e2f4ee;color:#167252;border-radius:999px;padding:1px 6px;font-weight:600}
 .m3 .tabs{position:absolute;left:0;right:0;bottom:0;height:30px;background:#fff;border-top:1px solid #dde3ea;display:flex;justify-content:space-around;align-items:center}
 .m3 .tabs span{width:16px;height:4px;border-radius:2px;background:#c6cfda}
-.m3 .tabs span:first-child{background:#1f8a3b}
+.m3 .tabs span:first-child{background:#1f8864}
 
 /* chosen variant */
 .finals{display:grid;gap:20px}
@@ -126,11 +127,11 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin
 .final h3{margin:0;font-size:22px;letter-spacing:-.01em}
 .final p{margin:0;color:var(--ink-2)}
 .final .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;padding:0 18px;align-self:flex-start}
-:root[data-theme="dark"] .final .go{color:#0d1a12}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .final .go{color:#0d1a12}}
-.m1 .nowcard{margin:14px 0 10px;background:#1f7a3d;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:9.5px;max-width:72%}
+:root[data-theme="dark"] .final .go{color:#0d1a15}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .final .go{color:#0d1a15}}
+.m1 .nowcard{margin:14px 0 10px;background:#1f785a;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:9.5px;max-width:72%}
 .m1 .nowcard .ring{width:36px;height:36px;border-radius:50%;background:conic-gradient(#fff 0 22%,rgba(255,255,255,.25) 0);display:grid;place-items:center;flex:none}
-.m1 .nowcard .ring::after{content:"";width:26px;height:26px;border-radius:50%;background:#1f7a3d}
+.m1 .nowcard .ring::after{content:"";width:26px;height:26px;border-radius:50%;background:#1f785a}
 .m1 .nowcard em{font-style:normal;display:block;opacity:.85}
 .m1 .nowcard b{display:block;font-size:13px}
 .final .m2 .row{bottom:14px}
