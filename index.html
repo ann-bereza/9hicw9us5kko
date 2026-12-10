@@ -714,6 +714,42 @@ html.hc .site-footer .switch[aria-pressed="true"] .switch-track::after{backgroun
 .announce a:hover{text-decoration-thickness:2px}
 .announce .i{width:1em;height:1em;vertical-align:-.12em}
 @media (max-width:600px){.announce-in{padding-block:10px}.announce-k{display:none}.announce-t{flex-basis:100%;font-size:.92rem}}
+/* ===== Новини освіти (на сайті Joomla — модуль mod_gl_links, макет home: заголовки зі стрічок оновлюються самі; тут — знімок 10.12) ===== */
+.section.gle{padding-top:0}
+.gle-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1024px){.gle-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}}
+.gle-news{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:640px){.gle-news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639.98px){.gle-news>li:nth-child(n+4){display:none}}
+@media (min-width:1024px){.gle-news{gap:20px}}
+.gle-card{position:relative;display:flex;flex-direction:column;gap:.5rem;min-width:0;margin:0;padding:1.1rem 1.2rem 1.25rem;border:var(--bw) solid var(--line);border-radius:22px;background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.gle-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+.gle-card:has(.stretched:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.gle-card .stretched:focus-visible{outline:none}
+.gle-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin:0;font-size:.8rem;font-weight:600;color:var(--muted)}
+.gle-src{color:var(--green);font-weight:800;letter-spacing:.02em}
+.gle-title{margin:0;font-size:1.08rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;overflow-wrap:break-word}
+.gle-title a{color:var(--ink);text-decoration:none}
+.gle-title a:hover{text-decoration:underline;text-underline-offset:.15em}
+.gle-side{display:flex;flex-direction:column;gap:.8rem;min-width:0;padding:1.1rem 1.1rem 1.2rem;border:var(--bw) solid var(--line);border-radius:22px;background:var(--surface-2)}
+.gle-side-h{margin:0;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.gle-sites{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;margin:0;padding:0;list-style:none}
+.gle-site{position:relative;display:flex;align-items:center;gap:.8rem;min-width:0;margin:0;padding:.7rem 2.2rem .7rem .7rem;border:var(--bw) solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.gle-badge{display:inline-grid;place-items:center;flex:none;min-width:3.7rem;height:2.6rem;padding:0 .5rem;border-radius:12px;font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:.95rem;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.gle-site[data-tone="g"] .gle-badge{background:var(--green-soft);color:var(--green)}
+.gle-site[data-tone="c"] .gle-badge{background:var(--coral-soft);color:var(--coral-ink)}
+.gle-site[data-tone="s"] .gle-badge{background:var(--sand);color:var(--law-ink)}
+.gle-site-name{display:grid;gap:.15rem;min-width:0}
+.gle-site-name a{color:var(--ink);font-weight:800;font-size:.95rem;line-height:1.3;text-decoration:none;overflow-wrap:break-word}
+.gle-site-name a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.gle-site-name a:focus-visible{outline:none}
+.gle-site-name a:focus-visible::after{outline:3px solid var(--focus);outline-offset:3px}
+.gle-site-host{font-size:.8rem;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.gle-ext{position:absolute;top:50%;right:.85rem;width:1rem;height:1rem;margin-top:-.5rem;color:var(--muted)}
+.gle-site:has(a:hover){border-color:var(--green);box-shadow:var(--shadow)}
+.gle-site:has(a:hover) .gle-site-name a{color:var(--green)}
+html.hc .gle-badge{border:2px solid currentColor}
+html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
 </style>
 </head>
 <body><div role="note" style="position:relative;z-index:2147483000;margin:0;padding:9px 16px;background:#16181d;color:#f3f3f0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;text-align:center">Концепт редизайну сайту gorliceum.ck.ua — <b>не офіційний сайт ліцею</b>. Контент і фото — із сайту й афіші ліцею станом на 8 грудня 2026. <a href="ohliad.html" style="color:#c8f53c;font-weight:700">Про концепт і всі варіанти →</a></div>
@@ -1112,6 +1148,60 @@ html.hc .site-footer .switch[aria-pressed="true"] .switch-track::after{backgroun
       <div class="news-foot">
         <p class="news-count" id="news-count" aria-live="polite"></p>
         <button class="btn btn-ghost" type="button" id="news-more" aria-controls="news-grid">Показати ще</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7a. Новини освіти: на сайті Joomla заголовки йдуть зі стрічки УЦОЯО й оновлюються самі
+       (модуль mod_gl_links, макет home); тут — знімок 10.12. МОН і ДСЯО стрічку програмам не віддають, тому лише посилання. -->
+  <section class="section gle" id="osvita" aria-labelledby="gle-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow">Освіта України</p>
+          <h2 id="gle-title">Новини освіти</h2>
+        </div>
+        <a class="link" href="#">Усі корисні посилання <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="gle-grid">
+        <ul class="gle-news" role="list">
+          <li class="gle-card">
+            <p class="gle-meta"><span class="gle-src" title="Український центр оцінювання якості освіти">УЦОЯО</span><time datetime="2026-12-09">9 грудня</time></p>
+            <h3 class="gle-title"><a class="stretched" href="https://testportal.gov.ua/vorog-shukaye-informatsiyu-zahysty-yiyi/">Ворог шукає інформацію. Захисти її</a></h3>
+          </li>
+          <li class="gle-card">
+            <p class="gle-meta"><span class="gle-src" title="Український центр оцінювання якості освіти">УЦОЯО</span><time datetime="2026-12-04">4 грудня</time></p>
+            <h3 class="gle-title"><a class="stretched" href="https://testportal.gov.ua/sertyfikatsiya-2027-yakym-bude-test/">Сертифікація-2027: яким буде тест</a></h3>
+          </li>
+          <li class="gle-card">
+            <p class="gle-meta"><span class="gle-src" title="Український центр оцінювання якості освіти">УЦОЯО</span><time datetime="2026-12-03">3 грудня</time></p>
+            <h3 class="gle-title"><a class="stretched" href="https://testportal.gov.ua/chetvertyj-tsykl-zzmyapo-ukrayina-prodovzhuye-doslidzhuvaty-yakist-pochatkovoyi-osvity/">Четвертий цикл ЗЗМЯПО: Україна продовжує досліджувати якість початкової освіти</a></h3>
+          </li>
+          <li class="gle-card">
+            <p class="gle-meta"><span class="gle-src" title="Український центр оцінювання якості освіти">УЦОЯО</span><time datetime="2026-11-25">25 листопада</time></p>
+            <h3 class="gle-title"><a class="stretched" href="https://testportal.gov.ua/depersonifikovani-dani-uchasnykiv-vstupnyh-vyprobuvan-do-magistratury-j-aspirantury-2026/">Деперсоніфіковані дані учасників вступних випробувань до магістратури й аспірантури — 2026</a></h3>
+          </li>
+        </ul>
+        <div class="gle-side">
+          <h3 class="gle-side-h">Новини на офіційних сайтах</h3>
+          <ul class="gle-sites" role="list">
+            <li class="gle-site" data-tone="g">
+              <span class="gle-badge" aria-hidden="true">МОН</span>
+              <span class="gle-site-name"><a href="https://mon.gov.ua/">Міністерство освіти і науки України</a><span class="gle-site-host">mon.gov.ua</span></span>
+              <svg class="i gle-ext" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>
+            </li>
+            <li class="gle-site" data-tone="c">
+              <span class="gle-badge" aria-hidden="true">ДСЯО</span>
+              <span class="gle-site-name"><a href="https://sqe.gov.ua/">Державна служба якості освіти України</a><span class="gle-site-host">sqe.gov.ua</span></span>
+              <svg class="i gle-ext" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>
+            </li>
+            <li class="gle-site" data-tone="s">
+              <span class="gle-badge" aria-hidden="true">УЦОЯО</span>
+              <span class="gle-site-name"><a href="https://testportal.gov.ua/news/">Український центр оцінювання якості освіти</a><span class="gle-site-host">testportal.gov.ua</span></span>
+              <svg class="i gle-ext" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
