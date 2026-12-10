@@ -44,7 +44,7 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
   --sand:#252638;--law-ink:#e9c47e;
   --focus:#8fb4ff;
   --ph-bg:#3a3010;--ph-ink:#ffdf8a;--ph-line:#8a7124;
-  --deep:#0b291e;--deep-2:#0f3326;--on-deep:#eef4ee;--on-deep-muted:#b2c7c0;--deep-accent:#a0e3cc;
+  --deep:#0b2a2f;--deep-2:#0f343a;--on-deep:#eef4ee;--on-deep-muted:#b0c8c9;--deep-accent:#9fe3d6;
   --cap-bg:rgba(17,24,42,.86);--cap-ink:#eceff4;
   --dot:rgba(92,214,172,.10);--glow-g:rgba(71,190,149,.10);--glow-c:rgba(255,143,128,.06);
   --backdrop:rgba(0,0,0,.6);
@@ -61,7 +61,7 @@ function glImgFail(img){if(!img)return;img.onerror=null;var p=img.parentNode;if(
     --sand:#252638;--law-ink:#e9c47e;
     --focus:#8fb4ff;
     --ph-bg:#3a3010;--ph-ink:#ffdf8a;--ph-line:#8a7124;
-    --deep:#0b291e;--deep-2:#0f3326;--on-deep:#eef4ee;--on-deep-muted:#b2c7c0;--deep-accent:#a0e3cc;
+    --deep:#0b2a2f;--deep-2:#0f343a;--on-deep:#eef4ee;--on-deep-muted:#b0c8c9;--deep-accent:#9fe3d6;
     --cap-bg:rgba(17,24,42,.86);--cap-ink:#eceff4;
     --dot:rgba(92,214,172,.10);--glow-g:rgba(71,190,149,.10);--glow-c:rgba(255,143,128,.06);
     --backdrop:rgba(0,0,0,.6);
@@ -568,6 +568,9 @@ html.hc .nc-title a{text-decoration:underline}
 .numbers{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);--focus:#9cc0ff}
 html.hc .numbers{--focus:#ffd400}
 .numbers::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40rem 22rem at 100% 0%,rgba(217,54,62,.18),transparent 60%),radial-gradient(36rem 24rem at 0% 100%,rgba(71,190,149,.16),transparent 60%)}
+/* Dark theme: «Морська хвиля» band and footer (10.12, the user picked it from brand/pryklad-zelenyi-temna-tema.html); the green glow follows the teal */
+:root[data-theme="dark"] .numbers::before{background:radial-gradient(40rem 22rem at 100% 0%,rgba(217,54,62,.14),transparent 60%),radial-gradient(36rem 24rem at 0% 100%,rgba(64,200,188,.16),transparent 60%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .numbers::before{background:radial-gradient(40rem 22rem at 100% 0%,rgba(217,54,62,.14),transparent 60%),radial-gradient(36rem 24rem at 0% 100%,rgba(64,200,188,.16),transparent 60%)}}
 html.hc .numbers::before{display:none}
 .numbers .wrap{position:relative}
 .numbers .eyebrow{color:var(--deep-accent)}
