@@ -933,6 +933,7 @@ html.hc .faq-ico{border:2px solid var(--ink)}
 .fs{min-width:0;margin:0;padding:0;border:0}
 .fs legend,.lbl{display:block;padding:0;margin-bottom:.55rem;font-size:1rem;font-weight:800}
 .hint{display:block;margin:-.3rem 0 .55rem;font-size:.85rem;color:var(--muted)}
+.lbl-opt{font-weight:600;color:var(--muted)}
 .inp{display:block;width:100%;min-height:3.25rem;padding:.7rem 1rem;border-radius:14px;border:var(--bw) solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-weight:600}
 .inp:hover{border-color:var(--muted)}
 .inp:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--green)}
@@ -1616,11 +1617,18 @@ html.hc .split-m{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,tr
             <p class="err" id="err-name" hidden></p>
           </div>
 
-          <div class="field" id="grp-contact">
-            <label class="lbl" for="f-contact">Телефон або e-mail</label>
-            <span class="hint" id="hint-contact">Наприклад, +380 XX XXX XX XX або адреса ел. пошти.</span>
-            <input class="inp" type="text" id="f-contact" name="contact" aria-describedby="hint-contact err-contact">
-            <p class="err" id="err-contact" hidden></p>
+          <div class="field" id="grp-phone">
+            <label class="lbl" for="f-phone">Номер телефону</label>
+            <span class="hint" id="hint-phone">Наприклад, +380 XX XXX XX XX. Зателефонуємо саме на нього.</span>
+            <input class="inp" type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" aria-required="true" aria-describedby="hint-phone err-phone">
+            <p class="err" id="err-phone" hidden></p>
+          </div>
+
+          <div class="field" id="grp-email">
+            <label class="lbl" for="f-email">E-mail <span class="lbl-opt">(за бажанням)</span></label>
+            <span class="hint" id="hint-email">Якщо зручніше отримати відповідь листом.</span>
+            <input class="inp" type="email" id="f-email" name="email" autocomplete="email" aria-describedby="hint-email err-email">
+            <p class="err" id="err-email" hidden></p>
           </div>
 
           <div class="field" id="grp-consent">
@@ -2420,7 +2428,7 @@ function pickProfile(key, source) {
 }
 $$('.pf-pick').forEach(b => b.addEventListener('click', () => pickProfile(b.dataset.pick, 'card')));
 
-const fName = $('#f-name'), fContact = $('#f-contact'), fConsent = $('#f-consent');
+const fName = $('#f-name'), fPhone = $('#f-phone'), fEmail = $('#f-email'), fConsent = $('#f-consent');
 const checkedVal = name => { const r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; };
 const RULES = [
   { group: 'grp-class', err: 'err-class', focus: 'y27', inputs: () => $$('input[name="rik"]', form),
@@ -2432,14 +2440,19 @@ const RULES = [
       if (v.length < 2 || !/[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(v)) return 'Схоже, ім’я введено не повністю.';
       return '';
     } },
-  { group: 'grp-contact', err: 'err-contact', focus: 'f-contact', inputs: () => [fContact],
+  { group: 'grp-phone', err: 'err-phone', focus: 'f-phone', inputs: () => [fPhone],
     check: () => {
-      const v = fContact.value.trim();
-      if (!v) return 'Вкажіть телефон або e-mail.';
-      const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      const v = fPhone.value.trim();
+      if (!v) return 'Вкажіть номер телефону.';
       const digits = v.replace(/\D/g, '');
       const isPhone = /^\+?[\d\s()\-]+$/.test(v) && digits.length >= 10 && digits.length <= 13;
-      return (isMail || isPhone) ? '' : 'Потрібен телефон (щонайменше 10 цифр) або e-mail на кшталт name@example.com.';
+      return isPhone ? '' : 'Перевірте номер: потрібно 10–13 цифр, наприклад +380 XX XXX XX XX.';
+    } },
+  { group: 'grp-email', err: 'err-email', focus: 'f-email', inputs: () => [fEmail],
+    check: () => {
+      const v = fEmail.value.trim();
+      if (!v) return '';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Перевірте e-mail: він має бути на кшталт name@example.com. Або залиште поле порожнім.';
     } },
   { group: 'grp-consent', err: 'err-consent', focus: 'f-consent', inputs: () => [fConsent],
     check: () => fConsent.checked ? '' : 'Позначте згоду — без неї заявку не надіслати.' }
