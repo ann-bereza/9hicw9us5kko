@@ -126,7 +126,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
         <figure><img src="logo/favicon-32.png" width="16" height="16" alt="">16 px</figure>
       </div>
       <div class="tab-demo"><img src="logo/favicon.svg" alt="">Городищенський ліцей</div>
-      <p class="sub" style="margin-top:10px">Вкладка браузера. Для телефонів, коли сайт додають на головний екран, є окремий значок 180×180 на білому тлі (<code>apple-touch-icon.png</code>).</p>
+      <p class="sub" style="margin-top:10px">Вкладка браузера. Для телефонів, коли сайт додають на головний екран, є окремий значок 180×180 на білому тлі.</p>
     </div>
   </div>
 
@@ -145,29 +145,28 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="sw"><div style="background:var(--r)"></div><p><b>Кораловий червоний</b><code>HEX #E4484A</code><code>RGB 228 72 74</code>центральна фігура, зірки, обкладинка</p></div>
     <div class="sw"><div style="background:var(--n)"></div><p><b>Темно-синій</b><code>HEX #161F36</code><code>RGB 22 31 54</code>голови, шапочки, сторінки книжки</p></div>
   </div>
-  <p class="note" style="margin-top:12px">На новому сайті зараз інший зелений, трав’яний (<code>#1F8A3B</code>). Його варто підлаштувати під зелений лого.</p>
+  <p class="note" style="margin-top:12px">З 8 грудня сайт перейшов на зелений лого. Для тексту й кнопок там темніший відтінок того самого зеленого, #0C7450, бо світлий зелений на білому читається погано.</p>
 
   <h2>Шрифт</h2>
   <div class="card">
     <div class="font-sample">VIVAT ЛІЦЕЙ! Городищенський ліцей</div>
-    <p class="sub" style="margin-top:8px">Sofia Sans Semi Condensed, SemiBold (600). Вільний шрифт із ліцензією SIL Open Font License: його можна безкоштовно використовувати в лого, на сайті й у друці. Файли шрифту й текст ліцензії лежать у <code>brand_raw/fonts/</code>.</p>
+    <p class="sub" style="margin-top:8px">Sofia Sans Semi Condensed, SemiBold (600). Вільний шрифт із ліцензією SIL Open Font License: його можна безкоштовно використовувати в лого, на сайті й у друці.</p>
   </div>
 
-  <h2>Файли</h2>
-  <p class="note">Усе лежить у папці <code>brand/logo/</code>.</p>
+  <h2>Що де використовувати</h2>
   <div class="tbl"><table class="files">
-    <tr><th>Файл</th><th>Що це</th><th>Де використовувати</th></tr>
-    <tr><td><code>logo.svg</code>, <code>logo-1024/512/256.png</code></td><td>основне лого</td><td>сайт, документи, презентації, друк</td></tr>
-    <tr><td><code>logo-dark-bg.svg</code>, <code>…-512.png</code></td><td>лого з білою облямівкою</td><td>темне тло, фото, футер сайту</td></tr>
-    <tr><td><code>logo-green.svg</code>, <code>logo-navy.svg</code> (+ PNG 1024)</td><td>лого одним кольором</td><td>печатки, бланки, вишивка, гравіювання</td></tr>
-    <tr><td><code>mark.svg</code>, <code>mark-512/256/128/64.png</code></td><td>знак без напису</td><td>шапка сайту, аватар у соцмережах, малі розміри</td></tr>
-    <tr><td><code>mark-dark-bg.svg</code>, <code>…-256.png</code></td><td>знак з білою облямівкою</td><td>темне тло</td></tr>
-    <tr><td><code>favicon.ico</code>, <code>favicon.svg</code>, <code>favicon-32.png</code></td><td>значок вкладки (16, 32, 48 px)</td><td>сайт: вкладка браузера, закладки</td></tr>
-    <tr><td><code>apple-touch-icon.png</code></td><td>значок 180×180 на білому</td><td>сайт: іконка на головному екрані телефона</td></tr>
-    <tr><td><code>emblem.svg</code></td><td>малюнок без кільця</td><td>заставки, грамоти, оформлення</td></tr>
+    <tr><th>Що це</th><th>Формати</th><th>Де використовувати</th></tr>
+    <tr><td>основне лого</td><td>SVG, PNG</td><td>сайт, документи, презентації, друк</td></tr>
+    <tr><td>лого з білою облямівкою</td><td>SVG, PNG</td><td>темне тло, фото, футер сайту</td></tr>
+    <tr><td>лого одним кольором: зелене й темно-синє</td><td>SVG, PNG</td><td>печатки, бланки, вишивка, гравіювання</td></tr>
+    <tr><td>знак без напису</td><td>SVG, PNG</td><td>шапка сайту, аватар у соцмережах, малі розміри</td></tr>
+    <tr><td>знак з білою облямівкою</td><td>SVG, PNG</td><td>темне тло</td></tr>
+    <tr><td>значок вкладки (16, 32, 48 px)</td><td>ICO, SVG, PNG</td><td>сайт: вкладка браузера, закладки</td></tr>
+    <tr><td>значок 180×180 на білому</td><td>PNG</td><td>сайт: іконка на головному екрані телефона</td></tr>
+    <tr><td>малюнок без кільця</td><td>SVG</td><td>заставки, грамоти, оформлення</td></tr>
   </table></div>
 
-  <footer>Файли збирає скрипт <code>python -I brand/make_logo.py</code> з <code>brand_raw/logo-ref-2.png</code> і шрифту з <code>brand_raw/fonts/</code>. На сайт лого ще не поставлено. Це зробимо в шаблоні сайту: favicon, значок для телефона і знак у шапці замість теперішнього <code>logo-emblem.png</code>.</footer>
+  <footer>Лого перемальовано з фото у вектор, написи — шрифтом Sofia Sans Semi Condensed. На сайті з 8 грудня: знак у шапці, значок вкладки й значок для телефона.</footer>
 </main>
 </body>
 </html>
