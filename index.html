@@ -465,6 +465,8 @@ html.hc .al-t{text-decoration:underline}
 .today-grid{display:grid;gap:16px}
 @media (min-width:960px){.today-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}}
 .today-side{display:grid;gap:16px}
+/* two columns: the substitutions card and the right column end on one line */
+@media (min-width:960px){.today-grid{align-items:stretch}.tt-card{display:flex;flex-direction:column}.tt-card .tt-list{flex:1 0 auto}.today-side{display:flex;flex-direction:column}.bells-card{flex:1 0 auto}}
 .tt-sub{margin-top:.3rem;color:var(--muted);font-size:.92rem;font-weight:600}
 .tt-controls{display:flex;flex-wrap:wrap;gap:4px 24px}
 .seg{border:0;margin:1rem 0 0;padding:0;min-width:0}
@@ -516,13 +518,27 @@ html.hc .progress span{background:var(--ink)}
 .year-list li:last-child{border-bottom:0}
 .year-list .is-current{color:var(--green);font-weight:800}
 .yl-now{display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:6px;background:var(--green);color:var(--on-green);font-size:.7rem;font-weight:800;vertical-align:middle}
-.subs-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
-.subs-cls{grid-row:span 2;align-self:start;min-width:3.4rem;padding:.35rem .5rem;border-radius:10px;background:var(--coral-soft);color:var(--coral-ink);font-size:.9rem;font-weight:800;text-align:center}
-html.hc .subs-cls{border:2px solid var(--ink)}
-.subs-what{font-weight:800;font-size:.92rem}
-.subs-change{font-size:.9rem;color:var(--ink-2)}
-.subs-change s{color:var(--muted)}
-.subs-none{padding:.75rem 0;color:var(--muted);font-size:.88rem}
+/* substitutions inside the day's lessons */
+.tt-chg{display:inline-block;margin-left:.15rem;padding:.05rem .45rem;border-radius:999px;background:var(--coral-soft);color:var(--coral-ink);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:.12em;white-space:nowrap}
+html.hc .tt-chg{border:1px solid currentColor}
+.tt-was{color:var(--muted);font-weight:600;font-size:.88em}
+.tt-subs{margin:.75rem 0 0;padding:.6rem .8rem;border-radius:12px;background:var(--surface-2);font-size:.88rem;line-height:1.45}
+/* «Розклад дзвінків» */
+.bells{margin:.6rem 0 0;padding:0;list-style:none}
+.bell{display:grid;grid-template-columns:1.9rem auto minmax(0,1fr);align-items:center;gap:.7rem;padding:.4rem .5rem;border-radius:12px}
+.bell+.bell{border-top:1px dashed var(--line)}
+.bell-n{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--surface-2);font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bell-t{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bell-now:not(:empty){margin-left:.5rem;padding:.12rem .5rem;border-radius:999px;background:var(--green);color:var(--on-green);font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;vertical-align:.1em}
+.brk{justify-self:end;padding:.1rem .5rem;border-radius:999px;color:var(--muted);font-size:.78rem;line-height:1.3;text-align:right}
+.brk--big{border-radius:10px;background:var(--green-soft);color:var(--green);font-weight:800;text-align:center}
+.brk:not(.brk--big){white-space:nowrap}
+.brk.is-now{box-shadow:inset 0 0 0 2px var(--green);color:var(--green);font-weight:800}
+.bell.is-now{background:var(--green-soft);border-top-color:transparent}
+.bell.is-now+.bell{border-top-color:transparent}
+.bell.is-now .bell-n{background:var(--green);color:var(--on-green)}
+.bell.is-done .bell-t{color:var(--muted);font-weight:600}
+html.hc .bell.is-now{outline:2px solid var(--ink)}
 
 /* ===== News ===== */
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 12px;padding:4px 16px 10px;scrollbar-width:thin}
@@ -1071,10 +1087,10 @@ html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
         <p class="today-when"><span class="today-date" id="today-date">Сьогодні</span><span class="status-chip" id="today-status">Навчальний день</span></p>
       </div>
       <div class="today-grid">
-        <article class="card tt-card" aria-labelledby="tt-title">
+        <article class="card tt-card" id="today-subs" aria-labelledby="tt-title">
           <div class="card-top">
-            <h3 id="tt-title">Розклад уроків</h3>
-            <span class="ex" title="Розкладу дзвінків у відкритому вигляді на сайті немає — час уроків умовний">дзвінки — приклад</span>
+            <h3 id="tt-title">Заміни</h3>
+            <span class="ex" title="Умовні заміни для демонстрації">приклад</span>
           </div>
           <p class="tt-sub" id="tt-sub">І семестр 2026/2027</p>
           <div class="tt-controls">
@@ -1101,7 +1117,8 @@ html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
           </div>
           <div class="tt-note" id="tt-note-box" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="tt-note-txt" id="tt-note"></span></div>
           <ol class="tt-list" id="tt-list" aria-labelledby="tt-title"></ol>
-          <div class="tt-foot"><a class="link" href="#">Повний розклад тижня <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><span>«А / Б» — поділ на групи</span></div>
+          <p class="tt-subs" id="tt-subsum" hidden></p>
+          <div class="tt-foot"><a class="link" href="#">Усі заміни <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><span>«А / Б» — поділ на групи</span></div>
         </article>
 
         <div class="today-side">
@@ -1120,13 +1137,11 @@ html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
             </details>
           </article>
 
-          <article class="card subs-card" id="today-subs" aria-labelledby="subs-title">
+          <article class="card bells-card" id="today-bells" aria-labelledby="bells-title">
             <div class="card-top">
-              <h3 id="subs-title">Заміни <span id="subs-when">на сьогодні</span></h3>
-              <span class="ex" title="Умовні заміни для демонстрації">приклад</span>
+              <h3 id="bells-title">Розклад дзвінків</h3>
             </div>
-            <ul class="subs-list" id="subs-list"></ul>
-            <a class="link" href="#">Усі заміни тижня <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <ol class="bells" id="bells-list"></ol>
           </article>
         </div>
       </div>
@@ -1511,8 +1526,8 @@ const TT = [
 const SUBJ = { 'Англ. мова': 'Англійська мова', 'Фіз. к-ра': 'Фізична культура', 'Заруб. літ.': 'Зарубіжна література', 'Українська літ.': 'Українська література', 'Всесвітня іст.': 'Всесвітня історія', 'Громад. освіта': 'Громадянська освіта', 'Міжнар. гуманіт. право': 'Міжнародне гуманітарне право', 'Фін. грамотність': 'Фінансова грамотність', 'Підпр. і фін. грамотність': 'Підприємництво і фінансова грамотність' };
 const full = s => SUBJ[s] || s;
 const subjPlain = s => s ? s.split(' / ').map(full).join(' / ') : 'вікно';
-/* Bell times — EXAMPLE (not published on the site) */
-const BELLS = [['08:30', '09:15'], ['09:25', '10:10'], ['10:25', '11:10'], ['11:25', '12:10'], ['12:20', '13:05'], ['13:15', '14:00'], ['14:10', '14:55'], ['15:05', '15:50']];
+/* Bell times — the lyceum's real bells (its «Розклад дзвінків» file, 8.12); the long break after the 4th lesson */
+const BELLS = [['08:30', '09:15'], ['09:25', '10:10'], ['10:20', '11:05'], ['11:15', '12:00'], ['12:35', '13:20'], ['13:25', '14:10'], ['14:15', '15:00'], ['15:05', '15:50']];
 const toMin = hm => { const p = hm.split(':'); return +p[0] * 60 + +p[1]; };
 /* School-year structure — EXAMPLE dates 2026/2027 */
 const PERIODS = [
@@ -2185,24 +2200,48 @@ function renderStrip(now) {
     const cur = t >= p.S && t <= p.E;
     return `<li class="${cur ? 'is-current' : ''}"><span>${esc(p.n)}${cur ? '<span class="yl-now">зараз</span>' : ''}</span><span>${rangeFmt(p.S, p.E)}</span></li>`;
   }).join('');
-  /* substitutions — EXAMPLE, derived from the real timetable of the shown school day */
-  const nsd = school ? day0(now) : nextSchoolDay(now, false);
-  const sd = nsd ? wdi(nsd) : 0, rows = TT[sd];
-  const pick = (from, opts) => opts.find(o => from.indexOf(o) < 0) || opts[0];
-  const list = [
-    { cls: '10-Б', n: 4, from: rows[3][2], to: pick(rows[3][2], ['Біологія', 'Хімія']) },
-    { cls: '11-А', n: 6, from: rows[5][3], to: pick(rows[5][3], ['Алгебра', 'Геометрія']) }
-  ];
-  $('#subs-when').textContent = school ? 'на сьогодні' : (nsd && diffDays(now, nsd) === 1 ? 'на завтра' : 'на ' + WD_ACC[sd]);
-  $('#subs-list').innerHTML = list.map(x => `<li><span class="subs-cls">${esc(x.cls)}</span><span class="subs-what">${x.n}-й урок</span><span class="subs-change"><s>${esc(subjText(x.from))}</s> → ${esc(full(x.to))}</span></li>`).join('') + '<li class="subs-none" style="display:block">Для інших класів змін немає.</li>';
 }
 
 /* ---------- Full-day timetable (no duplicated «Зараз…» line: that lives in the card above) ---------- */
-const ttList = $('#tt-list'), ttNote = $('#tt-note'), ttNoteBox = $('#tt-note-box'), ttSub = $('#tt-sub');
+const ttList = $('#tt-list'), ttNote = $('#tt-note'), ttNoteBox = $('#tt-note-box'), ttSub = $('#tt-sub'), ttSum = $('#tt-subsum');
+const nz = t => t.replace(/^0(?=\d)/, '');
+const LAST = Math.max.apply(null, BELLM.map(b => b[1]));
+/* the day the substitutions are announced for: today until the last bell, then the next school day */
+function subsDate(now) {
+  return isSchoolDay(now) && minsOf(now) < LAST ? day0(now) : nextSchoolDay(now, false);
+}
 function ttDefault(now) {
-  if (isSchoolDay(now)) return wdi(now);
-  const n = nextSchoolDay(now, false);
-  return n ? wdi(n) : 0;
+  const d = subsDate(now);
+  return d ? wdi(d) : 0;
+}
+/* substitutions — EXAMPLE, derived from the real timetable of that weekday */
+function exampleSubs(di) {
+  const rows = TT[di];
+  const pick = (from, opts) => opts.find(o => from.indexOf(o) < 0) || opts[0];
+  return [
+    { ci: 2, n: 4, from: rows[3][2], to: pick(rows[3][2], ['Біологія', 'Хімія']) },
+    { ci: 3, n: 6, from: rows[5][3], to: pick(rows[5][3], ['Алгебра', 'Геометрія']) }
+  ];
+}
+/* «Розклад дзвінків»: the same for every class; on a school day the lesson or the break going on now is marked */
+const bellsList = $('#bells-list');
+bellsList.innerHTML = BELLS.map((b, i) => {
+  const nx = BELLM[i + 1], gap = nx ? nx[0] - BELLM[i][1] : 0;
+  const big = gap >= 20 && gap === Math.max.apply(null, BELLM.slice(1).map((x, j) => x[0] - BELLM[j][1]));
+  return `<li class="bell"><span class="bell-n" aria-hidden="true">${i + 1}</span><span class="bell-t"><span class="sr-only">${i + 1}-й урок: </span><time>${nz(b[0])}</time>–<time>${nz(b[1])}</time><span class="bell-now"></span></span>${gap > 0 ? `<span class="brk${big ? ' brk--big' : ''}">${big ? 'велика перерва' : 'перерва'} ${gap}&nbsp;хв</span>` : ''}</li>`;
+}).join('');
+function renderBells(now) {
+  const on = isSchoolDay(now), m = minsOf(now);
+  $$('.bell', bellsList).forEach((li, i) => {
+    const b = BELLM[i], nx = BELLM[i + 1];
+    const cur = on && m >= b[0] && m < b[1], brk = on && !!nx && m >= b[1] && m < nx[0];
+    li.classList.toggle('is-done', on && m >= b[1]);
+    li.classList.toggle('is-now', cur);
+    const tag = $('.bell-now', li);
+    if (tag.textContent !== (cur ? 'зараз' : '')) tag.textContent = cur ? 'зараз' : '';
+    const bk = $('.brk', li);
+    if (bk) bk.classList.toggle('is-now', brk);
+  });
 }
 function ttSubjHTML(s) {
   if (!s) return '<span class="tt-empty">вікно</span>';
@@ -2216,13 +2255,16 @@ let lastTT = null, lastNote = null;
 function renderTT(now) {
   const school = isSchoolDay(now), todayW = school ? wdi(now) : -1, def = ttDefault(now);
   const day = ttSel === null ? def : ttSel;
+  const sdate = subsDate(now), subs = sdate && day === wdi(sdate) ? exampleSubs(day) : null;
+  const mineSub = {};
+  if (subs) subs.forEach(x => { if (x.ci === ttClass) mineSub[x.n] = x; });
   dayRadios.forEach(r => {
     const v = +r.value;
     r.checked = v === day;
     r.closest('.chip-radio').classList.toggle('is-today', v === todayW);
     r.setAttribute('aria-label', cap(TT_DAYS[v]) + (v === todayW ? ' (сьогодні)' : ''));
   });
-  const live = school && day === todayW;
+  const live = school && day === todayW && minsOf(now) < LAST;
   const rows = TT[day].map(r => r[ttClass]);
   while (rows.length && !rows[rows.length - 1]) rows.pop();
   const map = {};
@@ -2236,12 +2278,26 @@ function renderTT(now) {
   const html = rows.map((subj, i) => {
     const n = i + 1, s = map[n] || '';
     const badge = s === 'now' ? '<span class="tt-badge">зараз</span>' : s === 'next' ? '<span class="tt-badge tt-badge--next">далі</span>' : '<span></span>';
-    return `<li class="tt-row${s ? ' is-' + s : ''}"><span class="tt-n" aria-hidden="true">${n}</span><span><span class="tt-s"><span class="sr-only">${n}-й урок${s === 'now' ? ', іде зараз' : s === 'done' ? ', минув' : ''}: </span>${ttSubjHTML(subj)}</span><span class="tt-time"><time>${BELLS[i][0]}</time>–<time>${BELLS[i][1]}</time></span></span>${badge}</li>`;
+    const x = mineSub[n];
+    const what = x ? `${esc(full(x.to))} <span class="tt-chg">заміна</span> <s class="tt-was"><span class="sr-only">за розкладом було </span>${esc(subjText(x.from))}</s>` : ttSubjHTML(subj);
+    return `<li class="tt-row${s ? ' is-' + s : ''}"><span class="tt-n" aria-hidden="true">${n}</span><span><span class="tt-s"><span class="sr-only">${n}-й урок${s === 'now' ? ', іде зараз' : s === 'done' ? ', минув' : ''}: </span>${what}</span><span class="tt-time"><time>${nz(BELLS[i][0])}</time>–<time>${nz(BELLS[i][1])}</time></span></span>${badge}</li>`;
   }).join('');
   if (html !== lastTT) { ttList.innerHTML = html; lastTT = html; }
-  ttSub.textContent = `${TT_CLASSES[ttClass]} клас · ${TT_DAYS[day]}${live ? ', сьогодні' : ''}`;
+  const rel = sdate && day === wdi(sdate) ? diffDays(now, sdate) : null;
+  ttSub.textContent = `${TT_CLASSES[ttClass]} клас · ${TT_DAYS[day]}${rel === 0 ? ', сьогодні' : rel === 1 ? ', завтра' : ''}`;
+  let sum;
+  if (!subs) sum = 'Заміни на цей день ще не оголошено — показано основний розклад.';
+  else {
+    const mine = Object.keys(mineSub).length, others = subs.filter(x => x.ci !== ttClass);
+    const oc = others.map(x => TT_CLASSES[x.ci]).filter((c, i, a) => a.indexOf(c) === i);
+    sum = (mine ? `У ${TT_CLASSES[ttClass]} — ${mine} ${plural(mine, ['заміна', 'заміни', 'замін'])} (позначено в списку).` : `Для ${TT_CLASSES[ttClass]} змін немає.`)
+      + (others.length ? ` В інших класах — ${others.length} (${oc.join(', ')}).` : ' В інших класах змін немає.');
+  }
+  if (ttSum.textContent !== sum) ttSum.textContent = sum;
+  ttSum.hidden = false;
   let msg = '';
   if (day !== def) msg = `Розклад на ${TT_DAYS_ACC[day]}.`;
+  else if (school && sdate && diffDays(now, sdate) > 0) msg = `Уроки на сьогодні закінчилися — показуємо розклад на ${diffDays(now, sdate) === 1 ? 'завтра, ' + TT_DAYS_ACC[day] : TT_DAYS_ACC[day]}.`;
   else if (!school) {
     const nsd = nextSchoolDay(now, false), hol = holidayAt(now);
     if (hol && nsd) msg = `Зараз ${hol.name.toLowerCase()} — показуємо розклад на ${TT_DAYS_ACC[day]}, ${fmtDate(nsd, false)}.`;
@@ -2312,6 +2368,7 @@ function renderTimeBound() {
   renderLive(now);
   renderStrip(now);
   renderTT(now);
+  renderBells(now);
   syncDemoUI(now);
 }
 $('#tt-class').addEventListener('change', e => { if (e.target.name === 'tt-class') setClass(+e.target.value); });
