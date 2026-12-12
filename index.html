@@ -1056,7 +1056,7 @@ html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
               <li><a class="aud-link" href="vstup-2027.html#akademichnyi"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg><span class="al-body"><span class="al-t">Академічний ліцей з 2027 року</span><span class="al-d">Три роки навчання, адаптаційний 10 клас, вибір профілю</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="vstup-2027.html#kviz"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="al-body"><span class="al-t">Квіз: який профіль мені підходить</span><span class="al-d">Кілька запитань — і підказка, з чого почати</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="vstup-2027.html#dokumenty"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span class="al-body"><span class="al-t">Умови і документи</span><span class="al-d">Хто може вступити і що підготувати</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="aud-link" href="vstup-2027.html#yak-vstupyty"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="al-body"><span class="al-t">День відкритих дверей</span><span class="al-d">Подивіться на ліцей зсередини · <span class="ph-x" title="Заглушка: дати на сайті немає">[дата]</span></span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="aud-link" href="vstup-2027.html#yak-vstupyty"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="al-body"><span class="al-t">День відкритих дверей</span><span class="al-d">Подивіться на ліцей зсередини</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="vstup-2027.html#faq"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-care"/></svg><span class="al-body"><span class="al-t">Питання й відповіді</span><span class="al-d">Найчастіші запитання вступників і батьків</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="#about"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg><span class="al-body"><span class="al-t">Ліцей у цифрах</span><span class="al-d">67 учнів, 17 педагогів, 553 випускники</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
             </ul>
@@ -1274,7 +1274,7 @@ html.hc .gle-title a,html.hc .gle-site-name a{text-decoration:underline}
         <ol class="steps">
           <li><span>Оберіть профіль<small>пройдіть квіз або порадьтеся з нами</small></span></li>
           <li><span>Перегляньте умови<small>і перелік документів</small></span></li>
-          <li><span>Прийдіть на День відкритих дверей<small><span class="ph-x" title="Заглушка: дати на сайті немає">[дата]</span></small></span></li>
+          <li><span>Прийдіть на День відкритих дверей<small>дату й програму оголошуємо на сайті</small></span></li>
           <li><span>Подайте документи<small>до ліцею, м. Городище</small></span></li>
         </ol>
       </div>
@@ -1640,7 +1640,7 @@ function sideHTML(sec) {
       return `<p class="side-k">Остання новина</p><a class="side-news" href="#news" data-news="${n.id}"><span class="ph side-ph" data-label="${esc(n.c)}">${imgTag(n.img, 'Фото: ' + n.t)}</span><span class="side-t">${esc(n.t)}</span><span class="side-m">${fmtDate(ymd(n.d), false)} · ${esc(n.c)}</span></a>`;
     }
     case 'support':
-      return `<p class="side-k">Потрібна розмова?</p><p class="side-t">Психолог ліцею підтримує учнів, батьків і вчителів.</p><p class="side-m">Графік прийому: <span class="ph-x" title="Заглушка: графіка на сайті немає">[графік]</span></p><a class="link" href="#">Сторінка психолога ${icon('arrow')}</a>`;
+      return `<p class="side-k">Потрібна розмова?</p><p class="side-t">Психолог ліцею підтримує учнів, батьків і вчителів.</p><p class="side-m">Графік прийому уточнюйте в ліцеї.</p><a class="link" href="#">Сторінка психолога ${icon('arrow')}</a>`;
     default: return '';
   }
 }
