@@ -859,7 +859,7 @@ html.hc .site-footer .switch[aria-pressed="true"] .switch-track::after{backgroun
             <ul class="aud-links" role="list">
               <li><a class="aud-link" href="#vstup"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg><span class="al-body"><span class="al-t">Профілі</span><span class="al-d">STEM, мовно-літературні, соціально-гуманітарні</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span class="al-body"><span class="al-t">Умови і документи</span><span class="al-d">Хто може вступити і що підготувати</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="aud-link" href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="al-body"><span class="al-t">День відкритих дверей</span><span class="al-d">Подивіться на ліцей зсередини · <span class="ph-x" title="Заглушка: дати на сайті немає">[дата]</span></span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="aud-link" href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="al-body"><span class="al-t">День відкритих дверей</span><span class="al-d">Подивіться на ліцей зсередини</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-care"/></svg><span class="al-body"><span class="al-t">Питання й відповіді</span><span class="al-d">Найчастіші запитання вступників і батьків</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="#news"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-news"/></svg><span class="al-body"><span class="al-t">Життя ліцею</span><span class="al-d">Події, проєкти й досягнення ліцеїстів</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
               <li><a class="aud-link" href="#about"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg><span class="al-body"><span class="al-t">Ліцей у цифрах</span><span class="al-d">67 учнів, 17 педагогів, 553 випускники</span></span><svg class="i al-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
@@ -1064,7 +1064,7 @@ html.hc .site-footer .switch[aria-pressed="true"] .switch-track::after{backgroun
         <ol class="steps">
           <li><span>Оберіть профіль<small>пройдіть квіз або порадьтеся з нами</small></span></li>
           <li><span>Перегляньте умови<small>і перелік документів</small></span></li>
-          <li><span>Прийдіть на День відкритих дверей<small><span class="ph-x" title="Заглушка: дати на сайті немає">[дата]</span></small></span></li>
+          <li><span>Прийдіть на День відкритих дверей<small>дату й програму оголошуємо на сайті</small></span></li>
           <li><span>Подайте документи<small>до ліцею, м. Городище</small></span></li>
         </ol>
       </div>
@@ -1426,7 +1426,7 @@ function sideHTML(sec) {
       return `<p class="side-k">Остання новина</p><a class="side-news" href="#news" data-news="${n.id}"><span class="ph side-ph" data-label="${esc(n.c)}">${imgTag(n.img, 'Фото: ' + n.t)}</span><span class="side-t">${esc(n.t)}</span><span class="side-m">${fmtDate(ymd(n.d), false)} · ${esc(n.c)}</span></a>`;
     }
     case 'support':
-      return `<p class="side-k">Потрібна розмова?</p><p class="side-t">Психолог ліцею підтримує учнів, батьків і вчителів.</p><p class="side-m">Графік прийому: <span class="ph-x" title="Заглушка: графіка на сайті немає">[графік]</span></p><a class="link" href="#">Сторінка психолога ${icon('arrow')}</a>`;
+      return `<p class="side-k">Потрібна розмова?</p><p class="side-t">Психолог ліцею підтримує учнів, батьків і вчителів.</p><p class="side-m">Графік прийому уточнюйте в ліцеї.</p><a class="link" href="#">Сторінка психолога ${icon('arrow')}</a>`;
     default: return '';
   }
 }
