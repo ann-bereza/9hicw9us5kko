@@ -383,7 +383,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .prof p{margin-top:.4rem;color:var(--ink-2);font-size:.95rem}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem;list-style:none}
 .pills li{padding:.35rem .8rem;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-weight:800;font-size:.85rem}
-.announce{background:var(--coral);color:#fff;border-radius:16px}
+.announce{background:var(--deep);color:#fff;border-radius:16px}
 .announce-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px}
 .announce-k{flex:none;padding:.15rem .6rem;border-radius:999px;border:2px solid currentColor;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .announce p{flex:1 1 16rem;font-weight:600;line-height:1.45}
@@ -413,6 +413,14 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .app-cap{font-size:.88rem;line-height:1.45}
 .app-cap b{display:block;font-size:1rem}
 .app-cap span{color:var(--muted);font-weight:600}
+.files{margin-bottom:20px}
+.files h3{margin:0 0 .5rem}
+.files-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}
+.files-list a{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none}
+.files-list a:hover{border-color:var(--green)}
+.files-list .i{width:1.6rem;height:1.6rem;flex:none;color:var(--green)}
+.files-list b{display:block;line-height:1.25}
+.files-list small{display:block;color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.35}
 .pair-2{display:grid;gap:20px}
 @media (min-width:820px){.pair-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .paper{box-shadow:0 1px 2px rgba(22,31,54,.08),0 18px 40px -22px rgba(22,31,54,.45);border:1px solid var(--line)}
@@ -422,7 +430,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .b-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .b-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
 .b-url{margin-left:8px;flex:1;min-width:0;max-width:22rem;padding:.2rem .7rem;border-radius:999px;background:var(--surface);font-size:.75rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-ann{background:var(--coral);color:#fff;font-size:.82rem;font-weight:600;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.sh-ann{background:var(--deep);color:#fff;font-size:.82rem;font-weight:600;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .sh-ann b{font-weight:800}
 .sh-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
 .sh-brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
@@ -691,7 +699,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
         <p class="cover-lead">Як виглядає й говорить ліцей: лого, кольори, шрифти, тон, фото, елементи сайту й готові макети. Усе в одному місці, щоб сайт, Instagram, афіші й документи були впізнавані й однакові.</p>
         <ul class="cover-meta">
           <li class="is-proto">Прототип · потребує затвердження</li>
-          <li>11 грудня 2026</li>
+          <li>14 грудня 2026</li>
           <li>Лого затверджено 8.12</li>
           <li>Зелена палітра затверджена 9.12</li>
         </ul>
@@ -950,12 +958,22 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <table class="map done">
         <thead><tr><th>Де на сайті</th><th>Було</th><th>Тепер</th></tr></thead>
         <tbody>
-          <tr><td>Кнопка, оголошення</td><td><i class="dot" style="background:#C8323A"></i>#C8323A</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D</td></tr>
+          <tr><td>Коралова кнопка</td><td><i class="dot" style="background:#C8323A"></i>#C8323A</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D</td></tr>
           <tr><td>Кнопка під курсором</td><td><i class="dot" style="background:#A9262E"></i>#A9262E</td><td><i class="dot" style="background:#A32F32"></i>#A32F32</td></tr>
           <tr><td>М’яка плашка</td><td><i class="dot" style="background:#FBE8E3"></i>#FBE8E3</td><td><i class="dot" style="background:#FCE9E7"></i>#FCE9E7</td></tr>
         </tbody>
       </table>
       <p class="demo-cap">Відтінок той самий, що в коралового лого, колір трохи спокійніший. Білий текст на ньому — <span data-cr="#FFFFFF/#BF3A3D"></span>. Кораловий у темній темі й режимі високого контрасту лишається як є. На сайті з 9 грудня.</p>
+
+      <p class="map-h"><span class="prop done">Вирішено 14.12 · на сайті з 11 грудня</span><b>Смуга оголошення — глибокий зелений</b></p>
+      <table class="map done">
+        <thead><tr><th>Де на сайті</th><th>Було</th><th>Тепер</th></tr></thead>
+        <tbody>
+          <tr><td>Смуга оголошення під шапкою</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D кораловий</td><td><i class="dot" style="background:#0A3828"></i>#0A3828 глибокий зелений</td></tr>
+          <tr><td>Темна тема: смуга оголошення</td><td><i class="dot" style="background:#BF3A3D"></i>#BF3A3D кораловий</td><td><i class="dot" style="background:#0B2A2F"></i>#0B2A2F «морська хвиля»</td></tr>
+        </tbody>
+      </table>
+      <p class="demo-cap">Так попросив ліцей: смуга того самого кольору, що й футер, спокійніша за коралову й не сперечається з кнопкою «Подати заявку». Білий текст на ній — <span data-cr="#FFFFFF/#0A3828"></span>. Кораловий лишається для кнопок і «іскри» в мітках. На сайті з 11 грудня.</p>
     </div>
 
     <h3 class="h3">Допоміжні кольори</h3>
@@ -988,8 +1006,8 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <li class="pair" data-fg="#0C7450" data-bg="#FFFFFF"><span class="pair-d"><b>Посилання й мітки</b><small>#0C7450 на білому</small></span></li>
       <li class="pair" data-fg="#FFFFFF" data-bg="#0C7450"><span class="pair-d"><b>Головна кнопка «Подати заявку»</b><small>білий на #0C7450</small></span></li>
       <li class="pair" data-fg="#0C7450" data-bg="#E8F7F2"><span class="pair-d"><b>Текст у м’якій зеленій плашці</b><small>#0C7450 на #E8F7F2</small></span></li>
-      <li class="pair" data-fg="#FFFFFF" data-bg="#BF3A3D"><span class="pair-d"><b>Оголошення, коралова кнопка</b><small>білий на #BF3A3D</small></span></li>
-      <li class="pair" data-fg="#FFFFFF" data-bg="#0A3828"><span class="pair-d"><b>Футер, обкладинки</b><small>білий на #0A3828</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#BF3A3D"><span class="pair-d"><b>Коралова кнопка</b><small>білий на #BF3A3D</small></span></li>
+      <li class="pair" data-fg="#FFFFFF" data-bg="#0A3828"><span class="pair-d"><b>Футер, смуга оголошення, обкладинки</b><small>білий на #0A3828</small></span></li>
       <li class="pair" data-fg="#A0E3CC" data-bg="#0A3828"><span class="pair-d"><b>Заголовки на глибокому зеленому</b><small>м’ятний #A0E3CC на #0A3828</small></span></li>
       <li class="pair" data-fg="#161F36" data-bg="#11A673"><span class="pair-d"><b>Текст на зеленому лого</b><small>темно-синій на #11A673 — для дописів і банерів</small></span></li>
       <li class="pair" data-fg="#FFFFFF" data-bg="#11A673"><span class="pair-d"><b>Білий на зеленому лого</b><small>лише великі заголовки, не дрібний текст</small></span></li>
@@ -1102,8 +1120,11 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <div class="card princ"><span class="num">4</span><h3>Конкретно</h3><p>Дата, час, місце, що взяти з собою, куди натиснути. Одна дія на кнопці.</p></div>
     </div>
 
-    <h3 class="h3">Так і не так</h3>
-    <div class="dd">
+    <h3 class="h3">Так і не так: як ми пишемо</h3>
+    <p class="note"><b>Для чого цей розділ.</b> Від імені ліцею пишуть різні люди: новини на сайті, дописи в Instagram і Facebook, оголошення, листи батькам. Щоб усі ці тексти звучали однаково й не плутали читачів, тут зібрано приклади типових ситуацій: вступ, профілі, дати, контакти, новини.</p>
+    <p class="note"><b>Як читати.</b> У кожній парі ліворуч, із позначкою «Так», — як пишемо. Праворуч, із позначкою «Не так», — як не пишемо: застарілі факти, вигадані дати, канцелярит, телефон у різних форматах. Під парою коротко пояснено чому.</p>
+    <p class="note"><b>Як користуватися.</b> Перед тим як опублікувати текст, перечитайте його й порівняйте з цими прикладами. Якщо в тексті є щось із колонки «Не так», перепишіть так, як у колонці «Так». Окремі слова — у таблиці «Слова» нижче.</p>
+    <div class="dd" style="margin-top:16px">
       <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Подати заявку</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>Подати заяву</p></div></div>
       <p class="dd-why">Заявку подають на сайті. Заява — це лише офіційний документ на ім’я директорки, який приносять до ліцею разом із документами.</p>
       <div class="dd-row"><div class="dd-c dd-y"><span class="yes">Так</span><p>Набір — до 10 і 11 класів. З 1 вересня 2027 року — академічний ліцей НУШ.</p></div><div class="dd-c dd-n"><span class="no">Не так</span><p>Оголошується набір учнів до 8–10 класів економічного та правового профілів.</p></div></div>
@@ -1303,7 +1324,20 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 <!-- ===== 09 Застосування ===== -->
 <section class="sec" id="makety" aria-labelledby="h-mak">
   <div class="wrap">
-    <header class="sec-h"><span class="sec-n" aria-hidden="true">09</span><h2 id="h-mak">Застосування</h2><p class="sec-lead">Макети показують, як правила працюють разом. Імена, номери й дати в квадратних дужках — заглушки.</p></header>
+    <header class="sec-h"><span class="sec-n" aria-hidden="true">09</span><h2 id="h-mak">Застосування</h2><p class="sec-lead">Макети показують, як правила працюють разом. Імена, номери й дати в квадратних дужках — заглушки. Грамоти, бланк листа, бейджі й презентацію можна завантажити готовими файлами.</p></header>
+    <div class="card files" id="faily">
+      <h3 class="h3">Готові файли для Word і PowerPoint</h3>
+      <p class="note">Відкрийте файл, впишіть своє замість тексту в квадратних дужках і збережіть під новою назвою. Шрифти вже всередині файлів Word, тож вони виглядають однаково на будь-якому комп’ютері. Презентацію показуйте з комп’ютера, де встановлено шрифти ліцею: вони в архіві «Шрифти» разом з інструкцією.</p>
+      <ul class="files-list">
+        <li><a href="shablony/hramota.docx" download="Грамота — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Грамота</b><small>Word · А4 альбомна</small></span></a></li>
+        <li><a href="shablony/podiaka.docx" download="Подяка — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Подяка</b><small>Word · А4 альбомна</small></span></a></li>
+        <li><a href="shablony/dyplom.docx" download="Диплом — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Диплом</b><small>Word · А4 альбомна</small></span></a></li>
+        <li><a href="shablony/blank-lysta.docx" download="Бланк листа — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Бланк листа</b><small>Word · А4</small></span></a></li>
+        <li><a href="shablony/beidzhi.docx" download="Бейджі — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Бейджі</b><small>Word · 9 на аркуші А4, 54×86 мм</small></span></a></li>
+        <li><a href="shablony/prezentatsiia.pptx" download="Презентація — Городищенський ліцей.pptx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Презентація</b><small>PowerPoint · 16:9, 8 макетів слайдів</small></span></a></li>
+        <li><a href="shablony/shryfty.zip" download="Шрифти — Городищенський ліцей.zip"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Шрифти</b><small>Архів: Manrope і Sofia Sans</small></span></a></li>
+      </ul>
+    </div>
     <div class="apps">
 
       <div class="app">
@@ -1413,7 +1447,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
             <div class="gr-sign"><div>Директорка<span></span>[ініціали, прізвище]</div><div>м. Городище<br>[дата]</div></div>
           </div>
         </div>
-        <p class="app-cap"><b>Грамота, А4 альбомна</b><span>Повне лого вгорі, подвійна рамка зеленого й глибокого зеленого, зірки в кутах. Ім’я — шрифтом лого.</span></p>
+        <p class="app-cap"><b>Грамота, А4 альбомна</b><span>Повне лого вгорі, подвійна рамка зеленого й глибокого зеленого, зірки в кутах. Ім’я — шрифтом лого. Файли для Word: <a href="shablony/hramota.docx" download="Грамота — Городищенський ліцей.docx">грамота</a>, <a href="shablony/podiaka.docx" download="Подяка — Городищенський ліцей.docx">подяка</a>, <a href="shablony/dyplom.docx" download="Диплом — Городищенський ліцей.docx">диплом</a>.</span></p>
       </div>
 
       <div class="pair-2">
@@ -1429,7 +1463,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
             <div class="bl-sign"><span style="width:auto;border:0;margin:0">Директорка</span><span></span><span style="width:auto;border:0;margin:0">[ініціали, прізвище]</span></div>
             <div class="bl-foot"><span>Городищенський ліцей · з 2003 року</span><svg viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg></div>
           </div>
-          <p class="app-cap"><b>Бланк листа, А4</b><span>Знак і назва ліворуч, зелена лінія з кораловою зіркою, реквізити дрібним сірим. Текст листа — Manrope 12 pt.</span></p>
+          <p class="app-cap"><b>Бланк листа, А4</b><span>Знак і назва ліворуч, зелена лінія з кораловою зіркою, реквізити дрібним сірим. Текст листа — Manrope 12 pt. Поля за ДСТУ 4163:2020. Файл для Word: <a href="shablony/blank-lysta.docx" download="Бланк листа — Городищенський ліцей.docx">бланк листа</a>.</span></p>
         </div>
         <div class="stack">
           <div class="app">
@@ -1438,7 +1472,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
               <div class="bd bd--c paper" role="img" aria-label="Макет бейджа гостя"><span class="bd-slot"></span><img src="logo/mark.svg" alt=""><span class="bd-name">[Ім’я]<br>[Прізвище]</span><span class="bd-role">День відкритих дверей</span><svg class="bd-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg><span class="bd-band">Гість</span></div>
               <div class="bd bd--n paper" role="img" aria-label="Макет бейджа учнівського самоврядування"><span class="bd-slot"></span><img src="logo/mark.svg" alt=""><span class="bd-name">[Ім’я]<br>[Прізвище]</span><span class="bd-role">Ліцейна республіка</span><svg class="bd-stars" viewBox="0 0 556 184" aria-hidden="true"><use href="#stars"/></svg><span class="bd-band">Самоврядування</span></div>
             </div>
-            <p class="app-cap"><b>Бейджі, 54×86 мм</b><span>Колір смуги показує роль: зелений — педагоги, кораловий — гості, темно-синій — самоврядування.</span></p>
+            <p class="app-cap"><b>Бейджі, 54×86 мм</b><span>Колір смуги показує роль: зелений — педагоги, кораловий — гості, темно-синій — самоврядування. Файл для Word: <a href="shablony/beidzhi.docx" download="Бейджі — Городищенський ліцей.docx">бейджі</a> — по аркушу на кожну роль, лінії для вирізання вже є.</span></p>
           </div>
           <div class="app">
             <div class="mail" role="img" aria-label="Макет листа з підписом ліцею">
@@ -1468,7 +1502,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
               <span class="pr-foot">Городищенський ліцей · gorliceum.ck.ua</span>
             </div>
           </div>
-          <p class="app-cap"><b>Обкладинка презентації, 16:9</b><span>Глибокий зелений фон із ледь помітним візерунком зірок, лого з облямівкою, заголовок шрифтом лого. Слайди далі — на світлому фоні.</span></p>
+          <p class="app-cap"><b>Обкладинка презентації, 16:9</b><span>Глибокий зелений фон із ледь помітним візерунком зірок, лого з облямівкою, заголовок шрифтом лого. Слайди далі — на світлому фоні. Файл для PowerPoint: <a href="shablony/prezentatsiia.pptx" download="Презентація — Городищенський ліцей.pptx">презентація</a>.</span></p>
         </div>
         <div class="app">
           <div class="ps paper" role="img" aria-label="Макет внутрішнього слайда «Профілі з трьох груп на вибір»">
@@ -1500,14 +1534,17 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <li><b>Колір тексту <span class="prop done">Вирішено 9.12</span></b><span>Темно-синій з лого #161F36 замість майже чорного #1B1F1C, сірий — #555D6E. На сайті з 9 грудня.</span></li>
       <li><b>Темна тема <span class="prop done">Вирішено 9.12</span></b><span>Тло темно-синє #11182A замість темно-зеленого #0F1411. Разом із новим зеленим #5CD6AC на сайті з 9 грудня.</span></li>
       <li><b>Футер у темній темі <span class="prop done">Вирішено 10.12</span></b><span>«Морська хвиля» #0B2A2F замість глибокого зеленого #0B291E: футер, смуга «Ліцей у цифрах» і блок «День відкритих дверей». Підписи на ній — #9FE3D6. Світла тема не змінюється: футер там глибокий зелений #0A3828. На сайті з 10 грудня.</span></li>
-      <li><b>Кораловий <span class="prop done">Вирішено 9.12</span></b><span>#BF3A3D — відтінок коралового з лого — замість #C8323A: смуга оголошення, коралова кнопка, «іскра» в мітках, позначка «Нове». На сайті з 9 грудня.</span></li>
+      <li><b>Кораловий <span class="prop done">Вирішено 9.12</span></b><span>#BF3A3D — відтінок коралового з лого — замість #C8323A: коралова кнопка, «іскра» в мітках, позначка «Нове». На сайті з 9 грудня.</span></li>
+      <li><b>Смуга оголошення <span class="prop done">Вирішено 14.12</span></b><span>Глибокий зелений #0A3828, як футер (у темній темі — «морська хвиля» #0B2A2F), замість коралового. Так попросив ліцей. На сайті з 11 грудня.</span></li>
       <li><b>Шапка сайту <span class="prop done">Вирішено 9.12</span></b><span>Знак лого замість обрізаного старого банера — на сайті з 8 грудня. Назву ліцею пишемо шрифтом лого (Sofia Sans Semi Condensed). На сайті з 9 грудня.</span></li>
       <li><b>Мітки над заголовками <span class="prop done">Вирішено 9.12</span></b><span>Лишаємо восьмикутну «іскру», як на сайті. Зірка з лого — для дуг, списків і візерунків.</span></li>
       <li><b>«Ви» і «ти» <span class="prop done">Вирішено 9.12</span></b><span>«Ви» скрізь, «ти» — лише в квізі й дописах для учнів. На сайті з 9 грудня.</span></li>
       <li><b>Герб <span class="prop done">Вирішено 11.12</span></b><span>Золотий щит; на темному тлі — та сама версія з білою облямівкою. Далі — на сторінку «Символіка» сайту.</span></li>
       <li><b>Цінності й опис <span class="prop done">Вирішено 11.12</span></b><span>Академічна свобода, академічна доброчесність, єдність і взаємодія, сучасний простір, якісна освіта. Опис: «простір сучасної профільної освіти, де старшокласники обирають шлях особистісного професійного розвитку».</span></li>
       <li><b>Хештеги <span class="prop done">Вирішено 9.12</span></b><span>#ГородищенськийЛіцей і #VivatЛіцей — постійні.</span></li>
-      <li><b>Шрифт для документів <span class="prop done">Вирішено 9.12</span></b><span>Manrope. Його треба встановити на комп’ютери ліцею: він безкоштовний (SIL Open Font License). Лише в підписі e-mail лишається Arial, бо листи не завантажують інших шрифтів.</span></li>
+      <li><b>Шрифт для документів <span class="prop done">Вирішено 9.12</span></b><span>Manrope. Його треба встановити на комп’ютери ліцею: він безкоштовний (SIL Open Font License). Архів зі шрифтами й інструкцією — у розділі «Застосування». Лише в підписі e-mail лишається Arial, бо листи не завантажують інших шрифтів.</span></li>
+      <li><b>Готові файли <span class="prop done">Вирішено 14.12</span></b><span>Грамота, подяка, диплом, бланк листа й бейджі — файли для Word, презентація — файл для PowerPoint. Завантажити — у розділі «Застосування».</span></li>
+      <li><b>«Так і не так» <span class="prop done">Вирішено 14.12</span></b><span>Розділ лишається: тепер він називається «Так і не так: як ми пишемо», а на початку пояснено, для чого він і як ним користуватися.</span></li>
       <li><b>Друк <span class="prop done">Вирішено 9.12</span></b><span>Кольори CMYK і Pantone підбираємо з друкарнею за пробним відбитком. Самих кодів ще немає.</span></li>
     </ol>
   </div>
@@ -1516,7 +1553,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 0.2 · 11 грудня 2026</span></div></div>
+    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 0.2 · 14 грудня 2026</span></div></div>
     <p><span class="proto-k">Прототип</span>Потребує затвердження ліцеєм. Це не офіційний документ ліцею.</p>
     <p>Джерела: лого й герб ліцею, новий сайт і факти зі старого сайту ліцею. Фото — з подій ліцею, використано з його дозволу, імен учнів немає.</p>
     <p>Шрифти: Sofia Sans Semi Condensed і Manrope, обидва вільні (SIL Open Font License).</p>
