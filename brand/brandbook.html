@@ -180,6 +180,14 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .lv--dark{background:var(--deep);border-color:var(--deep);color:#fff}
 .lv--dark p{color:var(--mint)}
 .files{font-size:.86rem;color:var(--muted);font-weight:600}
+.dl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:auto;padding-top:4px}
+.dl-row--start{justify-content:flex-start;margin-top:.9rem}
+.dl{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 13px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--green);font-size:.86rem;font-weight:800;line-height:1.2;text-decoration:none;transition:background-color .2s,border-color .2s}
+.dl:hover{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.dl .i{width:1.05rem;height:1.05rem;stroke-width:2.1}
+.lv--dark .dl{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.lv--dark .dl:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.cover-dl{margin-top:1.2rem}
 .marks{display:grid;gap:16px}
 @media (min-width:860px){.marks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px}
@@ -661,6 +669,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
   <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM16 9h4v9a2 2 0 0 1-4 0M7 9h6M7 13h6M7 16.5h3"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
   <symbol id="i-care" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.9A8.5 8.5 0 1 1 21 12z"/><path d="M12 15.5l-2.7-2.6a1.7 1.7 0 0 1 2.7-2 1.7 1.7 0 0 1 2.7 2z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
 </svg>
@@ -703,6 +712,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
           <li>Лого затверджено 8.12</li>
           <li>Зелена палітра затверджена 9.12</li>
         </ul>
+        <p class="cover-dl"><a class="btn btn-primary" href="shablony/fajly-brendu.zip" download="Лого, герб і шрифти — Городищенський ліцей.zip"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Завантажити лого, герб і шрифти</a></p>
       </div>
       <img class="cover-logo" src="logo/logo.svg" alt="Лого Городищенського ліцею: зелене кільце з написами «VIVAT ЛІЦЕЙ!» і «Городищенський ліцей», троє ліцеїстів над книжкою та п’ять зірок">
     </div>
@@ -771,11 +781,12 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 
     <h3 class="h3">Версії</h3>
     <div class="grid g4">
-      <div class="card lv"><img src="logo/logo.svg" alt="Основне лого"><b>Основне</b><p>білий і світлий фон</p><span class="files">SVG · PNG</span></div>
-      <div class="card lv lv--dark"><img src="logo/logo-dark-bg.svg" alt="Лого з білою облямівкою"><b>Для темного фону</b><p>з білою облямівкою</p><span class="files" style="color:#C9DDD4">SVG · PNG</span></div>
-      <div class="card lv"><img src="logo/logo-green.svg" alt="Лого одним зеленим кольором"><b>Один колір: зелений</b><p>друк в один колір, вишивка</p><span class="files">SVG · PNG</span></div>
-      <div class="card lv"><img src="logo/logo-navy.svg" alt="Лого одним темно-синім кольором"><b>Один колір: темно-синій</b><p>бланки, печатки, гравіювання</p><span class="files">SVG · PNG</span></div>
+      <div class="card lv"><img src="logo/logo.svg" alt="Основне лого"><b>Основне</b><p>білий і світлий фон</p><div class="dl-row"><a class="dl" href="logo/logo.svg" download="Лого ліцею — основне.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Основне лого, </span>SVG</a><a class="dl" href="logo/logo-1024.png" download="Лого ліцею — основне, 1024 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Основне лого, </span>PNG 1024</a></div></div>
+      <div class="card lv lv--dark"><img src="logo/logo-dark-bg.svg" alt="Лого з білою облямівкою"><b>Для темного фону</b><p>з білою облямівкою</p><div class="dl-row"><a class="dl" href="logo/logo-dark-bg.svg" download="Лого ліцею — для темного фону.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Лого для темного фону, </span>SVG</a><a class="dl" href="logo/logo-dark-bg-512.png" download="Лого ліцею — для темного фону, 512 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Лого для темного фону, </span>PNG 512</a></div></div>
+      <div class="card lv"><img src="logo/logo-green.svg" alt="Лого одним зеленим кольором"><b>Один колір: зелений</b><p>друк в один колір, вишивка</p><div class="dl-row"><a class="dl" href="logo/logo-green.svg" download="Лого ліцею — зелене.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Зелене лого, </span>SVG</a><a class="dl" href="logo/logo-green-1024.png" download="Лого ліцею — зелене, 1024 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Зелене лого, </span>PNG 1024</a></div></div>
+      <div class="card lv"><img src="logo/logo-navy.svg" alt="Лого одним темно-синім кольором"><b>Один колір: темно-синій</b><p>бланки, печатки, гравіювання</p><div class="dl-row"><a class="dl" href="logo/logo-navy.svg" download="Лого ліцею — темно-синє.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Темно-синє лого, </span>SVG</a><a class="dl" href="logo/logo-navy-1024.png" download="Лого ліцею — темно-синє, 1024 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Темно-синє лого, </span>PNG 1024</a></div></div>
     </div>
+    <p class="note" style="margin-top:.9rem">SVG — для друкарні, вивісок і будь-якого великого розміру: не втрачає чіткості. PNG — картинка для Word, PowerPoint і соцмереж, число — розмір у пікселях. Усі версії, знак, герб і шрифти разом — <a href="shablony/fajly-brendu.zip" download="Лого, герб і шрифти — Городищенський ліцей.zip">одним архівом</a>.</p>
 
     <h3 class="h3">Знак, значок і малюнок</h3>
     <div class="marks">
@@ -786,6 +797,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
           <figure class="on-dark"><img src="logo/mark-dark-bg.svg" width="56" height="56" alt="Знак для темного фону">на темному</figure>
         </div>
         <p class="note" style="margin:.8rem 0 0">Кільце й малюнок без написів. Для шапки сайту, аватарки в соцмережах і всіх місць, де лого менше 128 px.</p>
+        <div class="dl-row dl-row--start"><a class="dl" href="logo/mark.svg" download="Знак ліцею.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Знак, </span>SVG</a><a class="dl" href="logo/mark-512.png" download="Знак ліцею, 512 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Знак, </span>PNG 512</a><a class="dl" href="logo/mark-dark-bg.svg" download="Знак ліцею — для темного фону.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Знак </span>на темному, SVG</a><a class="dl" href="logo/mark-dark-bg-256.png" download="Знак ліцею — для темного фону, 256 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Знак </span>на темному, PNG 256</a></div>
       </div>
       <div class="card">
         <div class="row">
@@ -795,10 +807,12 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
           <figure><img src="logo/apple-touch-icon.png" width="60" height="60" alt="Значок для телефона" style="border-radius:14px;border:1px solid var(--line)">телефон</figure>
         </div>
         <p class="note" style="margin:.8rem 0 0">Спрощений значок: лише троє ліцеїстів. Для вкладки браузера й іконки сайту на телефоні.</p>
+        <div class="dl-row dl-row--start"><a class="dl" href="logo/favicon.ico" download="favicon.ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Значок вкладки, </span>ICO</a><a class="dl" href="logo/favicon.svg" download="favicon.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Значок вкладки, </span>SVG</a><a class="dl" href="logo/apple-touch-icon.png" download="apple-touch-icon.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Значок </span>для телефона, PNG 180</a></div>
       </div>
       <div class="card">
         <div class="row"><figure><img src="logo/emblem.svg" width="120" height="128" alt="Малюнок без кільця">малюнок без кільця</figure></div>
         <p class="note" style="margin:.8rem 0 0">Для грамот, заставок і оформлення поруч із повним лого. Окремо замість лого не використовувати.</p>
+        <div class="dl-row dl-row--start"><a class="dl" href="logo/emblem.svg" download="Малюнок лого без кільця.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Малюнок без кільця, </span>SVG</a></div>
       </div>
     </div>
 
@@ -861,8 +875,8 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 
     <h3 class="h3">Версії</h3>
     <div class="grid g4">
-      <div class="card lv"><img src="herb/herb.svg" alt="Герб: золотий щит на білому"><b>Золотий щит</b><p>білий і світлий фон</p><span class="files"><a href="herb/herb.svg">SVG</a> · <a href="herb/herb-1024.png">PNG 1024</a></span></div>
-      <div class="card lv"><img src="herb/herb-dark-bg.svg" alt="Герб: золотий щит на темно-синьому тлі з білою облямівкою"><b>Золотий щит на темному</b><p>темно-синє тло, біла облямівка, як у лого</p><span class="files"><a href="herb/herb-dark-bg.svg">SVG</a> · <a href="herb/herb-dark-bg-1024.png">PNG 1024</a></span></div>
+      <div class="card lv"><img src="herb/herb.svg" alt="Герб: золотий щит на білому"><b>Золотий щит</b><p>білий і світлий фон</p><div class="dl-row"><a class="dl" href="herb/herb.svg" download="Герб ліцею.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Герб, </span>SVG</a><a class="dl" href="herb/herb-1024.png" download="Герб ліцею, 1024 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Герб, </span>PNG 1024</a></div></div>
+      <div class="card lv"><img src="herb/herb-dark-bg.svg" alt="Герб: золотий щит на темно-синьому тлі з білою облямівкою"><b>Золотий щит на темному</b><p>темно-синє тло, біла облямівка, як у лого</p><div class="dl-row"><a class="dl" href="herb/herb-dark-bg.svg" download="Герб ліцею — на темному тлі.svg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Герб на темному тлі, </span>SVG</a><a class="dl" href="herb/herb-dark-bg-1024.png" download="Герб ліцею — на темному тлі, 1024 px.png"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="sr-only">Герб на темному тлі, </span>PNG 1024</a></div></div>
     </div>
 
     <h3 class="h3">Як намальовано</h3>
@@ -1081,6 +1095,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
         <div class="font-meta"><span><b>Де:</b> сайт, заголовки й текст, кнопки, таблиці, презентації</span><span><b>У Word і документах:</b> Manrope, його встановлюють на комп’ютери ліцею. У підписі e-mail — Arial <span class="prop done">Вирішено 9.12</span></span></div>
       </div>
     </div>
+    <div class="dl-row dl-row--start"><a class="dl" href="shablony/shryfty.zip" download="Шрифти — Городищенський ліцей.zip"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Завантажити шрифти (архів з інструкцією)</a></div>
 
     <h3 class="h3">Ієрархія</h3>
     <div class="scale-t">
@@ -1336,6 +1351,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
         <li><a href="shablony/beidzhi.docx" download="Бейджі — Городищенський ліцей.docx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Бейджі</b><small>Word · 9 на аркуші А4, 54×86 мм</small></span></a></li>
         <li><a href="shablony/prezentatsiia.pptx" download="Презентація — Городищенський ліцей.pptx"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Презентація</b><small>PowerPoint · 16:9, 8 макетів слайдів</small></span></a></li>
         <li><a href="shablony/shryfty.zip" download="Шрифти — Городищенський ліцей.zip"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Шрифти</b><small>Архів: Manrope і Sofia Sans</small></span></a></li>
+        <li><a href="shablony/fajly-brendu.zip" download="Лого, герб і шрифти — Городищенський ліцей.zip"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><b>Лого, герб і шрифти</b><small>Архів: усі версії SVG і PNG, шрифти</small></span></a></li>
       </ul>
     </div>
     <div class="apps">
