@@ -322,7 +322,6 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
 .sub-n{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--a-d);flex:none}
 .sub-k{font-size:12.5px;font-weight:600;color:var(--a-d)}
 .sub-x{font-weight:500;line-height:1.35}
-.sub-x s{color:var(--muted);font-weight:400}
 .sub-time{font-size:13px;color:var(--ink2)}
 .sub.k-teacher{background:var(--bg)}
 .sub.k-teacher .sub-n,.sub.k-teacher .sub-k{color:var(--ink2)}
@@ -1791,7 +1790,7 @@ main{display:block;padding:8px 16px calc(var(--tab-h) + 36px + env(safe-area-ins
     var items = subsFor(d, ci);
     el.innerHTML = '<p class="subs-when">' + when + ', ' + fmt(d) + ' · ' + esc(CLS()) + '</p><ul class="subs-list">' + items.map(function (s) {
       var body = s.k === 'swap'
-        ? '<p class="sub-k">Заміна предмета</p><p class="sub-x"><span class="sr-only">Замість </span><s>' + esc(subjText(s.from)) + '</s> <span aria-hidden="true">→</span><span class="sr-only"> буде</span> ' + esc(fullName(s.to)) + '</p>'
+        ? '<p class="sub-k">Заміна предмета</p><p class="sub-x">' + esc(fullName(s.to)) + '</p>'
         : '<p class="sub-k">Інший учитель</p><p class="sub-x">' + esc(subjText(s.subj)) + ' — урок проведе інший учитель</p>';
       return '<li class="sub k-' + s.k + '"><span class="sub-n" aria-hidden="true">' + s.n + '</span><div><span class="sr-only">' + s.n + '-й урок. </span>' + body +
         '<p class="sub-time">' + s.n + '-й урок · ' + hm(s.l.start) + '–' + hm(s.l.end) + '</p></div></li>';

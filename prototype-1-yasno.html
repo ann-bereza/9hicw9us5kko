@@ -455,7 +455,6 @@ html.hc .progress span{background:var(--ink)}
 html.hc .subs-cls{border:2px solid var(--ink)}
 .subs-what{font-weight:800;font-size:.92rem}
 .subs-change{font-size:.9rem;color:var(--ink-2)}
-.subs-change s{color:var(--muted)}
 .subs-none{padding:.75rem 0;color:var(--muted);font-size:.88rem}
 
 /* ===== News ===== */
@@ -1877,7 +1876,7 @@ setInterval(() => { if (schoolToday && ttDay === todayIdx) renderTT(); }, 30000)
     { cls: '11-А', n: 6, from: rows[5][3], to: pick(rows[5][3], ['Алгебра', 'Геометрія']) }
   ];
   $('#subs-when').textContent = schoolToday ? 'на сьогодні' : 'на ' + TT_DAYS_ACC[defaultDay];
-  $('#subs-list').innerHTML = list.map(x => `<li><span class="subs-cls">${esc(x.cls)}</span><span class="subs-what">${x.n}-й урок</span><span class="subs-change"><s>${esc(subjPlain(x.from))}</s> → ${esc(full(x.to))}</span></li>`).join('') + '<li class="subs-none" style="display:block">Для інших класів змін немає.</li>';
+  $('#subs-list').innerHTML = list.map(x => `<li><span class="subs-cls">${esc(x.cls)}</span><span class="subs-what">${x.n}-й урок</span><span class="subs-change"><span class="sr-only">Заміна: </span>${esc(full(x.to))}</span></li>`).join('') + '<li class="subs-none" style="display:block">Для інших класів змін немає.</li>';
 })();
 
 /* ---------- News ---------- */
