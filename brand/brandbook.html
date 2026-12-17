@@ -571,15 +571,10 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 .mail{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font-family:Arial,Helvetica,sans-serif;color:#161F36}
 .mail-h{padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--muted)}
 .mail-h b{color:#161F36}
+.mail-from{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mail-ava{width:36px;height:36px;border-radius:50%;background:#fff;flex:none}
 .mail-b{padding:16px 18px 20px;font-size:.92rem;line-height:1.55}
-.sig{margin-top:14px;border-collapse:collapse}
-.sig td{vertical-align:top;padding:0}
-.sig td:first-child{padding:2px 14px 0 0;border-right:2px solid #11A673}
-.sig td:last-child{padding-left:14px;font-size:.82rem;line-height:1.5;color:#555D6E}
-.sig img{width:56px;height:56px}
-.sig b{display:block;font-size:.98rem;color:#161F36}
-.sig .org{color:#0C7450;font-weight:700}
-.sig a{color:#0C7450}
+.mail-sig{margin-top:14px}
 
 /* презентація 16:9 */
 .pr{position:relative;aspect-ratio:16/9;container-type:inline-size;background:var(--deep);color:#fff;overflow:hidden;border-radius:10px}
@@ -705,7 +700,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
     <div class="cover-grid">
       <div>
         <svg class="cover-stars" viewBox="0 0 556 184" aria-hidden="true" focusable="false"><use href="#stars"/></svg>
-        <p class="eyebrow">Брендбук · версія 1.0</p>
+        <p class="eyebrow">Брендбук · версія 1.1</p>
         <h1 id="cover-title">Городищенський <span>ліцей</span></h1>
         <p class="cover-lead">Як виглядає й говорить ліцей: лого, кольори, шрифти, тон, фото, елементи сайту й готові макети. Усе в одному місці, щоб сайт, Instagram, афіші й документи були впізнавані й однакові.</p>
         <ul class="cover-meta">
@@ -1494,16 +1489,16 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
           </div>
           <div class="app">
             <div class="mail" role="img" aria-label="Макет листа з підписом ліцею">
-              <div class="mail-h"><b>Тема:</b> Документи для вступу до 10 класу<br><b>Від:</b> [Ім’я Прізвище] &lt;gorodische_liceu@ukr.net&gt;</div>
+              <div class="mail-h">
+                <div class="mail-from"><img class="mail-ava" src="logo/mark-128.png" width="36" height="36" alt=""><span><b>Городищенський ліцей</b> &lt;gorodische_liceu@ukr.net&gt;</span></div>
+                <b>Тема:</b> Вступ до Городищенського ліцею
+              </div>
               <div class="mail-b">
-                Добрий день!<br>Надсилаємо перелік документів для вступу до 10 класу. Якщо будуть питання, телефонуйте.<br><br>З повагою,
-                <table class="sig" role="presentation"><tr>
-                  <td><img src="logo/mark-128.png" width="56" height="56" alt="Лого ліцею"></td>
-                  <td><b>[Ім’я Прізвище]</b>[посада]<br><span class="org">Городищенський ліцей</span><br>+38 (067) 787 38 10 · <a href="#makety">gorliceum.ck.ua</a><br>Instagram: lyceum.gorodysche</td>
-                </tr></table>
+                Добрий день!<br><br>Дякуємо за інтерес до ліцею. Ліцей проводить набір до 10 класу НУШ та до 11 класу за програмою 11-річної освіти.<br><br>Маєте питання? Телефонуйте: +38 (067) 787 38 10.
+                <p class="mail-sig">З повагою,<br>Городищенський ліцей<br>+38 (067) 787 38 10 · gorliceum.ck.ua<br>Instagram: lyceum.gorodysche</p>
               </div>
             </div>
-            <p class="app-cap"><b>Підпис e-mail</b><span>Знак PNG 128 px, показаний у 56 px (поштові програми не показують SVG). Шрифт Arial, бо листи не завантажують інших шрифтів. Без цитат і банерів. Готові тексти листів і підпис для пошти ліцею — у файлі для Word: <a href="shablony/shablony-lystiv.docx" download="Шаблони листів — Городищенський ліцей.docx">шаблони листів</a>.</span></p>
+            <p class="app-cap"><b>Підпис e-mail</b><span>Поштою ліцею користуються кілька людей, тож підпис — від імені ліцею, однаковий для всіх. У пошті ліцею (ukr.net) підпис може бути лише текстом, без картинок. Знак ліцею — фото профілю: його видно біля назви відправника. Шрифт Arial, бо листи не завантажують інших шрифтів. Без цитат і банерів. Готовий підпис і тексти листів — у файлі для Word: <a href="shablony/shablony-lystiv.docx" download="Шаблони листів — Городищенський ліцей.docx">шаблони листів</a>.</span></p>
           </div>
         </div>
       </div>
@@ -1563,6 +1558,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
       <li><b>Шрифт для документів <span class="prop done">Вирішено 9.12</span></b><span>Manrope. Його треба встановити на комп’ютери ліцею: він безкоштовний (SIL Open Font License). Архів зі шрифтами й інструкцією — у розділі «Застосування». Лише в підписі e-mail лишається Arial, бо листи не завантажують інших шрифтів.</span></li>
       <li><b>Готові файли <span class="prop done">Вирішено 14.12</span></b><span>Грамота, подяка, диплом, бланк листа й бейджі — файли для Word, презентація — файл для PowerPoint. Завантажити — у розділі «Застосування».</span></li>
       <li><b>«Так і не так» <span class="prop done">Вирішено 14.12</span></b><span>Розділ лишається: тепер він називається «Так і не так: як ми пишемо», а на початку пояснено, для чого він і як ним користуватися.</span></li>
+      <li><b>Підпис e-mail <span class="prop done">Вирішено 17.12</span></b><span>Поштою ліцею користуються кілька людей, тож підпис — від імені ліцею, однаковий для всіх, і лише текстом. Знак ліцею — фото профілю пошти. Готовий підпис — у шаблонах листів.</span></li>
       <li><b>Друк <span class="prop done">Вирішено 9.12</span></b><span>Кольори CMYK і Pantone підбираємо з друкарнею за пробним відбитком. Самих кодів ще немає.</span></li>
     </ol>
   </div>
@@ -1571,7 +1567,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 1.0 · 14 грудня 2026</span></div></div>
+    <div class="foot-top"><img src="logo/logo-dark-bg.svg" alt=""><div><b>Брендбук Городищенського ліцею</b><span>Версія 1.1 · 17 грудня 2026</span></div></div>
     <p><span class="proto-k">Затверджено</span>Ліцей затвердив брендбук 14 грудня 2026 року.</p>
     <p>Джерела: лого й герб ліцею, новий сайт і факти зі старого сайту ліцею. Фото — з подій ліцею, використано з його дозволу, імен учнів немає.</p>
     <p>Шрифти: Sofia Sans Semi Condensed і Manrope, обидва вільні (SIL Open Font License).</p>
