@@ -521,7 +521,6 @@ html.hc .progress span{background:var(--ink)}
 /* substitutions inside the day's lessons */
 .tt-chg{display:inline-block;margin-left:.15rem;padding:.05rem .45rem;border-radius:999px;background:var(--coral-soft);color:var(--coral-ink);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:.12em;white-space:nowrap}
 html.hc .tt-chg{border:1px solid currentColor}
-.tt-was{color:var(--muted);font-weight:600;font-size:.88em}
 .tt-subs{margin:.75rem 0 0;padding:.6rem .8rem;border-radius:12px;background:var(--surface-2);font-size:.88rem;line-height:1.45}
 /* «Розклад дзвінків» */
 .bells{margin:.6rem 0 0;padding:0;list-style:none}
@@ -2279,7 +2278,8 @@ function renderTT(now) {
     const n = i + 1, s = map[n] || '';
     const badge = s === 'now' ? '<span class="tt-badge">зараз</span>' : s === 'next' ? '<span class="tt-badge tt-badge--next">далі</span>' : '<span></span>';
     const x = mineSub[n];
-    const what = x ? `${esc(full(x.to))} <span class="tt-chg">заміна</span> <s class="tt-was"><span class="sr-only">за розкладом було </span>${esc(subjText(x.from))}</s>` : ttSubjHTML(subj);
+    /* only the «заміна» chip: the timetable's lesson is not shown, as on the site (lyceum, 17.12) */
+    const what = x ? `${esc(full(x.to))} <span class="tt-chg">заміна</span>` : ttSubjHTML(subj);
     return `<li class="tt-row${s ? ' is-' + s : ''}"><span class="tt-n" aria-hidden="true">${n}</span><span><span class="tt-s"><span class="sr-only">${n}-й урок${s === 'now' ? ', іде зараз' : s === 'done' ? ', минув' : ''}: </span>${what}</span><span class="tt-time"><time>${nz(BELLS[i][0])}</time>–<time>${nz(BELLS[i][1])}</time></span></span>${badge}</li>`;
   }).join('');
   if (html !== lastTT) { ttList.innerHTML = html; lastTT = html; }
